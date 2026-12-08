@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useHeroLogic } from './useHeroLogic';
-import type { HeroSlide } from '../../data/campaign';
+import { CANDIDATE, type HeroSlide } from '../../data/campaign';
+import candidatePortrait from '../../assets/images/candidate-cutout.png';
 import styles from './hero.module.css';
 
 interface HeroCarouselProps {
@@ -55,6 +56,23 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, started }) =
             </div>
           );
         })}
+      </div>
+
+      <div className={styles.nameBackdrop} aria-hidden="true">
+        <span>IBRAHIMA</span>
+        <span>KA</span>
+      </div>
+      <img
+        className={styles.candidatePortrait}
+        src={candidatePortrait}
+        alt={CANDIDATE.imageAlt}
+        width={520}
+        height={709}
+        fetchPriority="high"
+      />
+      <div className={styles.candidateCaption}>
+        <strong>{CANDIDATE.name}</strong>
+        <span>Candidat de la liste IMPACT</span>
       </div>
 
       <div className={`container ${styles.contentWrap}`}>
