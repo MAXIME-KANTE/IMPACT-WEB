@@ -23,6 +23,19 @@
   color: var(--color-editorial-gold-dark);
 }
 
+.programVideoFrame {
+  overflow: hidden;
+  background: var(--color-dark);
+  border-radius: var(--radius-sm);
+}
+
+.programVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 652 / 362;
+  object-fit: contain;
+}
+
 .programFrame {
   position: relative;
   overflow: hidden;
