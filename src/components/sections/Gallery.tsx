@@ -1,12 +1,13 @@
-import React from 'react';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { CAMPAIGN_CONTACTS } from '../../data/navigation';
 import { GALLERY_ITEMS } from '../../data/campaign';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './sections.module.css';
 
 export const Gallery: React.FC = () => {
-  const { ref, isVisible } = useScrollReveal<HTMLUListElement>();
+  const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
+  const [paused, setPaused] = useState(false);
 
   return (
     <section id="galerie" className="section section-dark" aria-labelledby="galerie-title">
@@ -15,7 +16,7 @@ export const Gallery: React.FC = () => {
           <div>
             <span className={`eyebrow ${styles.eyebrowLight}`}>Galerie</span>
             <h2 id="galerie-title" className={`section-title ${styles.titleLight}`}>
-              La campagne en images
+              La campagne en mouvement
             </h2>
             <p className={styles.galleryLede}>
               Rassemblements, rencontres et tournées de terrain : les moments qui font la campagne.
@@ -32,17 +33,41 @@ export const Gallery: React.FC = () => {
           </a>
         </div>
 
-        <ul ref={ref} className={`${styles.galleryGrid} ${isVisible ? 'is-visible' : ''} reveal`}>
-          {GALLERY_ITEMS.map((item, index) => (
-            <li key={item.id} className={styles.galleryTile} data-variant={index % 3}>
-              <div className={styles.galleryTileInner}>
-                <span className={styles.galleryTileTitle}>{item.title}</span>
-                <span className={styles.galleryTileCaption}>{item.caption}</span>
-              </div>
-              <ArrowUpRight size={18} className={styles.galleryArrow} aria-hidden="true" />
-            </li>
-          ))}
-        </ul>
+        <div ref={ref} className={`${styles.galleryMotion} ${paused ? styles.galleryMotionPaused : ''} ${isVisible ? 'is-visible' : ''} reveal`}>
+          <div className={styles.galleryStatement} aria-hidden="true">
+            <span>Ensemble,</span>
+            <span>on fait</span>
+            <span>bouger</span>
+            <span>Supdeco.</span>
+          </div>
+          <div className={styles.galleryMotionWindow} aria-hidden="true">
+            <div className={styles.galleryMotionTrack}>
+              {[0, 1].map((copy) => (
+                <div className={styles.galleryMotionGroup} key={copy}>
+                  {GALLERY_ITEMS.map((item, index) => (
+                    <span key={item.id} className={styles.galleryMotionWord} data-variant={index % 3}>
+                      {item.title}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <ul className="visually-hidden">
+            {GALLERY_ITEMS.map((item) => (
+              <li key={item.id}>{item.title} : {item.caption}</li>
+            ))}
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          className={styles.galleryPause}
+          aria-pressed={paused}
+          onClick={() => setPaused((current) => !current)}
+        >
+          {paused ? 'Reprendre l’animation' : 'Mettre l’animation en pause'}
+        </button>
 
         <p className={styles.galleryNote}>
           Rejoignez le mouvement. Rejoignez notre groupe WhatsApp pour suivre la campagne et
