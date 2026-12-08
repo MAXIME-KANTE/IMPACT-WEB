@@ -36,6 +36,13 @@
   flex-wrap: wrap;
 }
 
+.formError {
+  flex-basis: 100%;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .input {
   flex: 1 1 220px;
   min-height: 48px;
