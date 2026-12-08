@@ -1,0 +1,228 @@
+.strip {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(40px, 5vw, 60px);
+}
+
+.stripGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: stretch;
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stripTitle {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+}
+
+.stripText {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  color: var(--color-ink-2);
+  max-width: 46ch;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.input {
+  flex: 1 1 220px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.success {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.success svg {
+  color: var(--color-primary-active);
+  flex: none;
+}
+
+.ambassadorCard {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-md);
+  padding: clamp(26px, 3.4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ambassadorCard::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 180px;
+  height: 180px;
+  border: 22px solid rgba(254, 183, 14, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cardEyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.cardTitle {
+  color: #ffffff;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  max-width: 20ch;
+}
+
+.cardText {
+  color: var(--color-on-dark-muted);
+  font-size: 0.9375rem;
+  max-width: 44ch;
+}
+
+.ambassadorCard button {
+  margin-top: 6px;
+}
+
+/* Idea board */
+.ideas {
+  background: var(--color-surface);
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+.ideasGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.ideasTitle {
+  margin-top: 14px;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+}
+
+.ideasText {
+  margin-top: 14px;
+  color: var(--color-ink-2);
+  max-width: 46ch;
+}
+
+.ideasNote {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.ideasNote svg {
+  color: var(--color-primary-active);
+  flex: none;
+  margin-top: 3px;
+}
+
+.ideaForm {
+  display: grid;
+  gap: 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.ideasSuccess {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-md);
+  padding: clamp(24px, 3vw, 34px);
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+
+.ideasSuccess svg {
+  color: var(--color-primary);
+}
+
+.ideasSuccess h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+}
+
+.ideasSuccess p {
+  color: var(--color-on-dark-muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 860px) {
+  .stripGrid,
+  .ideasGrid {
+    grid-template-columns: 1fr;
+  }
+}

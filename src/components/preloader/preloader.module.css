@@ -1,0 +1,132 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  animation: overlayOut 600ms cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+  will-change: opacity, transform;
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 22px);
+  padding-inline: 20px;
+}
+
+.seal {
+  width: clamp(62px, 9vw, 96px);
+  height: auto;
+  flex: none;
+  opacity: 0;
+  animation:
+    sealIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    sealShift 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.wordBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--color-dark);
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-14px);
+  animation: wordReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+}
+
+.cycle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.55rem, 1.4vw, 0.75rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary-active);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: cycleIn 450ms ease-out 950ms forwards;
+}
+
+.overlayReduced {
+  animation: overlayOut 200ms ease-out 200ms forwards;
+}
+
+.overlayReduced .seal,
+.overlayReduced .word,
+.overlayReduced .cycle {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+@keyframes sealIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sealShift {
+  from {
+    transform: translateX(0) rotate(0deg);
+  }
+  to {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes wordReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes cycleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlayOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 360px) {
+  .word {
+    font-size: 2.2rem;
+  }
+}

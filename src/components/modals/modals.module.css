@@ -1,0 +1,103 @@
+.profile {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.profileImg,
+.profileInitials {
+  width: 132px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.profileInitials {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--color-dark);
+  background: var(--color-primary-soft);
+}
+
+.profileProgram {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-active);
+  margin-bottom: 10px;
+}
+
+.modalCta {
+  margin-top: 22px;
+}
+
+.articleBody p + p {
+  margin-top: 14px;
+}
+
+.articleImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+}
+
+.articleLead {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.programList {
+  display: grid;
+  gap: 18px;
+}
+
+.programRow {
+  padding-left: 16px;
+  border-left: 2px solid var(--color-primary);
+}
+
+.programRow h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.programRow p {
+  font-size: 0.9375rem;
+}
+
+.joinNote {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.joinNote svg {
+  color: var(--color-primary-active);
+  flex: none;
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+
+  .profileImg,
+  .profileInitials {
+    width: 100%;
+    max-width: 200px;
+  }
+}

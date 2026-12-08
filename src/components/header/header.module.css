@@ -1,0 +1,358 @@
+.utilityBar {
+  background: var(--color-dark);
+  color: var(--color-on-dark-muted);
+  font-size: 0.75rem;
+}
+
+.utilityInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 40px;
+  padding-block: 6px;
+}
+
+.utilityContacts {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.utilityLink,
+.utilityAddress {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-on-dark-muted);
+  transition: color var(--dur-fast) ease;
+}
+
+.utilityLink:hover {
+  color: var(--color-primary);
+}
+
+.utilityIcon {
+  color: var(--color-primary);
+  flex: none;
+}
+
+.utilityActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.utilityQuickAction {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.utilityQuickAction:hover {
+  color: var(--color-primary-hover);
+}
+
+.utilitySocials {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.socialIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  color: var(--color-on-dark-muted);
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.socialIcon:hover {
+  color: var(--color-dark);
+  background: var(--color-primary);
+}
+
+/* Sticky navigation */
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.siteHeaderOpen {
+  z-index: calc(var(--z-floating) + 10);
+}
+
+.siteHeaderScrolled {
+  border-bottom-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 78px;
+}
+
+.headerInner > :first-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.desktopNav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.navList {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 22px);
+}
+
+.navItem {
+  flex: 0 0 auto;
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding-block: 8px;
+  font-family: var(--font-display);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: color var(--dur-fast) ease;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--color-primary-active);
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerCta {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+.burgerBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+/* Mobile drawer */
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.mobileDrawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(86vw, 360px);
+  height: 100%;
+  background: var(--color-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow-y: auto;
+  animation: drawerIn 300ms var(--ease-out) both;
+}
+
+.mobileDrawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobileClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.mobileNavLink svg {
+  color: var(--color-primary);
+}
+
+.mobileDrawerFooter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileWhatsapp {
+  font-size: 0.8125rem;
+  color: var(--color-primary-active);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: center;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .utilityInner {
+    justify-content: center;
+  }
+
+  .utilityActions {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .headerInner {
+    gap: 12px;
+  }
+
+  .navList {
+    gap: 9px;
+  }
+
+  .navLink {
+    font-size: 0.6875rem;
+    letter-spacing: 0.025em;
+  }
+
+  .headerCta {
+    padding: 12px 14px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 1000px) {
+  .navList {
+    gap: 7px;
+  }
+
+  .navLink {
+    font-size: 0.65625rem;
+    letter-spacing: 0.01em;
+  }
+}
+
+@media (max-width: 940px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .burgerBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .headerCta {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .utilityContacts {
+    gap: 12px;
+    justify-content: center;
+    font-size: 0.6875rem;
+  }
+
+  .utilityAddress {
+    display: none;
+  }
+
+  .headerInner {
+    min-height: 68px;
+  }
+}
