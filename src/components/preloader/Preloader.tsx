@@ -10,8 +10,8 @@ interface PreloaderProps {
 export const Preloader: React.FC<PreloaderProps> = ({ onDone }) => {
   const reducedMotion = usePrefersReducedMotion();
   const [hidden, setHidden] = useState(false);
-  const totalMs = reducedMotion ? 500 : 2400;
-  const unlockMs = reducedMotion ? 200 : 1800;
+  const totalMs = reducedMotion ? 800 : 4500;
+  const unlockMs = reducedMotion ? 400 : 3500;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
