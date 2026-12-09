@@ -14,10 +14,23 @@ export const CAMPAIGN_CONTACTS = {
 } as const;
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
-  { id: 'accueil', label: 'Accueil', href: '#hero' },
-  { id: 'candidat', label: 'Le candidat', href: '#candidat' },
-  { id: 'vision', label: 'Notre vision', href: '#programme' },
-  { id: 'bureau', label: 'Le bureau', href: '#bureau' },
-  { id: 'partenaires', label: 'Partenaires', href: '#partenaires' },
-  { id: 'actualites', label: 'Actualités', href: '#actualites' }
+  { id: 'accueil', label: 'Accueil', href: '/' },
+  { id: 'candidat', label: 'Le candidat', href: '/candidat' },
+  { id: 'vision', label: 'Programme', href: '/programme' },
+  { id: 'bureau', label: 'Le bureau', href: '/bureau' },
+  { id: 'partenaires', label: 'Partenaires', href: '/partenaires' },
+  { id: 'actualites', label: 'Actualités', href: '/actualites' },
+  { id: 'galerie', label: 'Galerie', href: '/galerie' },
+  { id: 'soutiens', label: 'Soutiens', href: '/soutiens' },
+  { id: 'participer', label: 'Participer', href: '/participer' }
 ];
+
+const legacyRoutes: Record<string, string> = {
+  '#hero': '/', '#candidat': '/candidat', '#programme': '/programme', '#bureau': '/bureau',
+  '#partenaires': '/partenaires', '#actualites': '/actualites', '#galerie': '/galerie',
+  '#idees': '/participer', '#soutiens': '/soutiens'
+};
+
+export function legacyPath(hash: string) {
+  return legacyRoutes[hash];
+}

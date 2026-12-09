@@ -163,8 +163,31 @@
   color: var(--color-primary-active);
 }
 
-.navLink:hover::after {
+.navLink:hover::after,
+.navLinkActive::after {
   transform: scaleX(1);
+}
+
+.navLinkActive {
+  color: var(--color-ink);
+}
+
+.siteHeader {
+  border-bottom-color: var(--color-border);
+}
+
+.headerInner {
+  min-height: 86px;
+  max-width: 1440px;
+}
+
+.headerCta {
+  border-radius: 999px;
+  padding-inline: 22px;
+}
+
+.mobileNavLink[aria-current='page'] {
+  color: var(--color-primary-active);
 }
 
 .headerActions {
@@ -325,7 +348,7 @@
   }
 }
 
-@media (max-width: 940px) {
+@media (max-width: 1180px) {
   .desktopNav {
     display: none;
   }

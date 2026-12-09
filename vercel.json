@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/(candidat|programme|bureau|partenaires|actualites|galerie|soutiens|participer)", "destination": "/" }
+  ]
+}

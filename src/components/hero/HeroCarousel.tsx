@@ -17,10 +17,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, started }) =
   );
   const activeSlide = slides[activeIndex];
 
-  const scrollTo = (targetId: string) => {
-    const target = document.getElementById(targetId);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const targetPath = (targetId: string) => targetId === 'idees' ? '/participer' : `/${targetId}`;
 
   return (
     <section
@@ -81,21 +78,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ slides, started }) =
           <h1 className={styles.title}>{activeSlide.title}</h1>
           <p className={styles.description}>{activeSlide.description}</p>
           <div className={styles.actions}>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => scrollTo(activeSlide.primaryTargetId)}
-            >
+            <a href={targetPath(activeSlide.primaryTargetId)} className="btn-primary">
               {activeSlide.primaryLabel}
               <ArrowRight size={15} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={styles.secondaryLink}
-              onClick={() => scrollTo(activeSlide.secondaryTargetId)}
-            >
+            </a>
+            <a href={targetPath(activeSlide.secondaryTargetId)} className={styles.secondaryLink}>
               {activeSlide.secondaryLabel}
-            </button>
+            </a>
           </div>
         </div>
       </div>
