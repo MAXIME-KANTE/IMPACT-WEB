@@ -23,18 +23,25 @@
   color: var(--color-editorial-gold-dark);
 }
 
-.programVideoFrame {
-  overflow: hidden;
-  background: var(--color-dark);
-  border-radius: var(--radius-sm);
+.programGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
 }
 
-.programVideo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 652 / 362;
-  object-fit: contain;
+.programCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 180px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--color-bg);
 }
+
+.programCard h3 { font-size: 1.3rem; }
+.programCard p { color: var(--color-ink-2); line-height: 1.6; }
 
 .programFrame {
   position: relative;

@@ -1,7 +1,5 @@
 import React from 'react';
 import type { ProgramItem } from '../../data/campaign';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
-import programVideo from '../../assets/programme.mp4';
 import styles from './sections.module.css';
 
 interface PracticeAreasProps {
@@ -10,7 +8,6 @@ interface PracticeAreasProps {
 }
 
 export const PracticeAreas: React.FC<PracticeAreasProps> = ({ items, onOpenProgram }) => {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
   if (items.length === 0) return null;
 
   return (
@@ -36,23 +33,13 @@ export const PracticeAreas: React.FC<PracticeAreasProps> = ({ items, onOpenProgr
           </button>
         </div>
 
-        <div
-          ref={ref}
-          className={`${styles.programVideoFrame} ${isVisible ? 'is-visible' : ''} reveal`}
-        >
-          <video
-            className={styles.programVideo}
-            src={programVideo}
-            aria-label="Vidéo de présentation du programme"
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            preload="metadata"
-          >
-            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
-          </video>
+        <div className={styles.programGrid}>
+          {items.map((item) => (
+            <article className={styles.programCard} key={item.id}>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

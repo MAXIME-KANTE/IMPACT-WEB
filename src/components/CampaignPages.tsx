@@ -1,4 +1,5 @@
 import { HeroCarousel } from './hero/HeroCarousel';
+import { ScrollStatement } from './shared/ScrollStatement';
 import { EngagementStrip } from './banners/EngagementStrip';
 import { IdeaBoard } from './banners/DonateNowBar';
 import { PracticeAreas } from './sections/PracticeAreas';
@@ -30,13 +31,14 @@ const headings: Record<string, { eyebrow: string; title: string; description: st
 };
 
 export function CampaignPages({ path, started, openModal }: CampaignPagesProps) {
-  if (path === '/') return <HeroCarousel slides={HERO_SLIDES} started={started} />;
+  if (path === '/') return <><HeroCarousel slides={HERO_SLIDES} started={started} /><ScrollStatement label="Notre mouvement" text="Ensemble, écrivons une nouvelle page." /></>;
   const heading = headings[path];
   if (!heading) return <section className="page-intro"><div className="container"><span className="eyebrow">IMPACT</span><h1>Page introuvable.</h1><p>Cette page n’existe pas ou a été déplacée.</p><a className="btn-primary" href="/">Retour à l’accueil</a></div></section>;
 
   return (
     <>
       <div className="page-intro"><div className="container"><span className="eyebrow">{heading.eyebrow}</span><h1>{heading.title}</h1><p>{heading.description}</p></div></div>
+      <ScrollStatement key={path} label={heading.eyebrow} text={heading.title} />
       {path === '/candidat' && <><AttorneySpotlight onReadSpeech={() => openModal({ type: 'speech' })} /><StatsBand items={CAMPAIGN_STATS} /></>}
       {path === '/programme' && <PracticeAreas items={PROGRAM} onOpenProgram={() => openModal({ type: 'program' })} />}
       {path === '/bureau' && <TeamSection members={TEAM_MEMBERS} onSelectMember={(member) => openModal({ type: 'team', member })} />}
