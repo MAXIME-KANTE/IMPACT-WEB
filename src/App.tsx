@@ -1,94 +1,76 @@
-import { useCallback, useState } from 'react';
+import React, { startTransition, useCallback, useEffect, useState } from 'react';
 import { Preloader } from './components/preloader/Preloader';
-import { TopUtilityBar } from './components/header/TopUtilityBar';
 import { SiteHeader } from './components/header/SiteHeader';
-import { HeroCarousel } from './components/hero/HeroCarousel';
-import { EngagementStrip } from './components/banners/EngagementStrip';
-import { IdeaBoard } from './components/banners/DonateNowBar';
-import { PracticeAreas } from './components/sections/PracticeAreas';
-import { Testimonials } from './components/sections/Testimonials';
-import { TeamSection } from './components/sections/TeamSection';
-import { EmblemsStrip } from './components/sections/EmblemsStrip';
-import { Gallery } from './components/sections/Gallery';
-import { AttorneySpotlight } from './components/sections/AttorneySpotlight';
-import { StatsBand } from './components/sections/StatsBand';
-import { RecentNews } from './components/sections/RecentNews';
+import { CampaignPages } from './components/CampaignPages';
 import { SiteFooter } from './components/sections/SiteFooter';
 import { BackToTop } from './components/sections/BackToTop';
 import { CampaignModals, type ActiveModalState } from './components/modals/CampaignModals';
-import {
-  CAMPAIGN_STATS,
-  HERO_SLIDES,
-  PARTNER_GROUPS,
-  PROGRAM,
-  RECENT_NEWS,
-  TEAM_MEMBERS,
-  TESTIMONIALS,
-  TESTIMONIAL_IMAGE,
-  TESTIMONIAL_IMAGE_ALT
-} from './data/campaign';
+import { MAIN_NAV_ITEMS, legacyPath } from './data/navigation';
+
+const ViewTransition = (React as unknown as { ViewTransition?: React.ElementType }).ViewTransition;
+const paths = new Set(MAIN_NAV_ITEMS.map((item) => item.href));
+
+function currentPath() {
+  const legacy = legacyPath(window.location.hash);
+  return legacy || window.location.pathname.replace(/\/$/, '') || '/';
+}
 
 export function App() {
   const [modal, setModal] = useState<ActiveModalState>(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
-
+  const [path, setPath] = useState(currentPath);
   const handlePreloaderDone = useCallback(() => setPreloaderDone(true), []);
 
+  useEffect(() => {
+    const legacy = legacyPath(window.location.hash);
+    if (legacy) window.history.replaceState(null, '', legacy);
+    const onPopState = () => {
+      startTransition(() => setPath(currentPath()));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const label = MAIN_NAV_ITEMS.find((item) => item.href === path)?.label || 'Page introuvable';
+    document.title = `${label} | IMPACT · BDE Supdeco`;
+  }, [path]);
+
+  const navigate = (nextPath: string) => {
+    if (nextPath === path) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.history.pushState(null, '', nextPath);
+    setModal(null);
+    startTransition(() => setPath(nextPath));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest('a');
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin || link.hash || link.search) return;
+    if (!paths.has(link.pathname)) return;
+    event.preventDefault();
+    navigate(link.pathname);
+  };
+
+  const page = <CampaignPages path={path} started={preloaderDone} openModal={setModal} />;
+
   return (
-    <>
+    <div onClick={handleNavigation}>
       {!preloaderDone && <Preloader onDone={handlePreloaderDone} />}
-
-      <a href="#main-content" className="skip-link">
-        Aller au contenu principal
-      </a>
-
-      <TopUtilityBar onJoinTeam={() => setModal({ type: 'join' })} />
-
-      <SiteHeader onOpenProgram={() => setModal({ type: 'program' })} />
-
+      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
+      <SiteHeader currentPath={path} />
       <main id="main-content" tabIndex={-1}>
-        <HeroCarousel slides={HERO_SLIDES} started={preloaderDone} />
-
-        <EngagementStrip onJoin={() => setModal({ type: 'join' })} />
-
-        <PracticeAreas items={PROGRAM} onOpenProgram={() => setModal({ type: 'program' })} />
-
-        <IdeaBoard />
-
-        <Testimonials
-          items={TESTIMONIALS}
-          image={TESTIMONIAL_IMAGE}
-          imageAlt={TESTIMONIAL_IMAGE_ALT}
-        />
-
-        <TeamSection
-          members={TEAM_MEMBERS}
-          onSelectMember={(member) => setModal({ type: 'team', member })}
-        />
-
-        <EmblemsStrip groups={PARTNER_GROUPS} />
-
-        <Gallery />
-
-        <AttorneySpotlight onReadSpeech={() => setModal({ type: 'speech' })} />
-
-        <StatsBand items={CAMPAIGN_STATS} />
-
-        <RecentNews
-          articles={RECENT_NEWS}
-          onOpenArticle={(article) => setModal({ type: 'article', article })}
-        />
+        {ViewTransition ? <ViewTransition key={path} name="campaign-page" share="page-fade" enter="page-fade" exit="page-fade" default="none">{page}</ViewTransition> : page}
       </main>
-
-      <SiteFooter
-        onOpenProgram={() => setModal({ type: 'program' })}
-        onJoin={() => setModal({ type: 'join' })}
-      />
-
+      <SiteFooter onJoin={() => setModal({ type: 'join' })} />
       <BackToTop />
-
       <CampaignModals modal={modal} onClose={() => setModal(null)} />
-    </>
+    </div>
   );
 }
 

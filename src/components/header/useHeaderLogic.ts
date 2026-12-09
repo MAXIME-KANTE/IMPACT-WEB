@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function useHeaderLogic() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,11 +29,5 @@ export function useHeaderLogic() {
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = useCallback((href: string) => {
-    setMobileOpen(false);
-    const target = document.getElementById(href.replace('#', ''));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
-  return { navRef, isScrolled, mobileOpen, setMobileOpen, handleLinkClick };
+  return { navRef, isScrolled, mobileOpen, setMobileOpen };
 }

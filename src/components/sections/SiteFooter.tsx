@@ -6,11 +6,10 @@ import { ImpactLogo } from '../shared/ImpactLogo';
 import styles from './sections.module.css';
 
 interface SiteFooterProps {
-  onOpenProgram: () => void;
   onJoin: () => void;
 }
 
-export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenProgram, onJoin }) => {
+export const SiteFooter: React.FC<SiteFooterProps> = ({ onJoin }) => {
   return (
     <footer id="footer" className={styles.footer}>
       <div className="container">
@@ -58,9 +57,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onOpenProgram, onJoin })
                 <span>{CAMPAIGN_CONTACTS.campus}</span>
               </li>
               <li>
-                <button type="button" className={styles.footerTextButton} onClick={onOpenProgram}>
+                <a href="/programme" className={styles.footerLink}>
                   Programme de campagne
-                </button>
+                </a>
               </li>
             </ul>
           </div>

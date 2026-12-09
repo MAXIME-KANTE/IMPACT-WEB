@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
     },
   }],
   server: {
-    allowedHosts: ['sb-53t3s0tcyqwq.vercel.run']
+    allowedHosts: ['sb-53t3s0tcyqwq.vercel.run', 'sb-7hs31k3erool.vercel.run']
   },
   build: {
     outDir: 'dist',

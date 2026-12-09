@@ -10,7 +10,7 @@ interface ImpactLogoProps {
 export const ImpactLogo: React.FC<ImpactLogoProps> = ({ inverted = false, onClick }) => {
   return (
     <a
-      href="#hero"
+      href="/"
       className={`${styles.logo} ${inverted ? styles.logoInverted : ''}`}
       onClick={onClick}
       aria-label="IMPACT — BDE Supdeco 2026-2027, retour en haut"
