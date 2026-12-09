@@ -6,7 +6,7 @@
   place-items: center;
   overflow: hidden;
   background: var(--color-bg);
-  animation: overlayOut 600ms cubic-bezier(0.76, 0, 0.24, 1) 2.6s forwards;
+  animation: overlayOut 600ms cubic-bezier(0.76, 0, 0.24, 1) 1.4s forwards;
 }
 
 .lockup {
@@ -14,7 +14,7 @@
   align-items: center;
   gap: clamp(14px, 2.2vw, 22px);
   padding-inline: 20px;
-  animation: lockupOut 500ms cubic-bezier(0.76, 0, 0.24, 1) 2.55s both;
+  animation: lockupOut 500ms cubic-bezier(0.76, 0, 0.24, 1) 1.35s both;
 }
 
 .seal {
