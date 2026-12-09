@@ -46,16 +46,24 @@ export function ScrollStatement({ text, label }: ScrollStatementProps) {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
+    const resize = () => {
+      const travel = track.scrollWidth + window.innerWidth * 0.4;
+      const scrollDistance = Math.max(window.innerHeight * 2.2, travel * 1.3);
+      section.style.setProperty('--scroll-distance', `${scrollDistance}px`);
+      schedule();
+    };
+
     const configure = () => {
       if (active) {
         window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', schedule);
+        window.removeEventListener('resize', resize);
         window.cancelAnimationFrame(frame);
         frame = 0;
         active = false;
       }
       track.style.removeProperty('transform');
       section.style.removeProperty('--scroll-progress');
+      section.style.removeProperty('--scroll-distance');
       letters.forEach((letter) => {
         letter.style.removeProperty('transform');
         letter.style.removeProperty('opacity');
@@ -65,9 +73,9 @@ export function ScrollStatement({ text, label }: ScrollStatementProps) {
       section.dataset.motion = 'enabled';
       active = true;
       window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
-      update();
-      document.fonts.ready.then(() => { if (active) schedule(); });
+      window.addEventListener('resize', resize);
+      resize();
+      document.fonts.ready.then(() => { if (active) resize(); });
     };
 
     motion.addEventListener('change', configure);
@@ -75,7 +83,7 @@ export function ScrollStatement({ text, label }: ScrollStatementProps) {
     return () => {
       active = false;
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', resize);
       window.cancelAnimationFrame(frame);
       motion.removeEventListener('change', configure);
     };

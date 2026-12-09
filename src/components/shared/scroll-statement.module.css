@@ -36,7 +36,7 @@
 .progress { width: clamp(72px, 16vw, 180px); height: 2px; background: var(--color-dark-3); }
 .progress span { display: block; width: 100%; height: 100%; background: var(--color-primary); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; }
 
-.scene[data-motion='enabled'] { height: 260vh; height: 260svh; }
+.scene[data-motion='enabled'] { height: calc(100vh + var(--scroll-distance, 220vh)); height: calc(100svh + var(--scroll-distance, 220svh)); }
 .scene[data-motion='enabled'] .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .scene[data-motion='enabled'] .heading { overflow: visible; }
 .scene[data-motion='enabled'] .track { position: relative; width: max-content; flex-wrap: nowrap; will-change: transform; }
