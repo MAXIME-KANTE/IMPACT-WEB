@@ -2,12 +2,14 @@ import alkhLogo from '../../assets/images/partners/ALKHAMDOULILAH SERVICE INFORM
 import expressionLogo from '../../assets/images/partners/Expression.jpeg';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
+import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
 
 const PARTNERS = [
   { name: 'ALKHAMDOULILAH SERVICE INFORMATIQUE', logo: alkhLogo },
   { name: 'EXPRESSION', logo: expressionLogo },
   { name: 'CLUB ANGLAIS', logo: englishClubLogo },
   { name: 'CLUB INFORMATIQUE', logo: computerClubLogo },
+  { name: 'HORIZON DIGITAL', logo: horizonDigitalLogo },
 ];
 
 export function Partners() {

@@ -1,16 +1,53 @@
 import { useLayoutEffect, useRef } from 'react';
-import { MEDIA, TEAM } from '../data';
+import portrait5 from '../../assets/images/team-portrait-5.webp';
+import portrait6 from '../../assets/images/team-portrait-6.webp';
+import portrait7 from '../../assets/images/team-portrait-7.webp';
+import { TEAM, type TeamMember } from '../data';
 import { DESKTOP, gsap, prefersReducedMotion, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { createDepthScene } from '../lib/depthScene';
 
-const PHOTOS = [
-  ...TEAM.filter((member) => member.image).map((member) => member.image as string),
-  MEDIA.hero,
-  MEDIA.campus,
-  MEDIA.launch,
-  MEDIA.news,
+const NAMED_TEAM_MEMBERS = TEAM.filter((member) => member.image);
+const OPEN_TEAM_ROLES = TEAM.filter((member) => !member.image);
+const ADDITIONAL_TEAM_PHOTOS = [
+  { src: portrait5, alt: 'Portrait d’un membre de l’équipe en costume bleu et lunettes.' },
+  { src: portrait6, alt: 'Portrait d’une membre de l’équipe en uniforme et lunettes.' },
+  { src: portrait7, alt: 'Portrait d’un membre de l’équipe en costume tenant un téléphone.' },
 ];
+
+const PHOTOS = [
+  ...NAMED_TEAM_MEMBERS.map((member) => member.image as string),
+  ...ADDITIONAL_TEAM_PHOTOS.map((photo) => photo.src),
+];
+
+function renderTeamMember(member: TeamMember) {
+  return (
+    <figure key={member.id} style={{ margin: 0 }}>
+      {member.image ? (
+        <img src={member.image} alt={`${member.name} — ${member.role}`} loading="lazy" />
+      ) : (
+        <div
+          style={{
+            aspectRatio: '3 / 4',
+            display: 'grid',
+            placeItems: 'center',
+            border: '1px solid rgba(250,248,245,0.2)',
+            fontFamily: 'var(--font-display)',
+            fontSize: '2rem',
+            color: 'rgba(250,248,245,0.6)',
+          }}
+        >
+          {member.initials}
+        </div>
+      )}
+      <figcaption style={{ marginTop: 8, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(250,248,245,0.7)' }}>
+        {member.name}
+        <br />
+        <span style={{ color: 'rgba(250,248,245,0.45)' }}>{member.role}</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function TeamDepth() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -75,32 +112,13 @@ export function TeamDepth() {
       </div>
 
       <div className="bp-depth-grid" aria-hidden="false">
-        {TEAM.map((member) => (
-          <figure key={member.id} style={{ margin: 0 }}>
-            {member.image ? (
-              <img src={member.image} alt={`${member.name} — ${member.role}`} loading="lazy" />
-            ) : (
-              <div
-                style={{
-                  aspectRatio: '3 / 4',
-                  display: 'grid',
-                  placeItems: 'center',
-                  border: '1px solid rgba(250,248,245,0.2)',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '2rem',
-                  color: 'rgba(250,248,245,0.6)',
-                }}
-              >
-                {member.initials}
-              </div>
-            )}
-            <figcaption style={{ marginTop: 8, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(250,248,245,0.7)' }}>
-              {member.name}
-              <br />
-              <span style={{ color: 'rgba(250,248,245,0.45)' }}>{member.role}</span>
-            </figcaption>
+        {NAMED_TEAM_MEMBERS.map(renderTeamMember)}
+        {ADDITIONAL_TEAM_PHOTOS.map((photo) => (
+          <figure key={photo.src} style={{ margin: 0 }}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
           </figure>
         ))}
+        {OPEN_TEAM_ROLES.map(renderTeamMember)}
       </div>
     </section>
   );

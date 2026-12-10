@@ -3,6 +3,10 @@ import p1 from '../assets/images/PHOTO.jpg';
 import p2 from '../assets/images/PHOTO2.jpg';
 import p3 from '../assets/images/PHOTO3.jpg';
 import p4 from '../assets/images/PHOTO4.jpg';
+import candidatePortrait from '../assets/images/team-portrait-1.webp';
+import campaignDirectorPortrait from '../assets/images/team-portrait-2.webp';
+import communicationPortrait from '../assets/images/team-portrait-4.webp';
+import financePortrait from '../assets/images/team-portrait-3.webp';
 import p5 from '../assets/images/PHOTO5.jpg';
 import campusImg from '../assets/images/testimonial-building.webp';
 import newsLaunchImg from '../assets/images/news-donations.jpg';
@@ -38,7 +42,7 @@ export interface Stat {
 export const STATS: Stat[] = [
   { value: 25, label: 'Membres engagés' },
   { value: 12, label: 'Événements' },
-  { value: 4, label: 'Partenaires' },
+  { value: 5, label: 'Partenaires' },
   { value: 7, label: 'Jours de campagne' },
 ];
 
@@ -51,10 +55,10 @@ export interface TeamMember {
 }
 
 export const TEAM: TeamMember[] = [
-  { id: 'candidat', name: 'Ibrahima KA', role: 'Candidat', image: p1 },
-  { id: 'direction', name: 'Oumou K. Diallo', role: 'Directrice de campagne', image: p2 },
-  { id: 'com', name: 'Mouhamed Ndiaye', role: 'Communication', image: p3 },
-  { id: 'fin', name: 'Aïssatou Thiam', role: 'Finances', image: p4 },
+  { id: 'candidat', name: 'Ibrahima KA', role: 'Candidat', image: candidatePortrait },
+  { id: 'direction', name: 'Oumou K. Diallo', role: 'Directrice de campagne', image: campaignDirectorPortrait },
+  { id: 'com', name: 'Mouhamed Ndiaye', role: 'Communication', image: communicationPortrait },
+  { id: 'fin', name: 'Aïssatou Thiam', role: 'Finances', image: financePortrait },
   { id: 'ext', name: 'Mamadou Diallo', role: 'Relations extérieures', image: p5 },
   { id: 'rh', name: 'Poste à pourvoir', role: 'Ressources humaines', initials: 'RH' },
   { id: 'events', name: 'Poste à pourvoir', role: 'Responsable événements', initials: 'EV' },
