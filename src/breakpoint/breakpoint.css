@@ -600,20 +600,6 @@ body.bp-locked {
   color: var(--paper);
 }
 
-.bp-depth-foot {
-  position: absolute;
-  inset: auto var(--gutter) 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(250, 248, 245, 0.66);
-}
-
 .bp-depth-grid {
   display: grid;
   gap: 12px;
@@ -656,12 +642,6 @@ body.bp-locked {
     gap: 10px;
     padding-inline: var(--gutter);
   }
-
-  .bp-depth-foot {
-    position: static;
-    margin-top: 22px;
-    padding-inline: var(--gutter);
-  }
 }
 
 @media (max-width: 767px) {
@@ -681,13 +661,6 @@ body.bp-locked {
     align-items: flex-start;
     text-align: left;
     gap: 16px;
-  }
-
-  .bp-depth-foot {
-    position: static;
-    inset: auto;
-    margin-top: 22px;
-    padding-inline: var(--gutter);
   }
 
   .bp-depth-grid {

@@ -72,14 +72,6 @@ export function TeamDepth() {
           <br />
           <span className="bp-outline bp-outline--light">pour l’année</span>
         </h2>
-        <p className="bp-sms-text" style={{ maxWidth: '44ch', color: 'rgba(250,248,245,0.68)' }}>
-          Cinq visages, deux postes ouverts, une seule règle : dire ce qu’on fait, faire ce qu’on dit.
-        </p>
-      </div>
-
-      <div className="bp-depth-foot">
-        <span>05 membres · 02 postes à pourvoir</span>
-        <span>Portraits N&amp;B · profondeur Z</span>
       </div>
 
       <div className="bp-depth-grid" aria-hidden="false">
