@@ -6,10 +6,11 @@ import { scrollToId } from '../lib/motion';
 const LINKS = [
   { id: 'manifeste', label: 'Manifeste' },
   { id: 'equipe', label: 'Équipe' },
-  { id: 'poles', label: 'Pôles' },
+  { id: 'poles', label: 'Bureau' },
   { id: 'bilan', label: 'Bilan' },
   { id: 'faq', label: 'FAQ' },
   { id: 'galerie', label: 'Galerie' },
+  { id: 'programme', label: 'Programme' },
 ];
 
 export function Header() {
@@ -62,7 +63,7 @@ export function Header() {
       </nav>
 
       <div className="bp-header-actions">
-        <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('rejoindre')}>
+        <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('programme')}>
           Voter
         </button>
         <button
@@ -97,13 +98,13 @@ export function Header() {
             ))}
             <li>
               <a
-                href="#rejoindre"
+                href="#programme"
                 onClick={(event) => {
                   event.preventDefault();
-                  go('rejoindre');
+                  go('programme');
                 }}
               >
-                Nous rejoindre
+                Voir le programme
               </a>
             </li>
           </ul>

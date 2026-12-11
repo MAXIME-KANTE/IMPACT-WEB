@@ -96,8 +96,8 @@ export function Hero({ started }: HeroProps) {
             <button type="button" className="bp-btn bp-btn--paper" onClick={() => scrollToId('manifeste')}>
               Découvrir le programme
             </button>
-            <button type="button" className="bp-btn bp-btn--ghost" onClick={() => scrollToId('rejoindre')}>
-              Nous rejoindre
+            <button type="button" className="bp-btn bp-btn--ghost" onClick={() => scrollToId('programme')}>
+              Voir le programme
             </button>
           </div>
           <span className="bp-hero-scroll">Défiler ↓</span>

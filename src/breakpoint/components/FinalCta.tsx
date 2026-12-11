@@ -1,84 +1,257 @@
 import { useLayoutEffect, useRef } from 'react';
-import { CAMPAIGN, MEDIA } from '../data';
-import { DESKTOP, MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { CAMPAIGN } from '../data';
+import { gsap, hasReducedMotion } from '../lib/motion';
+
+const DIRECTIONS = ['right', 'left', 'left', 'right', 'right', 'left', 'right', 'left'] as const;
+
+const PROGRAMME = [
+  {
+    number: '01',
+    title: 'Pédagogie & vie académique',
+    sections: [
+      {
+        label: 'Pédagogie',
+        text:
+          'Système de tutorat & mentorat entre promotions, veille & liaison académique, ateliers de méthode et réussite, Réserve Académique (annales & ressources centralisées), dialogue mensuel avec l’administration.',
+      },
+      {
+        label: 'Vie académique',
+        text:
+          'Welcome Week+, Supdeco Fest trimestriel avec scènes ouvertes, eSport et mini-marché étudiant, Sup’Sport Days avec tournois inter-promos et journée fitness/santé.',
+      },
+    ],
+  },
+  {
+    number: '02',
+    title: 'Bien-être & santé mentale',
+    sections: [
+      { label: 'Semaine du Bien-être', text: 'Invités spécialisés et actions de prévention avec ANCS, Croix-Rouge…' },
+      { label: 'Écoute & Soutien', text: 'Entretiens anonymes avec des psychologues partenaires et formation de secouristes.' },
+      { label: 'FASE', text: 'Mise en place du Fonds d’Assistance et de Solidarité des Étudiants.' },
+    ],
+  },
+  {
+    number: '03',
+    title: 'Culture & développement personnel',
+    sections: [
+      { label: 'Culture Fridays', text: 'Projections-débats, cultures africaines & internationales, café littéraire, Semaine Culturelle & Foire des Talents, soutien aux clubs thématiques et sorties culturelles.' },
+      { label: 'Skills Boost Workshops', text: 'Prise de parole, leadership, gestion de projet, CV & pitch, soft skills et concours d’éloquence.' },
+    ],
+  },
+  {
+    number: '04',
+    title: 'Entrepreneuriat & carrière',
+    sections: [
+      { label: 'Sup’Business Challenge', text: 'Compétition d’idées encadrée par des entrepreneurs, prix pour les meilleurs projets, Vendredi du Pitch et ateliers de co-construction.' },
+      { label: 'Carrière Express Week', text: 'Simulations d’entretien, rencontres avec des experts business et mini-forum de stages.' },
+    ],
+  },
+  {
+    number: '05',
+    title: 'Engagement citoyen & solidarité',
+    sections: [
+      { label: 'Campus Solidaire', text: 'Collecte de vêtements, don de sang, mentorat scolaire, Panier Solidaires, Eco-Campus & Reboisement, Charte de vie collective et attestations d’engagement citoyen.' },
+      { label: 'Supdeco Green', text: 'Sensibilisation écologique, réduction du plastique, tri sélectif et journées « zéro déchet ».' },
+    ],
+  },
+  {
+    number: '06',
+    title: 'Digital & innovation',
+    sections: [
+      { label: 'Supdeco Pro-hub Vie Campus', text: 'Planning des activités, inscriptions en ligne, notifications d’événements et espace suggestions.' },
+      { label: 'Tech & Innovation Week', text: 'Ateliers IA, assistant IA intégré au Pro-hub pour les études et projets, sensibilisation à l’IA et réductions sur les outils IA : Claude, Gemini, Grok, ChatGPT.' },
+    ],
+  },
+  {
+    number: '07',
+    title: 'Intégration & communication',
+    sections: [
+      { label: 'Ambassadeurs de Promo', text: 'Un représentant par promo, remontée d’idées, écoute des affaires internes et appels à projets sportifs & entrepreneuriaux.' },
+      { label: 'Campus Voice', text: 'Boîte à idées physique & digitale, vote étudiant pour 1 grand événement par semestre et tableau de suivi public sous 24h : reçue, en traitement, résolue.' },
+      { label: 'Réalisation du mois', text: 'Publication rapide des plannings après chaque réunion avec l’administration.' },
+    ],
+  },
+  {
+    number: '08',
+    title: 'Transparence sur la gestion du BDE',
+    sections: [
+      { label: 'Open BDE', text: 'Publication systématique des états financiers après chaque événement.' },
+      { label: 'Autosuffisance financière', text: 'Activités génératrices de revenus pour le BDE.' },
+      { label: 'Rendez-vous du président', text: 'Bilan mensuel en direct sur les réseaux ou en assemblée ouverte, sans filtre.' },
+      { label: 'Règle de la double signature', text: 'Accord et signature conjointe du Président, du Trésorier et d’un conseil d’étudiants représentant chaque promo pour tout décaissement.' },
+    ],
+  },
+] as const;
 
 const FOOTER_COLUMNS = [
-  {
-    title: 'Campagne',
-    links: ['Manifeste', 'Programme', 'Pôles', 'Calendrier'],
-  },
-  {
-    title: 'Équipe',
-    links: ['Le bureau', 'Postes ouverts', 'Nous rejoindre', 'Partenaires'],
-  },
-  {
-    title: 'Ressources',
-    links: ['Budget public', 'Comptes rendus', 'Presse', 'Contact'],
-  },
+  { title: 'Campagne', links: ['Manifeste', 'Programme', 'Pôles', 'Calendrier'] },
+  { title: 'Équipe', links: ['Le bureau', 'Postes ouverts', 'Nous rejoindre', 'Partenaires'] },
+  { title: 'Ressources', links: ['Budget public', 'Comptes rendus', 'Presse', 'Contact'] },
 ];
 
 export function FinalCta() {
-  const rootRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const trackRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
+    const track = trackRef.current;
+    if (!track || hasReducedMotion()) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
-        if (titleRef.current) {
-          gsap.fromTo(
-            titleRef.current,
-            { filter: 'blur(18px)', opacity: 0.2 },
-            {
-              filter: 'blur(0px)',
-              opacity: 1,
-              duration: 1.2,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: root, start: 'top 60%', once: true },
-            },
-          );
-        }
-      });
-      mm.add('(max-width: 767px), (prefers-reduced-motion: reduce)', () => {
-        if (titleRef.current) {
-          gsap.from(titleRef.current, {
-            opacity: 0,
-            y: 26,
-            duration: 0.9,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: root, start: 'top 70%', once: true },
-          });
-        }
-      });
-    }, root);
+    const panels = Array.from(track.querySelectorAll<HTMLElement>('.bp-program-panel'));
+    const counter = track.querySelector<HTMLElement>('.bp-program-counter');
+    const segments = Array.from(track.querySelectorAll<HTMLButtonElement>('.bp-program-segment'));
 
-    return () => ctx.revert();
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+    const setPanelPosition = (position: number) => {
+      const sequence = clamp(position, 0, PROGRAMME.length);
+      const activeIndex = clamp(Math.round(sequence), 0, PROGRAMME.length - 1);
+
+      if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 08`;
+      segments.forEach((segment, index) => segment.setAttribute('aria-current', index === activeIndex ? 'step' : 'false'));
+
+      panels.forEach((panel, index) => {
+        const distance = sequence - index;
+        let offset = 0;
+
+        if (distance < -0.2) {
+          if (distance < -1.2) {
+            offset = DIRECTIONS[index] === 'right' ? 112 : -112;
+          } else {
+            const edge = DIRECTIONS[index] === 'right' ? 112 : -112;
+            const entered = clamp((distance + 1) / 0.8, 0, 1);
+            offset = edge * (1 - entered);
+          }
+        } else if (distance > 0.8 && index < PROGRAMME.length - 1) {
+          const progress = clamp((distance - 0.8) / 0.4, 0, 1);
+          const exit = DIRECTIONS[index] === 'right' ? -112 : 112;
+          offset = exit * progress;
+        }
+
+        gsap.set(panel, {
+          xPercent: offset,
+          opacity: Math.abs(offset) >= 112 ? 0 : 1,
+          zIndex: 10 - Math.abs(index - activeIndex),
+        });
+      });
+    };
+
+    gsap.set(panels, { xPercent: (_index, panel) => {
+      const index = panels.indexOf(panel);
+      return DIRECTIONS[index] === 'right' ? 112 : -112;
+    }, opacity: 0 });
+    gsap.set(panels[0], { xPercent: 0, opacity: 1 });
+    setPanelPosition(0);
+
+    const position = { value: 0 };
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: track,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1.2,
+        invalidateOnRefresh: true,
+      },
+    });
+    timeline.to(position, {
+      value: PROGRAMME.length,
+      duration: 1,
+      ease: 'none',
+      onUpdate: () => setPanelPosition(position.value),
+    });
+
+    const trigger = timeline.scrollTrigger;
+    return () => {
+      trigger?.kill();
+      timeline.kill();
+      gsap.set(panels, { clearProps: 'xPercent,opacity,zIndex' });
+    };
   }, []);
 
   return (
     <>
-      <section className="bp-final" id="rejoindre" ref={rootRef}>
-        <div className="bp-final-media">
-          <img src={MEDIA.launch} alt="Étudiants du campus Supdeco réunis" loading="lazy" />
-        </div>
-        <div className="bp-final-inner">
-          <p className="bp-kicker bp-kicker--light">09 — Le vote</p>
-          <h2 className="bp-final-title" ref={titleRef}>
-            Le campus
-            <br />
-            <span className="bp-outline bp-outline--light">est à vous</span>
-          </h2>
-          <div className="bp-final-actions">
-            <button type="button" className="bp-btn bp-btn--paper" onClick={() => scrollToId('faq')}>
-              Comment voter
-            </button>
-            <button type="button" className="bp-btn bp-btn--ghost" onClick={() => scrollToId('calendrier')}>
-              Venir nous voir
-            </button>
+      <section className="bp-program-track" id="programme" ref={trackRef} aria-label="Programme officiel IMPACT">
+        <div className="bp-program-scene">
+          <header className="bp-program-header">
+            <p>09 — Le programme</p>
+            <div className="bp-program-nav" aria-label="Navigation du programme">
+              <span className="bp-program-counter" aria-live="polite">01 / 08</span>
+              <div className="bp-program-segments">
+                {PROGRAMME.map((axis, index) => (
+                  <button
+                    type="button"
+                    className="bp-program-segment"
+                    aria-label={`Afficher l’axe ${index + 1} : ${axis.title}`}
+                    aria-current={index === 0 ? 'step' : 'false'}
+                    key={axis.number}
+                    onClick={() => {
+                      const rect = trackRef.current?.getBoundingClientRect();
+                      if (!rect || !trackRef.current) return;
+                      const top =
+                        window.scrollY +
+                        rect.top +
+                        (index / PROGRAMME.length) *
+                          (trackRef.current.offsetHeight - window.innerHeight);
+                      window.scrollTo({
+                        top,
+                        behavior: hasReducedMotion() ? 'auto' : 'smooth',
+                      });
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </header>
+
+          <div className="bp-program-stage">
+            {PROGRAMME.map((axis, index) => (
+              <article
+                className={`bp-program-panel${index % 2 === 1 ? ' bp-program-panel--dark' : ''}`}
+                aria-label={`Axe ${axis.number} — ${axis.title}`}
+                key={axis.number}
+              >
+                <div className="bp-program-panel-head">
+                  <p className="bp-program-kicker">Axe prioritaire</p>
+                  <span className="bp-program-number">{axis.number}</span>
+                </div>
+                <h2>{axis.title}</h2>
+                <div className="bp-program-body">
+                  {axis.sections.map((section) => (
+                    <section className="bp-program-action" key={section.label}>
+                      <h3>{section.label}</h3>
+                      <p>{section.text}</p>
+                    </section>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
+        </div>
+
+        <div className="bp-program-stack">
+          <header className="bp-program-stack-head">
+            <p>09 — Le programme</p>
+            <span>08 axes</span>
+          </header>
+          {PROGRAMME.map((axis, index) => (
+            <article
+              className={`bp-program-stack-card${index % 2 === 1 ? ' bp-program-panel--dark' : ''}`}
+              aria-label={`Axe ${axis.number} — ${axis.title}`}
+              key={axis.number}
+            >
+              <div className="bp-program-panel-head">
+                <p className="bp-program-kicker">Axe prioritaire</p>
+                <span className="bp-program-number">{axis.number}</span>
+              </div>
+              <h2>{axis.title}</h2>
+              <div className="bp-program-body">
+                {axis.sections.map((section) => (
+                  <section className="bp-program-action" key={section.label}>
+                    <h3>{section.label}</h3>
+                    <p>{section.text}</p>
+                  </section>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -87,19 +260,16 @@ export function FinalCta() {
           <div className="bp-footer-grid">
             <div className="bp-footer-brand">
               <strong>{CAMPAIGN.name}</strong>
-              <p>
-                {CAMPAIGN.slogan} Liste candidate au BDE Supdeco, {CAMPAIGN.cycle}.
-              </p>
+              <p>{CAMPAIGN.slogan} Liste candidate au BDE Supdeco, {CAMPAIGN.cycle}.</p>
               <p style={{ color: 'var(--accent)' }}>{CAMPAIGN.date}</p>
             </div>
-
             {FOOTER_COLUMNS.map((column) => (
               <div className="bp-footer-col" key={column.title}>
                 <h4>{column.title}</h4>
                 <ul>
                   {column.links.map((link) => (
                     <li key={link}>
-                      <a href="#top" onClick={(event) => event.preventDefault()}>
+                      <a href="#programme" onClick={(event) => event.preventDefault()}>
                         {link}
                       </a>
                     </li>
@@ -107,29 +277,15 @@ export function FinalCta() {
                 </ul>
               </div>
             ))}
-
             <div className="bp-footer-col">
               <h4>Réseaux</h4>
               <ul>
-                <li>
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer">
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a href="https://tiktok.com" target="_blank" rel="noreferrer">
-                    TikTok
-                  </a>
-                </li>
-                <li>
-                  <a href="https://discord.com" target="_blank" rel="noreferrer">
-                    Discord
-                  </a>
-                </li>
+                <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
+                <li><a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a></li>
+                <li><a href="https://discord.com" target="_blank" rel="noreferrer">Discord</a></li>
               </ul>
             </div>
           </div>
-
           <div className="bp-footer-bottom">
             <span>© 2026 {CAMPAIGN.name} · {CAMPAIGN.cycle}</span>
             <span>Site de campagne · contenu indicatif</span>

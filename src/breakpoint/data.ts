@@ -11,6 +11,12 @@ import p5 from '../assets/images/PHOTO5.jpg';
 import campusImg from '../assets/images/testimonial-building.webp';
 import newsLaunchImg from '../assets/images/news-donations.jpg';
 import newsCampusImg from '../assets/images/news-veterans.jpg';
+import boardCandidatePortrait from '../assets/images/board-ibrahima-khalil-ka.jpeg';
+import boardDirectorPortrait from '../assets/images/board-oumou-koulsoumy-diallo.jpeg';
+import boardMouhamedPortrait from '../assets/images/board-mouhamed-diaye.jpeg';
+import boardAbdoulPortrait from '../assets/images/board-abdoul-rakhmane.jpeg';
+import boardMdeyePortrait from '../assets/images/board-mdeye-wathe.jpeg';
+import boardAissatouPortrait from '../assets/images/board-aissatou-faye.jpeg';
 
 export const MEDIA = {
   hero: heroImg,
@@ -62,6 +68,45 @@ export const TEAM: TeamMember[] = [
   { id: 'ext', name: 'Mamadou Diallo', role: 'Relations extérieures', image: p5 },
   { id: 'rh', name: 'Poste à pourvoir', role: 'Ressources humaines', initials: 'RH' },
   { id: 'events', name: 'Poste à pourvoir', role: 'Responsable événements', initials: 'EV' },
+];
+
+export const BOARD_MEMBERS: TeamMember[] = [
+  {
+    id: 'ibrahima-khalil-ka',
+    name: 'Ibrahima Khalil KA',
+    role: "Candidat · Directeur d'Initiative Entrepreneuriale Estudiantine à Supdeco",
+    image: boardCandidatePortrait,
+  },
+  {
+    id: 'oumou-koulsoumy-diallo',
+    name: 'Oumou Koulsoumy Diallo',
+    role: 'Directrice de Campagne · Présidente du Club Anglais',
+    image: boardDirectorPortrait,
+  },
+  {
+    id: 'mouhamed-diaye',
+    name: 'Mouhamed Diaye',
+    role: "Dirigeant du Pôle Communication · PDG & Fondateur d'Expression",
+    image: boardMouhamedPortrait,
+  },
+  {
+    id: 'abdoul-rakhmane',
+    name: 'Abdoul Rakhmane',
+    role: "Membre de l'Équipe de Communication · Président d'ASI (Alkhamdoulilah Service Informatique)",
+    image: boardAbdoulPortrait,
+  },
+  {
+    id: 'mdeye-wathe',
+    name: 'Mdeye Wathe',
+    role: "Chargée de la Coordination · Membre de l'Équipe de Coordination",
+    image: boardMdeyePortrait,
+  },
+  {
+    id: 'aissatou-faye',
+    name: 'Aissatou Faye',
+    role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
+    image: boardAissatouPortrait,
+  },
 ];
 
 export interface Pole {

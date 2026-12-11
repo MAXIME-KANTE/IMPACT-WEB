@@ -91,7 +91,7 @@ export function Calendar() {
         </div>
 
         <div className="bp-calendar-cta">
-          <button type="button" className="bp-btn bp-btn--accent" onClick={() => scrollToId('rejoindre')}>
+          <button type="button" className="bp-btn bp-btn--accent" onClick={() => scrollToId('programme')}>
             S’inscrire aux événements
           </button>
           <button type="button" className="bp-btn bp-btn--ghost" onClick={() => scrollToId('poles')}>
