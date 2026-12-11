@@ -15,9 +15,24 @@ export function Poles() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    if (!isDesktop || !section || !track || prefersReducedMotion()) return;
+    if (!section || !track || prefersReducedMotion()) return;
 
     const cards = Array.from(track.querySelectorAll<HTMLElement>('.bp-pole-card'));
+    if (!isDesktop) {
+      const ctx = gsap.context(() => {
+        gsap.from(cards, {
+          opacity: 0,
+          y: 16,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
+        });
+      }, section);
+
+      return () => ctx.revert();
+    }
+
     const setActive = (index: number) => {
       cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
       if (counterRef.current) counterRef.current.textContent = String(index + 1).padStart(2, '0');

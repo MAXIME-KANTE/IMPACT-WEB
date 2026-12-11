@@ -1,106 +1,119 @@
-import { useEffect, useRef, useState } from 'react';
-import { PASSES } from '../data';
-import type { Billing } from '../data';
-import { gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { useLayoutEffect, useRef } from 'react';
+import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
 
-const formatPrice = (value: number) => (value === 0 ? '0' : new Intl.NumberFormat('fr-FR').format(value));
+const PILLARS = [
+  {
+    number: '01',
+    name: 'Vie des clubs',
+    summary: 'Services rendus aux clubs de SUPDECO.',
+    points: [
+      'Appui aux bureaux de clubs',
+      'Coordination inter-associative',
+      'Relais actif sur le campus',
+    ],
+  },
+  {
+    number: '02',
+    name: 'Événementiel',
+    summary: "Participation à l'organisation d'événements.",
+    points: [
+      'Logistique et préparation terrain',
+      'Mobilisation des étudiants',
+      'Animation de la vie de campus',
+    ],
+  },
+  {
+    number: '03',
+    name: 'BDE précédent',
+    summary: 'Ancien membre du Bureau des Étudiants.',
+    points: [
+      'Maîtrise des rouages du BDE',
+      'Expérience directe des projets',
+      'Continuité et efficacité dès le jour 1',
+      'Connaissance des attentes étudiantes',
+    ],
+    featured: true,
+  },
+  {
+    number: '04',
+    name: 'Proximité',
+    summary: 'Engagement quotidien auprès des promos.',
+    points: [
+      'Écoute et accompagnement',
+      'Lien entre étudiants et campus',
+      'Force de proposition concrète',
+    ],
+  },
+];
 
 export function Passes() {
-  const [billing, setBilling] = useState<Billing>('year');
-  const pricesRef = useRef<Record<string, HTMLSpanElement | null>>({});
+  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    Object.entries(pricesRef.current).forEach(([id, node]) => {
-      const pass = PASSES.find((item) => item.id === id);
-      if (!pass || !node) return;
-      const target = billing === 'week' ? pass.priceWeek : pass.priceYear;
-      const from = Number(node.dataset.value ?? target);
-      node.dataset.value = String(target);
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-      if (prefersReducedMotion()) {
-        node.textContent = formatPrice(target);
-        return;
-      }
-
-      const counter = { value: from };
-      gsap.to(counter, {
-        value: target,
-        duration: 0.7,
+    const mm = gsap.matchMedia();
+    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+      gsap.from(section.querySelectorAll('.bp-pillar-card'), {
+        opacity: 0,
+        y: 18,
+        duration: 0.55,
+        stagger: 0.07,
         ease: 'power2.out',
-        overwrite: true,
-        onUpdate: () => {
-          node.textContent = formatPrice(Math.round(counter.value));
+        scrollTrigger: {
+          trigger: section.querySelector('.bp-bilan-grid') ?? section,
+          start: 'top 84%',
+          once: true,
         },
       });
     });
-  }, [billing]);
+
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section className="bp-section bp-passes" id="pass">
+    <section className="bp-section bp-bilan" id="bilan" ref={sectionRef}>
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">04 — Pass campagne</p>
-            <h2 className="bp-h2" style={{ marginTop: 18 }}>
-              Choisis ton
+            <p className="bp-kicker">04 — Bilan & engagement</p>
+            <h2
+              aria-label="Un parcours au service de SUPDECO"
+              className="bp-h2"
+              style={{ marginTop: 18 }}
+            >
+              Un parcours au service
               <br />
-              <span className="bp-outline">accès</span>
+              <span className="bp-outline">de SUPDECO</span>
             </h2>
           </div>
-          <div>
-            <p className="bp-lede" style={{ marginBottom: 18 }}>
-              Quatre niveaux, un seul prix affiché. Le pass annuel inclut 15 % de réduction sur
-              l’ensemble des événements.
-            </p>
-            <div className="bp-billing" role="group" aria-label="Période de facturation">
-              <button
-                type="button"
-                aria-pressed={billing === 'week'}
-                onClick={() => setBilling('week')}
-              >
-                Semaine
-              </button>
-              <button
-                type="button"
-                aria-pressed={billing === 'year'}
-                onClick={() => setBilling('year')}
-              >
-                Année <small>−15 %</small>
-              </button>
-            </div>
-          </div>
+          <p className="bp-lede">
+            Les services rendus aux clubs et au campus par Ibrahima KA témoignent d’un engagement
+            concret au service des étudiants.
+          </p>
         </div>
 
-        <div className="bp-passes-grid">
-          {PASSES.map((pass) => (
-            <article className={`bp-pass${pass.featured ? ' bp-pass--featured' : ''}`} key={pass.id}>
-              {pass.featured ? <span className="bp-pass-badge">Le plus pris</span> : null}
-              <p className="bp-pass-name">{pass.name}</p>
-              <p className="bp-pass-price">
-                <span
-                  data-value={pass.priceYear}
-                  data-pass-id={pass.id}
-                  ref={(node) => {
-                    pricesRef.current[pass.id] = node;
-                  }}
-                >
-                  {formatPrice(pass.priceYear)}
-                </span>
-                <small>FCFA / {billing === 'week' ? 'sem.' : 'an'}</small>
+        <div className="bp-bilan-grid">
+          {PILLARS.map((pillar) => (
+            <article
+              aria-labelledby={`bp-pillar-${pillar.number}`}
+              className={`bp-pillar-card${pillar.featured ? ' bp-pillar-card--featured' : ''}`}
+              key={pillar.number}
+            >
+              {pillar.featured ? <span className="bp-pillar-badge">Expérience clé</span> : null}
+              <p className="bp-pillar-name">{pillar.name}</p>
+              <p className="bp-pillar-number" aria-hidden="true">
+                {pillar.number}
               </p>
-              <p className="bp-pass-pitch">{pass.pitch}</p>
-              <ul>
-                {pass.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
+              <h3 className="bp-pillar-summary" id={`bp-pillar-${pillar.number}`}>
+                {pillar.summary}
+              </h3>
+              <ul className="bp-pillar-list">
+                {pillar.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
-              <button
-                type="button"
-                className={`bp-btn${pass.featured ? ' bp-btn--accent' : ''}`}
-                onClick={() => scrollToId('rejoindre')}
-              >
-                Choisir
-              </button>
             </article>
           ))}
         </div>

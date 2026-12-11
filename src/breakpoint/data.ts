@@ -124,54 +124,6 @@ export const POLES: Pole[] = [
   },
 ];
 
-export type Billing = 'week' | 'year';
-
-export interface Pass {
-  id: string;
-  name: string;
-  priceWeek: number;
-  priceYear: number;
-  featured?: boolean;
-  pitch: string;
-  features: string[];
-}
-
-export const PASSES: Pass[] = [
-  {
-    id: 'gratuit',
-    name: 'Étudiant',
-    priceWeek: 0,
-    priceYear: 0,
-    pitch: 'Pour suivre la campagne.',
-    features: ['Accès aux stands', 'Newsletter', 'Vote du BDE'],
-  },
-  {
-    id: 'standard',
-    name: 'Membre',
-    priceWeek: 2000,
-    priceYear: 9000,
-    pitch: 'Pour vivre les événements.',
-    features: ['Soirées campus', 'Tarifs réduits', 'Goodies de la promo'],
-  },
-  {
-    id: 'vip',
-    name: 'Pass VIP',
-    priceWeek: 5000,
-    priceYear: 22000,
-    featured: true,
-    pitch: 'L’accès complet, sans file.',
-    features: ['Entrée prioritaire', 'WEI inclus', 'Rencontre avec le bureau', 'Merch exclusif'],
-  },
-  {
-    id: 'asso',
-    name: 'Asso',
-    priceWeek: 15000,
-    priceYear: 60000,
-    pitch: 'Pour les associations du campus.',
-    features: ['Stand dédié', 'Co-organisation', 'Visibilité partenaires'],
-  },
-];
-
 export interface FaqItem {
   q: string;
   a: string;

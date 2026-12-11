@@ -1,8 +1,10 @@
+import { useLayoutEffect, useRef } from 'react';
 import alkhLogo from '../../assets/images/partners/ALKHAMDOULILAH SERVICE INFORMATIQUE.webp';
 import expressionLogo from '../../assets/images/partners/Expression.jpeg';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
 import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
+import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
 
 const PARTNERS = [
   { name: 'ALKHAMDOULILAH SERVICE INFORMATIQUE', logo: alkhLogo },
@@ -13,8 +15,33 @@ const PARTNERS = [
 ];
 
 export function Partners() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+      gsap.from(section.querySelectorAll('.bp-partner-card'), {
+        opacity: 0,
+        y: 18,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: section.querySelector('.bp-partners-grid') ?? section,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section className="bp-section bp-partners" id="partenaires">
+    <section className="bp-section bp-partners" id="partenaires" ref={sectionRef}>
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>

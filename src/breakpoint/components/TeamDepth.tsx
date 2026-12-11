@@ -59,7 +59,36 @@ export function TeamDepth() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!isDesktop || !section || !canvas || prefersReducedMotion()) return;
+    if (!section || prefersReducedMotion()) return;
+
+    if (!isDesktop) {
+      const ctx = gsap.context(() => {
+        gsap.from('.bp-depth-stage > *', {
+          opacity: 0,
+          y: 16,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
+        });
+        gsap.from('.bp-depth-grid > *', {
+          opacity: 0,
+          y: 14,
+          duration: 0.5,
+          stagger: 0.055,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.bp-depth-grid',
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      }, section);
+
+      return () => ctx.revert();
+    }
+
+    if (!canvas) return;
 
     const scene = createDepthScene(canvas, PHOTOS);
     const title = titleRef.current;

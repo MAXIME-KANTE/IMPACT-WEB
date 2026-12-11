@@ -1,11 +1,43 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { FAQ } from '../data';
+import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+      gsap.from(section.querySelector('.bp-faq-side'), {
+        opacity: 0,
+        y: 16,
+        duration: 0.55,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: section, start: 'top 84%', once: true },
+      });
+      gsap.from(section.querySelectorAll('.bp-faq-item'), {
+        opacity: 0,
+        y: 12,
+        duration: 0.45,
+        stagger: 0.06,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: section.querySelector('.bp-faq-list') ?? section,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section className="bp-section bp-faq" id="faq">
+    <section className="bp-section bp-faq" id="faq" ref={sectionRef}>
       <div className="bp-wrap">
         <div className="bp-faq-grid">
           <div className="bp-faq-side">

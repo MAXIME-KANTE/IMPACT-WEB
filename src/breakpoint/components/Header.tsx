@@ -7,7 +7,7 @@ const LINKS = [
   { id: 'manifeste', label: 'Manifeste' },
   { id: 'equipe', label: 'Équipe' },
   { id: 'poles', label: 'Pôles' },
-  { id: 'pass', label: 'Pass' },
+  { id: 'bilan', label: 'Bilan' },
   { id: 'faq', label: 'FAQ' },
   { id: 'galerie', label: 'Galerie' },
 ];

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CAMPAIGN, MEDIA } from '../data';
-import { DESKTOP, MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { DESKTOP, MOBILE, MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
 
 interface HeroProps {
   started: boolean;
@@ -36,6 +36,19 @@ export function Hero({ started }: HeroProps) {
         gsap.to(mediaRef.current, {
           yPercent: 8,
           scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+      mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+        gsap.to(mediaRef.current, {
+          yPercent: 2,
           ease: 'none',
           scrollTrigger: {
             trigger: root,

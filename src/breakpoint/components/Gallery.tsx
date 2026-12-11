@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { GALLERY } from '../data';
-import { DESKTOP, ScrollTrigger, prefersReducedMotion } from '../lib/motion';
+import { DESKTOP, ScrollTrigger, gsap, prefersReducedMotion } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { createGalleryScene } from '../lib/galleryScene';
 
@@ -48,7 +48,41 @@ export function Gallery() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!isDesktop || !section || !canvas || prefersReducedMotion()) return;
+    if (!section || prefersReducedMotion()) return;
+
+    if (!isDesktop) {
+      const ctx = gsap.context(() => {
+        gsap.from('.bp-gallery .bp-section-head > *', {
+          opacity: 0,
+          y: 14,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.bp-gallery .bp-section-head',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+        gsap.from('.bp-gallery-tile', {
+          opacity: 0,
+          y: 12,
+          scale: 0.98,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.bp-gallery-stage',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      }, section);
+
+      return () => ctx.revert();
+    }
+
+    if (!canvas) return;
 
     const scene = createGalleryScene(
       canvas,
