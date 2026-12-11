@@ -165,10 +165,18 @@ body.bp-locked {
 }
 
 .bp-btn:hover,
-.bp-btn:focus-visible {
+.bp-btn:focus-visible,
+.bp-btn:active {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+/* Retour au doigt : le tap donne le même retour que le survol desktop. */
+@media (hover: none) {
+  .bp-btn:active {
+    transform: translateY(1px);
+  }
 }
 
 .bp-btn--accent {
@@ -316,6 +324,12 @@ body.bp-locked {
   font-size: 1.4rem;
   text-transform: uppercase;
   color: var(--charcoal);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.bp-mobile-nav a:active {
+  background: var(--line-soft);
+  color: var(--accent-deep);
 }
 
 @media (min-width: 1024px) {
@@ -645,6 +659,24 @@ body.bp-locked {
 }
 
 @media (max-width: 767px) {
+  /* Carte active au doigt : même mise en avant que l’épingle desktop. */
+  .bp-board-card {
+    position: relative;
+  }
+
+  .bp-board-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(247, 246, 242, 0.55);
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  .bp-board-card.is-active::after {
+    opacity: 0;
+  }
+
   .bp-depth {
     min-height: 0;
     padding-block: var(--section-y);
@@ -807,14 +839,16 @@ body.bp-locked {
 }
 
 .bp-poles-arrow:hover,
-.bp-poles-arrow:focus-visible {
+.bp-poles-arrow:focus-visible,
+.bp-poles-arrow:active {
   border-color: var(--charcoal);
   background: var(--charcoal);
   color: var(--paper);
 }
 
 .bp-pole-media img:hover,
-.bp-board-card:focus-within .bp-pole-media img {
+.bp-board-card:focus-within .bp-pole-media img,
+.bp-board-card.is-active .bp-pole-media img {
   filter: grayscale(0) contrast(1);
   transform: scale(1.03);
 }
@@ -863,11 +897,6 @@ body.bp-locked {
 
   .bp-board-card.is-active {
     opacity: 1;
-  }
-
-  .bp-board-card.is-active .bp-pole-media img {
-    filter: grayscale(0) contrast(1);
-    transform: scale(1.03);
   }
 }
 
@@ -1742,7 +1771,8 @@ body.bp-locked {
   transition: color 0.25s var(--ease);
 }
 
-.bp-footer-col a:hover {
+.bp-footer-col a:hover,
+.bp-footer-col a:active {
   color: var(--accent);
 }
 
@@ -1784,17 +1814,6 @@ body.bp-locked {
   will-change: transform;
 }
 
-.bp-preloader-top {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 6px;
-  font-size: 10.5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(17, 17, 17, 0.68);
-}
-
 .bp-preloader-center {
   position: absolute;
   top: 50%;
@@ -1808,15 +1827,6 @@ body.bp-locked {
 .bp-preloader-word-stage {
   width: 100%;
   text-align: center;
-}
-
-.bp-preloader-index {
-  display: block;
-  margin-bottom: 18px;
-  color: rgba(17, 17, 17, 0.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
 }
 
 .bp-preloader-word-mask {
@@ -1930,67 +1940,7 @@ body.bp-locked {
   white-space: nowrap;
 }
 
-.bp-preloader-bottom {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: end;
-  gap: clamp(12px, 2vw, 24px);
-}
-
-.bp-preloader-skip {
-  padding: 6px 0;
-  border: 0;
-  background: transparent;
-  color: #111111;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  opacity: 0.5;
-  cursor: pointer;
-  transition: opacity 180ms ease;
-}
-
-.bp-preloader-skip:hover,
-.bp-preloader-skip:focus-visible {
-  opacity: 1;
-}
-
-.bp-preloader-skip:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: 5px;
-}
-
-.bp-preloader-count {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 0.8;
-  font-variant-numeric: tabular-nums;
-  color: #111111;
-}
-
-.bp-preloader-bar {
-  position: relative;
-  flex: 1;
-  height: 1px;
-  margin-bottom: 10px;
-  background: rgba(17, 17, 17, 0.16);
-  overflow: hidden;
-}
-
-.bp-preloader-bar span {
-  display: block;
-  height: 100%;
-  background: #111111;
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
 @media (max-width: 480px) {
-  .bp-preloader-top {
-    font-size: 9px;
-    letter-spacing: 0.08em;
-  }
-
   .bp-preloader-word {
     font-size: clamp(1.9rem, 8.6vw, 2.5rem);
   }
@@ -2015,20 +1965,6 @@ body.bp-locked {
   .bp-preloader-slogan {
     font-size: 9px;
     letter-spacing: 0.04em;
-  }
-
-  .bp-preloader-bottom {
-    gap: 10px;
-  }
-
-  .bp-preloader-skip {
-    max-width: 88px;
-    font-size: 9px;
-    text-align: left;
-  }
-
-  .bp-preloader-count {
-    font-size: clamp(2.6rem, 12vw, 3.4rem);
   }
 }
 

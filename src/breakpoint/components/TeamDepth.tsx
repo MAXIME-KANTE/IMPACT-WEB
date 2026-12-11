@@ -63,19 +63,32 @@ export function TeamDepth() {
 
     if (!isDesktop) {
       const ctx = gsap.context(() => {
-        gsap.from('.bp-depth-stage > *', {
+        gsap.from('.bp-depth-stage .bp-kicker', {
           opacity: 0,
           y: 16,
           duration: 0.55,
-          stagger: 0.08,
           ease: 'power2.out',
           scrollTrigger: { trigger: section, start: 'top 82%', once: true },
         });
+        if (titleRef.current) {
+          gsap.fromTo(
+            titleRef.current,
+            { filter: 'blur(10px)', opacity: 0.25, y: 20 },
+            {
+              filter: 'blur(0px)',
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: section, start: 'top 82%', once: true },
+            },
+          );
+        }
         gsap.from('.bp-depth-grid > *', {
           opacity: 0,
-          y: 14,
-          duration: 0.5,
-          stagger: 0.055,
+          y: 22,
+          duration: 0.55,
+          stagger: 0.06,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.bp-depth-grid',

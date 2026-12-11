@@ -5,6 +5,9 @@ import { FinalCta } from './FinalCta';
 vi.mock('../lib/motion', () => ({
   gsap: {
     set: vi.fn(),
+    from: vi.fn(),
+    matchMedia: vi.fn(() => ({ add: vi.fn(), revert: vi.fn() })),
+    utils: { toArray: vi.fn(() => []) },
     timeline: vi.fn(() => ({
       to: vi.fn(),
       kill: vi.fn(),

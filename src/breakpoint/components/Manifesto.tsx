@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { MANIFESTO, STATS } from '../data';
 import {
-  DESKTOP,
-  MOBILE,
   MOTION_OK,
   SplitText,
   ScrollTrigger,
@@ -42,17 +40,8 @@ export function Manifesto() {
     }, root);
 
     const mm = gsap.matchMedia();
-    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-      gsap.from(text, {
-        opacity: 0,
-        y: 22,
-        duration: 0.75,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: text, start: 'top 86%', once: true },
-      });
-    });
-
-    mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
+    /* Le manifeste se colore mot à mot sur toutes les tailles d’écran. */
+    mm.add(MOTION_OK, () => {
       let disposed = false;
       let split: SplitText | null = null;
 

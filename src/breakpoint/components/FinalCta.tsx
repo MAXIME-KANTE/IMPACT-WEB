@@ -96,6 +96,28 @@ export function FinalCta() {
     const track = trackRef.current;
     if (!track || hasReducedMotion()) return;
 
+    const mm = gsap.matchMedia();
+
+    /* Téléphone : les cartes empilées entrent au défilement. */
+    mm.add('(max-width: 639px)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>('.bp-program-stack-card');
+      const entrance = gsap.from(cards, {
+        opacity: 0,
+        y: 34,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.12,
+        scrollTrigger: { trigger: '.bp-program-stack', start: 'top 82%', once: true },
+      });
+
+      return () => {
+        entrance.scrollTrigger?.kill();
+        entrance.kill();
+      };
+    });
+
+    /* Desktop et tablette : panneaux pilotés par le scroll de la piste. */
+    mm.add('(min-width: 640px)', () => {
     const panels = Array.from(track.querySelectorAll<HTMLElement>('.bp-program-panel'));
     const counter = track.querySelector<HTMLElement>('.bp-program-counter');
     const segments = Array.from(track.querySelectorAll<HTMLButtonElement>('.bp-program-segment'));
@@ -164,6 +186,9 @@ export function FinalCta() {
       timeline.kill();
       gsap.set(panels, { clearProps: 'xPercent,opacity,zIndex' });
     };
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

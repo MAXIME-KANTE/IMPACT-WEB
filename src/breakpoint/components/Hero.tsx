@@ -47,17 +47,22 @@ export function Hero({ started }: HeroProps) {
         });
       });
       mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-        gsap.to(mediaRef.current, {
-          yPercent: 2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-            invalidateOnRefresh: true,
+        gsap.fromTo(
+          mediaRef.current,
+          { yPercent: -4, scale: 1.02 },
+          {
+            yPercent: 6,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
           },
-        });
+        );
       });
     }, root);
 

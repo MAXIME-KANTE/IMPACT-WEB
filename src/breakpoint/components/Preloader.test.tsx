@@ -164,58 +164,55 @@ afterEach(() => {
 });
 
 describe('Preloader', () => {
-  it('plays each word for five seconds, completes the reveal, and calls its callbacks', () => {
+  it('shows each word for 1.50 seconds, then reveals the lockup and calls its callbacks', () => {
     const onTransitionStart = vi.fn();
     const onDone = vi.fn();
 
     render(<Preloader onTransitionStart={onTransitionStart} onDone={onDone} />);
 
     expect(screen.getByRole('status')).toHaveTextContent('');
-    expect(screen.getByLabelText('Progression')).toHaveTextContent('000');
     act(() => vi.advanceTimersByTime(0));
     expect(screen.getByRole('status')).toHaveTextContent('SUPDECO');
 
     let previousWord = 'SUPDECO';
-    for (const [index, word] of ['BDE', 'VIE ASSOCIATIVE', 'COMPÉTENCES', 'LEADERSHIP'].entries()) {
-      act(() => vi.advanceTimersByTime(4999));
+    for (const word of ['BDE', 'VIE ASSOCIATIVE', 'COMPÉTENCES', 'LEADERSHIP']) {
+      act(() => vi.advanceTimersByTime(1499));
       expect(screen.getByRole('status')).toHaveTextContent(previousWord);
       act(() => vi.advanceTimersByTime(1));
       expect(screen.getByRole('status')).toHaveTextContent(word);
-      expect(screen.getByText(`${String(index + 2).padStart(2, '0')} / 05`)).toBeInTheDocument();
       previousWord = word;
     }
 
-    act(() => vi.advanceTimersByTime(5000));
+    act(() => vi.advanceTimersByTime(1500));
     expect(screen.getByRole('status')).toHaveTextContent(
       'IMPACT. Ensemble, écrivons une nouvelle page.',
     );
-    expect(screen.getByLabelText('Progression')).toHaveTextContent('085');
     expect(screen.getByText('IMPACT')).toBeInTheDocument();
     expect(screen.getByText('Ensemble, écrivons une nouvelle page.')).toBeInTheDocument();
     expect(onTransitionStart).not.toHaveBeenCalled();
 
-    act(() => vi.advanceTimersByTime(2600));
-    expect(screen.getByLabelText('Progression')).toHaveTextContent('100');
-    act(() => vi.advanceTimersByTime(220));
+    act(() => vi.advanceTimersByTime(2819));
+    expect(onTransitionStart).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
     expect(onTransitionStart).toHaveBeenCalledOnce();
     act(() => vi.advanceTimersByTime(800));
     expect(onDone).toHaveBeenCalledOnce();
   });
 
-  it('starts the curtain immediately when the skip button is clicked', () => {
+  it('renders no skip control, progress counter, and no cycle label', () => {
+    setViewport(1024, 768);
     const onTransitionStart = vi.fn();
     const onDone = vi.fn();
     render(<Preloader onTransitionStart={onTransitionStart} onDone={onDone} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /passer l’intro/i }));
-
-    expect(onTransitionStart).toHaveBeenCalledOnce();
-    expect(onDone).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(800));
-    expect(onDone).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Progression')).not.toBeInTheDocument();
+    expect(document.querySelector('.bp-preloader-top')).toBeNull();
+    expect(document.querySelector('.bp-preloader-index')).toBeNull();
+    expect(screen.queryByText('BDE Supdeco 2026-2027')).not.toBeInTheDocument();
   });
 
-  it('renders and remains operable at 375×812', () => {
+  it('renders and completes the intro at 375×812', () => {
     setViewport(375, 812);
     const onTransitionStart = vi.fn();
     const onDone = vi.fn();
@@ -223,8 +220,9 @@ describe('Preloader', () => {
 
     expect(window.matchMedia('(max-width: 768px)').matches).toBe(true);
     expect(document.querySelector('.bp-preloader')).toBeInTheDocument();
+    expect(document.querySelectorAll('.bp-preloader-word')).toHaveLength(5);
     fireEvent(window, new Event('resize'));
-    fireEvent.click(screen.getByRole('button', { name: /passer l’intro/i }));
+    act(() => vi.advanceTimersByTime(10320));
     expect(onTransitionStart).toHaveBeenCalledOnce();
     act(() => vi.advanceTimersByTime(800));
     expect(onDone).toHaveBeenCalledOnce();

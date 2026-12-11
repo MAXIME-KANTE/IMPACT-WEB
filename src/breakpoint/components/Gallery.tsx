@@ -77,6 +77,27 @@ export function Gallery() {
             once: true,
           },
         });
+
+        /* Équivalent tactile de la scène 3D : chaque tuile glisse au défilement. */
+        gsap.utils.toArray<HTMLElement>('.bp-gallery-tile img').forEach((image, index) => {
+          const direction = index % 2 === 0 ? 1 : -1;
+          gsap.fromTo(
+            image,
+            { yPercent: 8 * direction, scale: 1.12 },
+            {
+              yPercent: -8 * direction,
+              scale: 1.12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: image.closest('.bp-gallery-tile') ?? image,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        });
       }, section);
 
       return () => ctx.revert();

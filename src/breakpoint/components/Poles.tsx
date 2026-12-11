@@ -12,14 +12,31 @@ export function Poles() {
   const counterRef = useRef<HTMLSpanElement>(null);
 
   const isDesktop = useMediaQuery(DESKTOP);
+  const setActiveRef = useRef<((index: number) => void) | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    if (!section || !track || prefersReducedMotion()) return;
+    if (!section || !track) return;
 
     const cards = Array.from(track.querySelectorAll<HTMLElement>('.bp-board-card'));
+
+    /* Carte mise en avant : pilotée par l’épingle desktop, par le glissement mobile. */
+    const setActive = (index: number) => {
+      cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
+      if (counterRef.current) counterRef.current.textContent = String(index + 1).padStart(2, '0');
+    };
+    setActiveRef.current = setActive;
+
+    if (prefersReducedMotion()) {
+      setActive(0);
+      return () => {
+        setActiveRef.current = null;
+      };
+    }
+
     if (!isDesktop) {
+      setActive(0);
       const ctx = gsap.context(() => {
         gsap.from(cards, {
           opacity: 0,
@@ -31,13 +48,12 @@ export function Poles() {
         });
       }, section);
 
-      return () => ctx.revert();
+      return () => {
+        ctx.revert();
+        setActiveRef.current = null;
+        cards.forEach((card) => card.classList.remove('is-active'));
+      };
     }
-
-    const setActive = (index: number) => {
-      cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
-      if (counterRef.current) counterRef.current.textContent = String(index + 1).padStart(2, '0');
-    };
 
     setActive(0);
     const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 24);
@@ -82,6 +98,7 @@ export function Poles() {
       gsap.set(track, { clearProps: 'transform' });
       cards.forEach((card) => card.classList.remove('is-active'));
       if (barRef.current) barRef.current.style.transform = 'scaleX(0)';
+      setActiveRef.current = null;
     };
   }, [isDesktop]);
 
@@ -95,6 +112,7 @@ export function Poles() {
     if (counterRef.current) {
       const index = Math.round(progress * (BOARD_MEMBERS.length - 1));
       counterRef.current.textContent = String(index + 1).padStart(2, '0');
+      setActiveRef.current?.(index);
     }
   };
 

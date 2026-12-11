@@ -10,6 +10,8 @@ interface PreloaderProps {
 }
 
 const WORDS = ['SUPDECO', 'BDE', 'VIE ASSOCIATIVE', 'COMPÉTENCES', 'LEADERSHIP'];
+const WORD_SLOT = 1.5;
+const FINAL_AT = WORDS.length * WORD_SLOT;
 gsap.registerPlugin(CustomEase);
 const PREMIUM_EASE = CustomEase.create('impactPremium', 'M0,0 C0.22,1 0.36,1 1,1');
 const CURTAIN_EASE = CustomEase.create('impactCurtain', 'M0,0 C0.76,0 0.24,1 1,1');
@@ -18,7 +20,6 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const wordStageRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const indexRef = useRef<HTMLSpanElement>(null);
   const liveRef = useRef<HTMLSpanElement>(null);
   const finalRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
@@ -26,9 +27,6 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
   const logoRef = useRef<HTMLImageElement>(null);
   const impactRef = useRef<HTMLSpanElement>(null);
   const sloganRef = useRef<HTMLSpanElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const exitRef = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -57,14 +55,6 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
     let transitioning = false;
     let timeline: gsap.core.Timeline | null = null;
     let curtain: gsap.core.Tween | null = null;
-    const progress = { value: 0 };
-
-    const updateProgress = () => {
-      const value = Math.round(progress.value);
-      if (countRef.current) countRef.current.textContent = String(value).padStart(3, '0');
-      if (barRef.current) barRef.current.style.transform = `scaleX(${progress.value / 100})`;
-    };
-    updateProgress();
 
     const finish = () => {
       if (finished) return;
@@ -86,8 +76,6 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       });
     };
 
-    exitRef.current = startTransition;
-
     const badgeRect = badge.getBoundingClientRect();
     const badgeWidth = badgeRect.width;
     const centeredBadgeX = window.innerWidth / 2 - (badgeRect.left + badgeWidth / 2);
@@ -101,45 +89,34 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
     gsap.set(slogan, { yPercent: 100, opacity: 0 });
 
     timeline = gsap.timeline({ onComplete: startTransition });
-    timeline.to(
-      progress,
-      { value: 85, duration: 25, ease: 'none', onUpdate: updateProgress },
-      0,
-    );
 
+    /* Chaque mot reste affiché 1,50 s : entrée 0,60 s, sortie 0,60 s. */
     WORDS.forEach((word, index) => {
       const element = words[index];
       if (!element) return;
-      const start = index * 5;
+      const start = index * WORD_SLOT;
 
-      timeline.call(
+      timeline!.call(
         () => {
-          if (indexRef.current) indexRef.current.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
           if (liveRef.current) liveRef.current.textContent = word;
         },
         [],
         start,
       );
-      timeline.fromTo(
+      timeline!.fromTo(
         element,
         { yPercent: 105, opacity: 0 },
         { yPercent: 0, opacity: 1, duration: 0.6, ease: PREMIUM_EASE },
         start,
       );
-      timeline.to(element, { scale: 1.02, duration: 3.8, ease: 'sine.inOut' }, start + 0.6);
-      timeline.to(
+      timeline!.to(element, { scale: 1.02, duration: 0.9, ease: 'sine.inOut' }, start + 0.6);
+      timeline!.to(
         element,
         { yPercent: -105, opacity: 0, duration: 0.6, ease: PREMIUM_EASE },
-        start + 4.4,
+        start + 0.9,
       );
     });
 
-    timeline.fromTo(
-      progress,
-      { value: 85 },
-      { value: 100, duration: 2.6, ease: 'none', onUpdate: updateProgress, immediateRender: false },
-      25,
-    );
     timeline.call(
       () => {
         wordStage.setAttribute('aria-hidden', 'true');
@@ -147,38 +124,37 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
         if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
       },
       [],
-      25,
+      FINAL_AT,
     );
-    timeline.to(final, { opacity: 1, duration: 0.05, ease: 'none' }, 25);
-    timeline.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(1.7)' }, 25);
+    timeline.to(final, { opacity: 1, duration: 0.05, ease: 'none' }, FINAL_AT);
+    timeline.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(1.7)' }, FINAL_AT);
     timeline.to(
       dot,
       { scale: badgeWidth / 12, opacity: 0, duration: 0.4, ease: PREMIUM_EASE },
-      25.35,
+      FINAL_AT + 0.35,
     );
     timeline.fromTo(
       logoImage,
       { clipPath: 'circle(0% at 50% 50%)' },
       { clipPath: 'circle(50% at 50% 50%)', duration: 0.4, ease: PREMIUM_EASE },
-      25.35,
+      FINAL_AT + 0.35,
     );
-    timeline.to(badge, { x: 0, duration: 0.7, ease: PREMIUM_EASE }, 25.75);
+    timeline.to(badge, { x: 0, duration: 0.7, ease: PREMIUM_EASE }, FINAL_AT + 0.75);
     timeline.to(
       impact,
       { yPercent: 0, x: 0, opacity: 1, duration: 0.7, ease: PREMIUM_EASE },
-      25.75,
+      FINAL_AT + 0.75,
     );
     timeline.to(
       slogan,
       { yPercent: 0, opacity: 1, duration: 0.15, ease: PREMIUM_EASE },
-      26.57,
+      FINAL_AT + 1.57,
     );
-    timeline.to({}, { duration: 1.1 }, 26.72);
+    timeline.to({}, { duration: 1.1 }, FINAL_AT + 1.72);
 
     return () => {
       timeline?.kill();
       curtain?.kill();
-      exitRef.current = null;
       document.body.classList.remove('bp-locked');
     };
   }, [onDone, onTransitionStart]);
@@ -190,15 +166,8 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       role="region"
       aria-label="Introduction IMPACT"
     >
-      <div className="bp-preloader-top">
-        <span>{CAMPAIGN.cycle}</span>
-      </div>
-
       <div className="bp-preloader-center">
         <div className="bp-preloader-word-stage" ref={wordStageRef} aria-hidden="true">
-          <span className="bp-preloader-index" ref={indexRef}>
-            01 / 05
-          </span>
           <div className="bp-preloader-word-mask">
             {WORDS.map((word, index) => (
               <span
@@ -235,22 +204,6 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       </div>
 
       <span className="bp-preloader-sr" ref={liveRef} role="status" aria-live="polite" aria-atomic="true" />
-
-      <div className="bp-preloader-bottom">
-        <button
-          className="bp-preloader-skip"
-          type="button"
-          onClick={() => exitRef.current?.()}
-        >
-          Passer l’intro →
-        </button>
-        <span className="bp-preloader-bar" aria-hidden="true">
-          <span ref={barRef} />
-        </span>
-        <span className="bp-preloader-count" ref={countRef} aria-label="Progression">
-          000
-        </span>
-      </div>
     </div>
   );
 }
