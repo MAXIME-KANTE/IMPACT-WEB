@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { SMS_WALL } from '../data';
-import { gsap, prefersReducedMotion } from '../lib/motion';
+import { MOBILE, MOTION_OK, gsap, scrubReveal, prefersReducedMotion } from '../lib/motion';
 
 export function SmsWall() {
   const rootRef = useRef<HTMLElement>(null);
@@ -9,19 +9,28 @@ export function SmsWall() {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from('.bp-sms-bubble', {
-        opacity: 0,
-        y: 26,
-        scale: 0.97,
-        duration: 0.7,
-        ease: 'power2.out',
-        stagger: 0.09,
-        scrollTrigger: { trigger: '.bp-sms-thread', start: 'top 82%', once: true },
-      });
-    }, root);
+    const mm = gsap.matchMedia();
 
-    return () => ctx.revert();
+    /* Bulles en quinconce : angles et trajectoires tous différents,
+       réversibles au scroll bas/haut. La bulle « … » garde son animation. */
+    const build = (amplitude: number) => () => {
+      scrubReveal(root.querySelectorAll('.bp-sms-bubble'), {
+        amplitude,
+        seed: 4,
+        stagger: 5,
+        start: 94,
+        end: 58,
+      });
+      scrubReveal(root.querySelectorAll('.bp-section-head > div > *'), {
+        amplitude: amplitude * 0.6,
+        seed: 1,
+      });
+    };
+
+    mm.add(`${MOBILE} and ${MOTION_OK}`, build(0.6));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, build(1));
+
+    return () => mm.revert();
   }, []);
 
   return (

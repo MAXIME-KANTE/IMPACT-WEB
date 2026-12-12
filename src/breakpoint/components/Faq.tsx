@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { FAQ } from '../data';
-import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
+import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -11,27 +11,39 @@ export function Faq() {
     if (!section) return;
 
     const mm = gsap.matchMedia();
-    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-      gsap.from(section.querySelector('.bp-faq-side'), {
-        opacity: 0,
-        y: 16,
-        duration: 0.55,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: section, start: 'top 84%', once: true },
+
+    /* Lignes de l'accordéon : entrées latérales alternées réversibles.
+       Seuls transform/opacity/filter sont touchés — le clic ouvre/ferme
+       toujours via grid-template-rows, sans conflit. */
+    const build = (amplitude: number) => () => {
+      scrubReveal(section.querySelectorAll('.bp-faq-item'), {
+        amplitude,
+        seed: 2,
+        stagger: 4,
+        start: 94,
+        end: 60,
       });
-      gsap.from(section.querySelectorAll('.bp-faq-item'), {
-        opacity: 0,
-        y: 12,
-        duration: 0.45,
-        stagger: 0.06,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section.querySelector('.bp-faq-list') ?? section,
-          start: 'top 86%',
-          once: true,
+      gsap.fromTo(
+        section.querySelector('.bp-faq-side'),
+        { opacity: 0, y: 30, filter: 'blur(6px)' },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 82%',
+            end: 'top 44%',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
         },
-      });
-    });
+      );
+    };
+
+    mm.add(`${MOBILE} and ${MOTION_OK}`, build(0.5));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, build(0.85));
 
     return () => mm.revert();
   }, []);

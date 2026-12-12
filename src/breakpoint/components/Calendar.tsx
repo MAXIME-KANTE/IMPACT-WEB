@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CALENDAR } from '../data';
-import { DESKTOP, MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { MOBILE, MOTION_OK, gsap, scrubReveal, prefersReducedMotion, scrollToId } from '../lib/motion';
 
 export function Calendar() {
   const rootRef = useRef<HTMLElement>(null);
@@ -10,57 +10,55 @@ export function Calendar() {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from('.bp-calendar-row', {
-        opacity: 0,
-        y: 18,
-        duration: 0.6,
-        ease: 'power2.out',
-        stagger: 0.08,
-        scrollTrigger: { trigger: '.bp-calendar-list', start: 'top 85%', once: true },
-      });
-    }, root);
-
     const mm = gsap.matchMedia();
 
-    mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
-        if (titleRef.current) {
-          gsap.fromTo(
-            titleRef.current,
-            { filter: 'blur(16px)', opacity: 0.2, y: 24 },
-            {
-              filter: 'blur(0px)',
-              opacity: 1,
-              y: 0,
-              duration: 1.1,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: root, start: 'top 72%', once: true },
-            },
-          );
-        }
-      });
+    /* Titre : défloutage lié au scroll, identique dans les deux sens. */
+    mm.add(MOTION_OK, () => {
+      if (!titleRef.current) return;
+      gsap.fromTo(
+        titleRef.current,
+        { filter: 'blur(14px)', opacity: 0.2, y: 26 },
+        {
+          filter: 'blur(0px)',
+          opacity: 1,
+          y: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 80%',
+            end: 'top 38%',
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+    });
 
-      mm.add(`(max-width: 767px) and ${MOTION_OK}`, () => {
-        if (titleRef.current) {
-          gsap.fromTo(
-            titleRef.current,
-            { filter: 'blur(10px)', opacity: 0.2, y: 22 },
-            {
-              filter: 'blur(0px)',
-              opacity: 1,
-              y: 0,
-              duration: 0.9,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: root, start: 'top 78%', once: true },
-            },
-          );
-        }
+    /* Kicker + lede + les 4 rendez-vous : effets variés par ligne,
+       réversibles au scroll vers le bas et vers le haut. */
+    const build = (amplitude: number) => () => {
+      scrubReveal(root.querySelectorAll('.bp-calendar-row'), {
+        amplitude,
+        seed: 6,
+        stagger: 6,
+        start: 94,
+        end: 56,
       });
-
-    return () => {
-      mm.revert();
-      ctx.revert();
+      scrubReveal(root.querySelectorAll('.bp-kicker, .bp-lede'), {
+        amplitude: amplitude * 0.55,
+        seed: 3,
+      });
+      scrubReveal(root.querySelectorAll('.bp-calendar-cta .bp-btn'), {
+        amplitude: amplitude * 0.5,
+        seed: 5,
+        stagger: 5,
+      });
     };
+
+    mm.add(`${MOBILE} and ${MOTION_OK}`, build(0.55));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, build(1));
+
+    return () => mm.revert();
   }, []);
 
   return (

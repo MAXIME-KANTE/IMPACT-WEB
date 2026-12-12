@@ -108,3 +108,99 @@ export function refreshAfterImages(root: HTMLElement): void {
     img.addEventListener('error', done, { once: true });
   });
 }
+
+/* ==========================================================================
+   Apparitions au scroll — variées, déterministes et réversibles.
+   Chaque tween est lié à la progression du scroll (scrub) : descendre anime,
+   remonter réinverse exactement. Uniquement transform / opacity / filter.
+   ========================================================================== */
+
+export interface RevealVariant {
+  x: number;
+  y: number;
+  rotate: number;
+  scale: number;
+  blur: number;
+}
+
+/** Pool de géométries d'entrée : décalages, angles et flous tous différents. */
+const REVEAL_POOL: RevealVariant[] = [
+  { x: -62, y: 34, rotate: -2.6, scale: 0.96, blur: 5 },
+  { x: 56, y: 46, rotate: 2.1, scale: 0.94, blur: 0 },
+  { x: -28, y: 64, rotate: -1.3, scale: 0.99, blur: 7 },
+  { x: 74, y: 24, rotate: 3.2, scale: 0.95, blur: 0 },
+  { x: -46, y: 54, rotate: 2.7, scale: 0.97, blur: 4 },
+  { x: 34, y: 72, rotate: -2, scale: 0.93, blur: 6 },
+  { x: -12, y: 82, rotate: 1.4, scale: 0.96, blur: 8 },
+];
+
+/** Variante stable pour un index donné (déterministe, jamais aléatoire au rendu). */
+export function revealVariant(index: number, seed = 0): RevealVariant {
+  return REVEAL_POOL[Math.abs(index * 2 + seed) % REVEAL_POOL.length];
+}
+
+export interface ScrubRevealOptions {
+  /** Décale la pioche des variantes pour que deux sections n'aient pas le même motif. */
+  seed?: number;
+  /** 1 = amplitude pleine (desktop). ~0.55 sur mobile pour rester dans l'écran. */
+  amplitude?: number;
+  /** Début de la progression quand le haut de l'élément atteint ce % du viewport. */
+  start?: number;
+  /** Fin de la progression (élément pleinement posé). */
+  end?: number;
+  /** Décalage organique de démarrage entre voisins, en % de viewport. */
+  stagger?: number;
+  /** Lissage du scrub : nombre de secondes de traîne (true = lié 1:1). */
+  scrub?: number | true;
+}
+
+/**
+ * Apparitions scrubbées : chaque élément reçoit sa géométrie d'entrée et sa
+ * fenêtre de scroll propre, décalées de façon organique mais déterministe.
+ * Réversibles : au scroll vers le haut chaque tween revient à son état initial.
+ */
+export function scrubReveal(
+  elements: Element[] | HTMLElement[] | NodeListOf<HTMLElement>,
+  options: ScrubRevealOptions = {},
+): void {
+  const list = Array.from(elements);
+  const {
+    seed = 0,
+    amplitude = 1,
+    start = 92,
+    end = 56,
+    stagger = 4,
+    scrub = 0.6,
+  } = options;
+
+  list.forEach((element, index) => {
+    const variant = revealVariant(index, seed);
+    const shift = (index * stagger) % 24;
+    const from = {
+      x: variant.x * amplitude,
+      y: variant.y * amplitude,
+      rotate: variant.rotate,
+      scale: variant.scale,
+      opacity: 0,
+      filter: `blur(${variant.blur}px)`,
+    };
+
+    gsap.fromTo(element, from, {
+      x: 0,
+      y: 0,
+      rotate: 0,
+      scale: 1,
+      opacity: 1,
+      filter: 'blur(0px)',
+      ease: 'none',
+      duration: 1,
+      scrollTrigger: {
+        trigger: element,
+        start: `top ${Math.min(96, start - shift)}%`,
+        end: `top ${Math.max(28, end - shift)}%`,
+        scrub,
+        invalidateOnRefresh: true,
+      },
+    });
+  });
+}

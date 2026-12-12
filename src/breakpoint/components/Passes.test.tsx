@@ -11,6 +11,7 @@ vi.mock('../lib/motion', () => ({
       revert: vi.fn(),
     }),
   },
+  scrubReveal: vi.fn(),
 }));
 
 const expectedPillars = [

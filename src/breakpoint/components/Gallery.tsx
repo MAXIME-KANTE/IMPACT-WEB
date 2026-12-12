@@ -1,154 +1,134 @@
-import { useCallback, useLayoutEffect, useRef } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { GALLERY } from '../data';
-import { DESKTOP, ScrollTrigger, gsap, prefersReducedMotion } from '../lib/motion';
-import { useMediaQuery } from '../lib/useMediaQuery';
-import { createGalleryScene } from '../lib/galleryScene';
+import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, unpin, prefersReducedMotion } from '../lib/motion';
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
+/**
+ * 08 — La galerie.
+ * Aucune interaction manuelle : l’apparition, le zoom et la parallaxe des
+ * photos sont entièrement pilotés par le scroll vertical, à la descente
+ * comme à la remontée (scrub réversible, transform/opacity uniquement).
+ */
 export function Gallery() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const mosaicRef = useRef<HTMLDivElement>(null);
-  const viewRef = useRef({ scale: 1, x: 0, y: 0 });
-
-  const applyTransform = useCallback(() => {
-    const mosaic = mosaicRef.current;
-    if (!mosaic) return;
-    const { scale, x, y } = viewRef.current;
-    mosaic.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-  }, []);
-
-  const clampPan = useCallback(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const maxX = (stage.clientWidth * (viewRef.current.scale - 1)) / 2;
-    const maxY = (stage.clientHeight * (viewRef.current.scale - 1)) / 2;
-    viewRef.current.x = clamp(viewRef.current.x, -maxX, maxX);
-    viewRef.current.y = clamp(viewRef.current.y, -maxY, maxY);
-  }, []);
-
-  const zoom = useCallback(
-    (direction: 1 | -1) => {
-      viewRef.current.scale = clamp(viewRef.current.scale + direction * 0.35, 1, 3);
-      if (viewRef.current.scale === 1) {
-        viewRef.current.x = 0;
-        viewRef.current.y = 0;
-      }
-      clampPan();
-      applyTransform();
-    },
-    [applyTransform, clampPan],
-  );
-
-  const isDesktop = useMediaQuery(DESKTOP);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const canvas = canvasRef.current;
-    if (!section || prefersReducedMotion()) return;
+    const stage = stageRef.current;
+    const mosaic = mosaicRef.current;
+    if (!section || !stage || !mosaic || prefersReducedMotion()) return;
 
-    if (!isDesktop) {
-      const ctx = gsap.context(() => {
-        gsap.from('.bp-gallery .bp-section-head > *', {
-          opacity: 0,
-          y: 14,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.bp-gallery .bp-section-head',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-        gsap.from('.bp-gallery-tile', {
-          opacity: 0,
-          y: 12,
-          scale: 0.98,
-          duration: 0.45,
-          stagger: 0.06,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.bp-gallery-stage',
-            start: 'top 86%',
-            once: true,
-          },
-        });
+    const tiles = Array.from(mosaic.querySelectorAll<HTMLElement>('.bp-gallery-tile'));
+    const images = tiles.map((tile) => tile.querySelector('img')).filter(Boolean) as HTMLImageElement[];
+    const headItems = Array.from(section.querySelectorAll<HTMLElement>('.bp-section-head > div > *'));
 
-        /* Équivalent tactile de la scène 3D : chaque tuile glisse au défilement. */
-        gsap.utils.toArray<HTMLElement>('.bp-gallery-tile img').forEach((image, index) => {
-          const direction = index % 2 === 0 ? 1 : -1;
+    const mm = gsap.matchMedia();
+
+    /* Desktop : entrées de tuiles dès l'approche (scrubs indépendants,
+       réversibles), puis scène épinglée où le scroll vertical zoome la
+       mosaïque et fait glisser chaque photo en parallaxe. */
+    mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
+      scrubReveal(tiles, { amplitude: 0.7, seed: 8, stagger: 5, start: 96, end: 62 });
+      scrubReveal(headItems, { amplitude: 0.6, seed: 2 });
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: 'top 18%',
+          end: '+=130%',
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      timeline.fromTo(
+        mosaic,
+        { scale: 0.82, y: 46, rotate: -1.2 },
+        { scale: 1.04, y: -14, rotate: 0, ease: 'none', duration: 1 },
+        0,
+      );
+
+      images.forEach((image, index) => {
+        const direction = index % 2 === 0 ? 1 : -1;
+        timeline.fromTo(
+          image,
+          { yPercent: 9 * direction, scale: 1.22 },
+          { yPercent: -9 * direction, scale: 1.08, ease: 'none', duration: 1 },
+          0,
+        );
+      });
+
+      const trigger = timeline.scrollTrigger;
+      return () => {
+        trigger?.kill(true);
+        timeline.kill();
+        unpin(stage);
+        gsap.set([mosaic, ...tiles, ...images], { clearProps: 'all' });
+      };
+    });
+
+    /* Mobile : pas d’épingle — chaque tuile glisse et respire au fil du
+       défilement, entrées variées réversibles. */
+    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+      const triggers: Array<gsap.core.Tween> = [];
+
+      scrubReveal(tiles, { amplitude: 0.55, seed: 2, stagger: 5 });
+      scrubReveal(headItems, { amplitude: 0.4, seed: 2 });
+
+      triggers.push(
+        gsap.fromTo(
+          mosaic,
+          { scale: 0.94 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stage,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        ),
+      );
+
+      images.forEach((image, index) => {
+        const direction = index % 2 === 0 ? 1 : -1;
+        triggers.push(
           gsap.fromTo(
             image,
-            { yPercent: 8 * direction, scale: 1.12 },
+            { yPercent: 8 * direction, scale: 1.18 },
             {
               yPercent: -8 * direction,
-              scale: 1.12,
+              scale: 1.1,
               ease: 'none',
               scrollTrigger: {
-                trigger: image.closest('.bp-gallery-tile') ?? image,
+                trigger: tiles[index],
                 start: 'top bottom',
                 end: 'bottom top',
                 scrub: true,
                 invalidateOnRefresh: true,
               },
             },
-          );
+          ),
+        );
+      });
+
+      return () => {
+        triggers.forEach((tween) => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
         });
-      }, section);
-
-      return () => ctx.revert();
-    }
-
-    if (!canvas) return;
-
-    const scene = createGalleryScene(
-      canvas,
-      GALLERY.map((item) => item.image),
-    );
-    if (!scene) return;
-
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: 'top bottom',
-      end: 'top 25%',
-      invalidateOnRefresh: true,
-      onUpdate: (self) => scene.setProgress(self.progress),
+        gsap.set([mosaic, ...images], { clearProps: 'all' });
+      };
     });
 
-    return () => {
-      trigger.kill(true);
-      scene.dispose();
-    };
-  }, [isDesktop]);
-
-  const dragRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
-
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (viewRef.current.scale <= 1) return;
-    dragRef.current = { active: true, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    viewRef.current.x += event.clientX - dragRef.current.x;
-    viewRef.current.y += event.clientY - dragRef.current.y;
-    dragRef.current.x = event.clientX;
-    dragRef.current.y = event.clientY;
-    clampPan();
-    applyTransform();
-  };
-
-  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    dragRef.current.active = false;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-  };
+    return () => mm.revert();
+  }, []);
 
   return (
     <section className="bp-section bp-gallery" id="galerie" ref={sectionRef}>
@@ -163,43 +143,21 @@ export function Gallery() {
             </h2>
           </div>
           <p className="bp-lede">
-            Glissez pour explorer, zoomez pour lire les détails. Six moments de la campagne, du
-            premier meeting à la tournée des amphis.
+            Six moments de campagne, du premier meeting à la tournée des amphis. Le
+            défilement s’en charge : chaque photo s’approche, glisse et se répond au
+            rythme du scroll.
           </p>
         </div>
-      </div>
 
-      <div className="bp-wrap">
         <div className="bp-gallery-stage" ref={stageRef}>
-          <canvas className="bp-gallery-canvas" ref={canvasRef} aria-label="Galerie interactive" />
-
-          <div
-            className="bp-gallery-fallback"
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-          >
-            <div className="bp-gallery-mosaic" ref={mosaicRef}>
-              {GALLERY.map((item) => (
-                <figure className="bp-gallery-tile" key={item.id}>
-                  <img src={item.image} alt={item.caption} loading="lazy" />
-                  <span>{item.title}</span>
-                </figure>
-              ))}
-            </div>
+          <div className="bp-gallery-mosaic" ref={mosaicRef}>
+            {GALLERY.map((item) => (
+              <figure className="bp-gallery-tile" key={item.id}>
+                <img src={item.image} alt={`${item.title} — ${item.caption}`} loading="lazy" />
+                <span>{item.title}</span>
+              </figure>
+            ))}
           </div>
-
-          <div className="bp-gallery-zoom">
-            <button type="button" aria-label="Zoom arrière" onClick={() => zoom(-1)}>
-              −
-            </button>
-            <button type="button" aria-label="Zoom avant" onClick={() => zoom(1)}>
-              +
-            </button>
-          </div>
-
-          <p className="bp-gallery-hint">Glisser · zoomer</p>
         </div>
       </div>
     </section>

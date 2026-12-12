@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CAMPAIGN } from '../data';
-import { gsap, hasReducedMotion } from '../lib/motion';
+import { gsap, hasReducedMotion, scrubReveal, ScrollTrigger } from '../lib/motion';
 
 const DIRECTIONS = ['right', 'left', 'left', 'right', 'right', 'left', 'right', 'left'] as const;
 
@@ -98,21 +98,31 @@ export function FinalCta() {
 
     const mm = gsap.matchMedia();
 
-    /* Téléphone : les cartes empilées entrent au défilement. */
+    /* Téléphone : cartes empilées, entrées variées réversibles et compteur
+       01/08 ↔ 08/08 piloté par la position de scroll. */
     mm.add('(max-width: 639px)', () => {
-      const cards = gsap.utils.toArray<HTMLElement>('.bp-program-stack-card');
-      const entrance = gsap.from(cards, {
-        opacity: 0,
-        y: 34,
-        duration: 0.7,
-        ease: 'power2.out',
-        stagger: 0.12,
-        scrollTrigger: { trigger: '.bp-program-stack', start: 'top 82%', once: true },
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('.bp-program-stack-card'));
+      scrubReveal(cards, {
+        amplitude: 0.6,
+        seed: 1,
+        stagger: 4,
+        start: 94,
+        end: 62,
+      });
+
+      const counter = track.querySelector<HTMLElement>('.bp-program-stack-counter');
+      const setActive = (index: number) => {
+        if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / 08`;
+      };
+      const progressTrigger = ScrollTrigger.create({
+        trigger: track.querySelector('.bp-program-stack') ?? track,
+        start: 'top center',
+        end: 'bottom center',
+        onUpdate: (self) => setActive(Math.round(self.progress * (cards.length - 1))),
       });
 
       return () => {
-        entrance.scrollTrigger?.kill();
-        entrance.kill();
+        progressTrigger.kill();
       };
     });
 
@@ -254,7 +264,7 @@ export function FinalCta() {
         <div className="bp-program-stack">
           <header className="bp-program-stack-head">
             <p>09 — Le programme</p>
-            <span>08 axes</span>
+            <span className="bp-program-stack-counter" aria-live="polite">01 / 08</span>
           </header>
           {PROGRAMME.map((axis, index) => (
             <article

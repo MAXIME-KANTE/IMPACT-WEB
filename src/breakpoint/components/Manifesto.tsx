@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import { MANIFESTO, STATS } from '../data';
 import {
+  MOBILE,
   MOTION_OK,
   SplitText,
   ScrollTrigger,
   gsap,
+  scrubReveal,
   prefersReducedMotion,
   waitForFonts,
 } from '../lib/motion';
@@ -18,35 +20,39 @@ export function Manifesto() {
     const text = textRef.current;
     if (!root || !text) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION_OK, () => {
       if (prefersReducedMotion()) return;
 
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((node) => {
+      /* Compteurs entièrement pilotés par le scroll : ils montent à la
+         descente et redescendent jusqu'à 0 quand on remonte. */
+      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((node, index) => {
         const target = Number(node.dataset.count || 0);
         const counter = { value: 0 };
-        gsap.to(counter, {
+        node.textContent = '0';
+        gsap.fromTo(counter, { value: 0 }, {
           value: target,
-          duration: 1.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: node, start: 'top 90%', once: true },
+          ease: 'none',
+          scrollTrigger: {
+            trigger: node,
+            start: `top ${94 - (index % 2) * 5}%`,
+            end: 'top 52%',
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
           onUpdate: () => {
             node.textContent = String(Math.round(counter.value));
           },
-          onStart: () => {
-            node.textContent = '0';
-          },
         });
       });
-    }, root);
 
-    const mm = gsap.matchMedia();
-    /* Le manifeste se colore mot à mot sur toutes les tailles d’écran. */
-    mm.add(MOTION_OK, () => {
+      /* Le manifeste se colore mot à mot sur toutes les tailles d’écran. */
       let disposed = false;
       let split: SplitText | null = null;
 
       waitForFonts().then(() => {
-        if (disposed || !text.isConnected) return;
+        if (disposed || !text.isConnected || prefersReducedMotion()) return;
         split = new SplitText(text, { type: 'words', wordsClass: 'bp-word' });
         gsap.to(split.words, {
           color: '#141414',
@@ -69,9 +75,15 @@ export function Manifesto() {
       };
     });
 
+    /* Les quatre blocs de chiffres entrent avec des trajectoires variées. */
+    const buildStats = (amplitude: number) => () => {
+      scrubReveal(root.querySelectorAll('.bp-stat'), { amplitude, seed: 2, stagger: 5 });
+    };
+    mm.add(`${MOBILE} and ${MOTION_OK}`, buildStats(0.55));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, buildStats(1));
+
     return () => {
       mm.revert();
-      ctx.revert();
     };
   }, []);
 

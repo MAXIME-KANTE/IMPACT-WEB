@@ -4,7 +4,7 @@ import expressionLogo from '../../assets/images/partners/Expression.jpeg';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
 import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
-import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
+import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 const PARTNERS = [
   { name: 'ALKHAMDOULILAH SERVICE INFORMATIQUE', logo: alkhLogo },
@@ -22,20 +22,24 @@ export function Partners() {
     if (!section) return;
 
     const mm = gsap.matchMedia();
-    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-      gsap.from(section.querySelectorAll('.bp-partner-card'), {
-        opacity: 0,
-        y: 18,
-        duration: 0.55,
-        stagger: 0.07,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section.querySelector('.bp-partners-grid') ?? section,
-          start: 'top 84%',
-          once: true,
-        },
+
+    /* Chaque logo arrive avec sa propre géométrie (angle, décalage, flou),
+       réversible au scroll vers le bas comme vers le haut. */
+    const build = (amplitude: number) => () => {
+      scrubReveal(section.querySelectorAll('.bp-partner-card'), {
+        amplitude,
+        seed: 1,
+        stagger: 6,
       });
-    });
+      scrubReveal(section.querySelectorAll('.bp-section-head > div > *'), {
+        amplitude: amplitude * 0.6,
+        seed: 4,
+        stagger: 5,
+      });
+    };
+
+    mm.add(`${MOBILE} and ${MOTION_OK}`, build(0.55));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, build(1));
 
     return () => mm.revert();
   }, []);

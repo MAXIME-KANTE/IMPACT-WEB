@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { MOBILE, MOTION_OK, gsap } from '../lib/motion';
+import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 const PILLARS = [
   {
@@ -54,20 +54,25 @@ export function Passes() {
     if (!section) return;
 
     const mm = gsap.matchMedia();
-    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-      gsap.from(section.querySelectorAll('.bp-pillar-card'), {
-        opacity: 0,
-        y: 18,
-        duration: 0.55,
-        stagger: 0.07,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section.querySelector('.bp-bilan-grid') ?? section,
-          start: 'top 84%',
-          once: true,
-        },
+
+    /* Quatre entrées aux directions et profondeurs distinctes, liées au
+       scroll dans les deux sens (plus rien de statique, plus de once). */
+    const build = (amplitude: number) => () => {
+      scrubReveal(section.querySelectorAll('.bp-pillar-card'), {
+        amplitude,
+        seed: 3,
+        stagger: 5,
+        start: 94,
+        end: 58,
       });
-    });
+      scrubReveal(section.querySelectorAll('.bp-section-head > div > *'), {
+        amplitude: amplitude * 0.6,
+        seed: 6,
+      });
+    };
+
+    mm.add(`${MOBILE} and ${MOTION_OK}`, build(0.55));
+    mm.add(`(min-width: 768px) and ${MOTION_OK}`, build(1));
 
     return () => mm.revert();
   }, []);

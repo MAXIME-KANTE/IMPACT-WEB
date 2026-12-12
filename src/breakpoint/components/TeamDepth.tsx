@@ -3,7 +3,7 @@ import portrait5 from '../../assets/images/team-portrait-5.webp';
 import portrait6 from '../../assets/images/team-portrait-6.webp';
 import portrait7 from '../../assets/images/team-portrait-7.webp';
 import { TEAM, type TeamMember } from '../data';
-import { DESKTOP, gsap, prefersReducedMotion, unpin } from '../lib/motion';
+import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, prefersReducedMotion, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { createDepthScene } from '../lib/depthScene';
 
@@ -62,43 +62,53 @@ export function TeamDepth() {
     if (!section || prefersReducedMotion()) return;
 
     if (!isDesktop) {
-      const ctx = gsap.context(() => {
-        gsap.from('.bp-depth-stage .bp-kicker', {
-          opacity: 0,
-          y: 16,
-          duration: 0.55,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: section, start: 'top 82%', once: true },
-        });
+      const mm = gsap.matchMedia();
+
+      /* Défloutage du titre lié au scroll : reversible en remontant. */
+      mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
+        gsap.fromTo(
+          '.bp-depth-stage .bp-kicker',
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 88%',
+              end: 'top 54%',
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
         if (titleRef.current) {
           gsap.fromTo(
             titleRef.current,
-            { filter: 'blur(10px)', opacity: 0.25, y: 20 },
+            { filter: 'blur(12px)', opacity: 0.22, y: 26 },
             {
               filter: 'blur(0px)',
               opacity: 1,
               y: 0,
-              duration: 0.9,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: section, start: 'top 82%', once: true },
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 84%',
+                end: 'top 42%',
+                scrub: 0.7,
+                invalidateOnRefresh: true,
+              },
             },
           );
         }
-        gsap.from('.bp-depth-grid > *', {
-          opacity: 0,
-          y: 22,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.bp-depth-grid',
-            start: 'top 88%',
-            once: true,
-          },
+        scrubReveal(section.querySelectorAll('.bp-depth-grid > *'), {
+          amplitude: 0.55,
+          seed: 5,
+          stagger: 4,
         });
-      }, section);
+      });
 
-      return () => ctx.revert();
+      return () => mm.revert();
     }
 
     if (!canvas) return;
