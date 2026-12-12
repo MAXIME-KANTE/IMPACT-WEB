@@ -78,7 +78,9 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
 
     const badgeRect = badge.getBoundingClientRect();
     const badgeWidth = badgeRect.width;
-    const centeredBadgeX = window.innerWidth / 2 - (badgeRect.left + badgeWidth / 2);
+    /* clientWidth ignore la barre de défilement : le badge part bien du centre. */
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const centeredBadgeX = viewportWidth / 2 - (badgeRect.left + badgeWidth / 2);
 
     gsap.set(words, { yPercent: 105, opacity: 0, scale: 1 });
     gsap.set(final, { opacity: 0 });

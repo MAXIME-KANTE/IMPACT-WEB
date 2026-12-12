@@ -1869,8 +1869,8 @@ body.bp-locked {
 .bp-preloader-badge {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(64px, 6.5vw, 88px);
-  height: clamp(64px, 6.5vw, 88px);
+  width: clamp(84px, 7.5vw, 104px);
+  height: clamp(84px, 7.5vw, 104px);
   will-change: transform;
 }
 
@@ -1897,7 +1897,8 @@ body.bp-locked {
 }
 
 .bp-preloader-lockup-copy {
-  width: min(420px, calc(100vw - 128px));
+  width: max-content;
+  max-width: min(420px, calc(100vw - 128px));
 }
 
 .bp-preloader-impact-mask,
@@ -1950,12 +1951,13 @@ body.bp-locked {
   }
 
   .bp-preloader-badge {
-    width: clamp(52px, 14vw, 64px);
-    height: clamp(52px, 14vw, 64px);
+    width: clamp(78px, 21vw, 92px);
+    height: clamp(78px, 21vw, 92px);
   }
 
   .bp-preloader-lockup-copy {
-    width: calc(100vw - 112px);
+    width: max-content;
+    max-width: calc(100vw - 112px);
   }
 
   .bp-preloader-impact {
