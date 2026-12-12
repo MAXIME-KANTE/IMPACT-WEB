@@ -18,6 +18,7 @@ vi.mock('../lib/motion', () => ({
   ScrollTrigger: {},
   hasReducedMotion: () => false,
   scrubReveal: vi.fn(),
+  scrollToY: vi.fn(),
 }));
 
 const TITLES = [

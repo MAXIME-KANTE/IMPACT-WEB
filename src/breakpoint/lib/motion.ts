@@ -47,6 +47,19 @@ export function scrollToId(id: string, offset = 88): void {
 }
 
 /**
+ * Déplace le scroll de la page en passant par Lenis quand il est actif :
+ * un window.scrollTo natif pendant une animation Lenis se bat avec elle
+ * frame par frame (saccades). Respecte prefers-reduced-motion.
+ */
+export function scrollToY(top: number, smooth = true): void {
+  if (activeLenis) {
+    activeLenis.scrollTo(top, { duration: smooth ? 1.1 : 0 });
+    return;
+  }
+  window.scrollTo({ top, behavior: smooth && !hasReducedMotion() ? 'smooth' : 'auto' });
+}
+
+/**
  * Lenis et GSAP partagent la même boucle : gsap.ticker pilote lenis.raf(),
  * et chaque scroll Lenis met à jour ScrollTrigger. Aucun rAF séparé.
  */

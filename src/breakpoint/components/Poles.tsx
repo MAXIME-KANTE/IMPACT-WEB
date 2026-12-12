@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { UIEvent } from 'react';
 import { BOARD_MEMBERS } from '../data';
-import { DESKTOP, gsap, prefersReducedMotion, ScrollTrigger, unpin } from '../lib/motion';
+import { DESKTOP, gsap, prefersReducedMotion, ScrollTrigger, scrollToY, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
 export function Poles() {
@@ -27,7 +27,9 @@ export function Poles() {
     /* Carte mise en avant : pilotée par la progression du scroll vertical. */
     const setActive = (index: number) => {
       cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
-      if (counterRef.current) counterRef.current.textContent = String(index + 1).padStart(2, '0');
+      const label = String(index + 1).padStart(2, '0');
+      const counter = counterRef.current;
+      if (counter && counter.textContent !== label) counter.textContent = label;
     };
     setActiveRef.current = setActive;
 
@@ -43,7 +45,11 @@ export function Poles() {
     /* Desktop : toute la section est épinglée (titre + rail + barre).
        Mobile : seul le bloc rail + barre est épinglé sous le header. */
     const pinned = isDesktop ? section : pin;
-    const headerOffset = 76;
+    /* Hauteur réelle du header fixe (68px mobile / 78px desktop) : le rail
+       se colle exactement dessous, sans bande de contenu qui dépasse. */
+    const headerHeight = Math.round(
+      document.querySelector('.bp-header')?.getBoundingClientRect().height || 68,
+    );
     const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
 
     const tween = gsap.to(track, {
@@ -52,7 +58,7 @@ export function Poles() {
       scrollTrigger: {
         id: 'bp-board-horizontal',
         trigger: pinned,
-        start: isDesktop ? 'top top' : `top top+=${headerOffset}`,
+        start: isDesktop ? 'top top' : `top top+=${headerHeight}`,
         end: () => `+=${distance() + window.innerHeight * (isDesktop ? 0.5 : 0.35)}`,
         pin: true,
         scrub: 1,
@@ -102,10 +108,11 @@ export function Poles() {
     const currentIndex = Number(counterRef.current?.textContent ?? '01') - 1;
     const nextIndex = Math.max(0, Math.min(BOARD_MEMBERS.length - 1, currentIndex + direction));
 
-    /* Le rail est piloté par le scroll : les flèches déplacent le scroll. */
+    /* Le rail est piloté par le scroll : les flèches déplacent le scroll,
+       via Lenis quand il est actif (sinon le natif se bat avec lui). */
     if (trigger) {
       const progress = nextIndex / (BOARD_MEMBERS.length - 1);
-      trigger.scroll(trigger.start + progress * (trigger.end - trigger.start));
+      scrollToY(trigger.start + progress * (trigger.end - trigger.start));
       return;
     }
 

@@ -3,7 +3,7 @@ import portrait5 from '../../assets/images/team-portrait-5.webp';
 import portrait6 from '../../assets/images/team-portrait-6.webp';
 import portrait7 from '../../assets/images/team-portrait-7.webp';
 import { TEAM, type TeamMember } from '../data';
-import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, prefersReducedMotion, unpin } from '../lib/motion';
+import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { createDepthScene } from '../lib/depthScene';
 
@@ -55,11 +55,14 @@ export function TeamDepth() {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   const isDesktop = useMediaQuery(DESKTOP);
+  /* Réactif : si prefers-reduced-motion bascule en session, l'effet se
+     reconstruit pour rester cohérent avec le CSS (grille vs scène 3D). */
+  const motionOk = useMediaQuery(MOTION_OK);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!section || prefersReducedMotion()) return;
+    if (!section || !motionOk) return;
 
     if (!isDesktop) {
       const mm = gsap.matchMedia();
@@ -148,7 +151,7 @@ export function TeamDepth() {
       if (title) gsap.set(title, { clearProps: 'opacity,filter' });
       scene?.dispose();
     };
-  }, [isDesktop]);
+  }, [isDesktop, motionOk]);
 
   return (
     <section className="bp-depth" id="equipe" ref={sectionRef}>

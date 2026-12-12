@@ -71,30 +71,13 @@ export function Gallery() {
     });
 
     /* Mobile : pas d’épingle — chaque tuile glisse et respire au fil du
-       défilement, entrées variées réversibles. */
+       défilement, entrées variées réversibles. Pas de scale global de la
+       mosaïque : il découvrirait une bande de fond beige à l’entrée. */
     mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
       const triggers: Array<gsap.core.Tween> = [];
 
       scrubReveal(tiles, { amplitude: 0.55, seed: 2, stagger: 5 });
       scrubReveal(headItems, { amplitude: 0.4, seed: 2 });
-
-      triggers.push(
-        gsap.fromTo(
-          mosaic,
-          { scale: 0.94 },
-          {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: stage,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        ),
-      );
 
       images.forEach((image, index) => {
         const direction = index % 2 === 0 ? 1 : -1;
@@ -123,7 +106,7 @@ export function Gallery() {
           tween.scrollTrigger?.kill();
           tween.kill();
         });
-        gsap.set([mosaic, ...images], { clearProps: 'all' });
+        gsap.set(images, { clearProps: 'all' });
       };
     });
 

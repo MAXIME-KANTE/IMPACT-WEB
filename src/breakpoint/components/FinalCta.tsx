@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CAMPAIGN } from '../data';
-import { gsap, hasReducedMotion, scrubReveal, ScrollTrigger } from '../lib/motion';
+import { gsap, scrubReveal, ScrollTrigger, scrollToY } from '../lib/motion';
 
 const DIRECTIONS = ['right', 'left', 'left', 'right', 'right', 'left', 'right', 'left'] as const;
 
@@ -94,13 +94,17 @@ export function FinalCta() {
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track || hasReducedMotion()) return;
+    if (!track) return;
 
     const mm = gsap.matchMedia();
+    /* Contextes conditionnés par prefers-reduced-motion : gsap.matchMedia
+       y réagit en direct — activer/désactiver le mode reconstruit ou
+       détruit les animations sans laisser de panneaux non positionnés. */
+    const MOTION = '(prefers-reduced-motion: no-preference)';
 
     /* Téléphone : cartes empilées, entrées variées réversibles et compteur
        01/08 ↔ 08/08 piloté par la position de scroll. */
-    mm.add('(max-width: 639px)', () => {
+    mm.add(`(max-width: 639px) and ${MOTION}`, () => {
       const cards = Array.from(track.querySelectorAll<HTMLElement>('.bp-program-stack-card'));
       scrubReveal(cards, {
         amplitude: 0.6,
@@ -112,7 +116,10 @@ export function FinalCta() {
 
       const counter = track.querySelector<HTMLElement>('.bp-program-stack-counter');
       const setActive = (index: number) => {
-        if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / 08`;
+        const label = `${String(index + 1).padStart(2, '0')} / 08`;
+        /* Écriture seulement au changement : aria-live ne doit pas spammer
+           le lecteur d'écran à chaque frame du scrub. */
+        if (counter && counter.textContent !== label) counter.textContent = label;
       };
       const progressTrigger = ScrollTrigger.create({
         trigger: track.querySelector('.bp-program-stack') ?? track,
@@ -127,7 +134,7 @@ export function FinalCta() {
     });
 
     /* Desktop et tablette : panneaux pilotés par le scroll de la piste. */
-    mm.add('(min-width: 640px)', () => {
+    mm.add(`(min-width: 640px) and ${MOTION}`, () => {
     const panels = Array.from(track.querySelectorAll<HTMLElement>('.bp-program-panel'));
     const counter = track.querySelector<HTMLElement>('.bp-program-counter');
     const segments = Array.from(track.querySelectorAll<HTMLButtonElement>('.bp-program-segment'));
@@ -137,7 +144,10 @@ export function FinalCta() {
       const sequence = clamp(position, 0, PROGRAMME.length);
       const activeIndex = clamp(Math.round(sequence), 0, PROGRAMME.length - 1);
 
-      if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 08`;
+      if (counter) {
+        const label = `${String(activeIndex + 1).padStart(2, '0')} / 08`;
+        if (counter.textContent !== label) counter.textContent = label;
+      }
       segments.forEach((segment, index) => segment.setAttribute('aria-current', index === activeIndex ? 'step' : 'false'));
 
       panels.forEach((panel, index) => {
@@ -220,15 +230,12 @@ export function FinalCta() {
                     onClick={() => {
                       const rect = trackRef.current?.getBoundingClientRect();
                       if (!rect || !trackRef.current) return;
-                      const top =
+                      scrollToY(
                         window.scrollY +
-                        rect.top +
-                        (index / PROGRAMME.length) *
-                          (trackRef.current.offsetHeight - window.innerHeight);
-                      window.scrollTo({
-                        top,
-                        behavior: hasReducedMotion() ? 'auto' : 'smooth',
-                      });
+                          rect.top +
+                          (index / PROGRAMME.length) *
+                            (trackRef.current.offsetHeight - window.innerHeight),
+                      );
                     }}
                   />
                 ))}

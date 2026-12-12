@@ -11,6 +11,7 @@ vi.mock('../lib/motion', () => ({
   gsap: {},
   prefersReducedMotion: () => true,
   ScrollTrigger: {},
+  scrollToY: vi.fn(),
   unpin: vi.fn(),
 }));
 

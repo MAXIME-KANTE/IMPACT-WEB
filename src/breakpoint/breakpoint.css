@@ -798,7 +798,9 @@ body.bp-locked {
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.5;
-  color: #f5a623;
+  /* Or soutenu : ~4.7:1 sur le fond carte #f7f6f2 (AA), au lieu de 1.9:1
+     pour l'orange vif #f5a623. */
+  color: #8a6a12;
 }
 
 .bp-poles-bar {
@@ -1373,12 +1375,12 @@ body.bp-locked {
 .bp-gallery-tile span {
   position: absolute;
   inset: auto 8px 8px;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--paper);
-  text-shadow: 0 1px 8px rgba(20, 20, 20, 0.55);
+  text-shadow: 0 1px 6px rgba(20, 20, 20, 0.85);
 }
 
 /* Desktop : scène épinglée par ScrollTrigger, mosaïque 3 × 2 qui zoome au scroll. */
@@ -1603,11 +1605,17 @@ body.bp-locked {
     display: none;
   }
 
+  /* display:block (et non grid) : en item de grille, le containing block
+     du head sticky serait sa seule ligne — incapable de coller. En bloc,
+     il colle sur toute la hauteur de la pile. */
   .bp-program-stack {
-    display: grid;
-    gap: 12px;
+    display: block;
     padding: 88px 12px 12px;
     background: #111111;
+  }
+
+  .bp-program-stack-card + .bp-program-stack-card {
+    margin-top: 12px;
   }
 
   /* Compteur 01/08 ↔ 08/08 : reste visible, piloté par le scroll. */
@@ -1615,7 +1623,7 @@ body.bp-locked {
     position: sticky;
     top: var(--header-h);
     z-index: 5;
-    grid-column: 1;
+    margin-bottom: 12px;
     padding-block: 12px;
     background: #111111;
     color: rgba(247, 246, 242, 0.82);
@@ -1990,8 +1998,22 @@ body.bp-locked {
       width: 100%;
     }
 
+    /* Plus de carte « active » en pile statique : le voile de mise en
+       avant resterait sur 5 des 6 cartes et rendrait le texte illisible. */
+    .bp-board-card::after {
+      display: none;
+    }
+
     .bp-poles-arrow {
       display: none;
+    }
+  }
+
+  /* Mobile + reduce : le programme reste sur une seule colonne — le bloc
+     grid 2 colonnes ci-dessus ne doit pas écraser le layout mobile. */
+  @media (max-width: 639px) {
+    .bp-program-stack {
+      grid-template-columns: 1fr;
     }
   }
 

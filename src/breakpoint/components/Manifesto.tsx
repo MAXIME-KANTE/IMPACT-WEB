@@ -27,7 +27,8 @@ export function Manifesto() {
 
       /* Compteurs entièrement pilotés par le scroll : ils montent à la
          descente et redescendent jusqu'à 0 quand on remonte. */
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((node, index) => {
+      const counters = gsap.utils.toArray<HTMLElement>('[data-count]');
+      counters.forEach((node, index) => {
         const target = Number(node.dataset.count || 0);
         const counter = { value: 0 };
         node.textContent = '0';
@@ -50,11 +51,12 @@ export function Manifesto() {
       /* Le manifeste se colore mot à mot sur toutes les tailles d’écran. */
       let disposed = false;
       let split: SplitText | null = null;
+      let colorTween: gsap.core.Tween | null = null;
 
       waitForFonts().then(() => {
         if (disposed || !text.isConnected || prefersReducedMotion()) return;
         split = new SplitText(text, { type: 'words', wordsClass: 'bp-word' });
-        gsap.to(split.words, {
+        colorTween = gsap.to(split.words, {
           color: '#141414',
           stagger: 0.08,
           ease: 'none',
@@ -71,7 +73,16 @@ export function Manifesto() {
 
       return () => {
         disposed = true;
+        /* Le tween est créé dans un callback asynchrone : il échappe au
+           contexte matchMedia, il faut donc le tuer explicitement. */
+        colorTween?.scrollTrigger?.kill();
+        colorTween?.kill();
         split?.revert();
+        /* mm.revert() a ramené les compteurs à « 0 » : on restaure les
+           vraies valeurs si prefers-reduced-motion est activé en session. */
+        counters.forEach((node) => {
+          node.textContent = String(node.dataset.count || 0);
+        });
       };
     });
 
