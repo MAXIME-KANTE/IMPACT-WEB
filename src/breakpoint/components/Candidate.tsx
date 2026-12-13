@@ -65,10 +65,13 @@ export function Candidate() {
         }
 
         if (figure) {
-          /* Parallaxe douce du portrait : il suit le scroll avec retard. */
+          /* Parallaxe douce du portrait : il suit le scroll avec retard.
+             Plage symétrique -8/+8 : à mi-parcours (section plein cadre)
+             yPercent vaut 0, le bas du portrait n'est jamais clippé par
+             le overflow: clip de la section au moment « poster ». */
           gsap.fromTo(
             figure,
-            { yPercent: 12 },
+            { yPercent: 8 },
             {
               yPercent: -8,
               ease: 'none',

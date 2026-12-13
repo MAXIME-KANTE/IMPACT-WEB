@@ -209,7 +209,10 @@ export function scrubReveal(
       duration: 1,
       scrollTrigger: {
         trigger: element,
-        start: `top ${Math.min(96, start - shift)}%`,
+        /* Borne haute 120 : un start > 100 démarre la révélation avant
+           l'entrée de l'élément dans le viewport (fenêtre avancée) —
+           c'est voulu, pas un débordement à écrêter. */
+        start: `top ${Math.min(120, start - shift)}%`,
         end: `top ${Math.max(28, end - shift)}%`,
         scrub,
         invalidateOnRefresh: true,

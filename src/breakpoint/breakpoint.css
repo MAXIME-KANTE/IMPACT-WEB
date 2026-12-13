@@ -344,7 +344,8 @@ body.bp-locked {
 }
 
 /* ==========================================================================
-   03 — Hero : nom monumental derrière le candidat détouré
+   03 — Hero : portrait détouré du candidat (le nom monumental vit dans
+   la section 03b « Le candidat », plus bas dans la page)
    ========================================================================== */
 .bp-hero {
   position: relative;
