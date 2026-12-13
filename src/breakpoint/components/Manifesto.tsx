@@ -101,7 +101,7 @@ export function Manifesto() {
   return (
     <section className="bp-section bp-manifesto" id="manifeste" ref={rootRef}>
       <div className="bp-wrap">
-        <p className="bp-kicker">01 — Le manifeste</p>
+        <p className="bp-kicker">Le manifeste</p>
         <p className="bp-manifesto-text" ref={textRef}>
           {MANIFESTO}
         </p>

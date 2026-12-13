@@ -216,7 +216,7 @@ export function FinalCta() {
       <section className="bp-program-track" id="programme" ref={trackRef} aria-label="Programme officiel IMPACT">
         <div className="bp-program-scene">
           <header className="bp-program-header">
-            <p>09 — Le programme</p>
+            <p>Le programme</p>
             <div className="bp-program-nav" aria-label="Navigation du programme">
               <span className="bp-program-counter" aria-live="polite">01 / 08</span>
               <div className="bp-program-segments">
@@ -270,7 +270,7 @@ export function FinalCta() {
 
         <div className="bp-program-stack">
           <header className="bp-program-stack-head">
-            <p>09 — Le programme</p>
+            <p>Le programme</p>
             <span className="bp-program-stack-counter" aria-live="polite">01 / 08</span>
           </header>
           {PROGRAMME.map((axis, index) => (

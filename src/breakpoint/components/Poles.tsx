@@ -131,7 +131,7 @@ export function Poles() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">03 — Le bureau</p>
+            <p className="bp-kicker">Le bureau</p>
             <h2 className="bp-h2" style={{ marginTop: 18 }}>
               L’équipe
               <br />

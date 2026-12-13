@@ -82,7 +82,7 @@ export function Passes() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">04 — Bilan & engagement</p>
+            <p className="bp-kicker">Bilan & engagement</p>
             <h2
               aria-label="Un parcours au service de SUPDECO"
               className="bp-h2"

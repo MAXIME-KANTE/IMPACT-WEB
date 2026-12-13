@@ -53,7 +53,7 @@ export function Faq() {
       <div className="bp-wrap">
         <div className="bp-faq-grid">
           <div className="bp-faq-side">
-            <p className="bp-kicker">05 — Questions</p>
+            <p className="bp-kicker">Questions</p>
             <h2 className="bp-h2">
               Tout est
               <br />

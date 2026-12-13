@@ -3,7 +3,7 @@ import { GALLERY } from '../data';
 import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, unpin, prefersReducedMotion } from '../lib/motion';
 
 /**
- * 08 — La galerie.
+ * La galerie.
  * Aucune interaction manuelle : l’apparition, le zoom et la parallaxe des
  * photos sont entièrement pilotés par le scroll vertical, à la descente
  * comme à la remontée (scrub réversible, transform/opacity uniquement).
@@ -118,7 +118,7 @@ export function Gallery() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">08 — La galerie</p>
+            <p className="bp-kicker">La galerie</p>
             <h2 className="bp-h2" style={{ marginTop: 18 }}>
               La vie
               <br />

@@ -158,7 +158,7 @@ export function TeamDepth() {
       <canvas className="bp-depth-canvas" ref={canvasRef} aria-hidden="true" />
 
       <div className="bp-depth-stage">
-        <p className="bp-kicker bp-kicker--light">02 — La team</p>
+        <p className="bp-kicker bp-kicker--light">La team</p>
         <h2 className="bp-depth-title" ref={titleRef}>
           Une équipe prête
           <br />

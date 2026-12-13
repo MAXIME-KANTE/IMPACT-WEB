@@ -52,7 +52,7 @@ describe('IMPACT bureau carousel', () => {
   it('renders only the six people and roles found in the supplied profile PDFs in order', () => {
     render(<Poles />);
 
-    expect(screen.getByText('03 — Le bureau')).toBeInTheDocument();
+    expect(screen.getByText('Le bureau')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /l’équipe\s*impact/i })).toBeInTheDocument();
 
     const cards = screen.getAllByRole('article');

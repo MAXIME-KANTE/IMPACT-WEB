@@ -66,7 +66,7 @@ export function Calendar() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">07 — Le calendrier</p>
+            <p className="bp-kicker">Le calendrier</p>
             <h2 className="bp-h2" ref={titleRef}>
               Quatre
               <br className="bp-break-lg" />{' '}

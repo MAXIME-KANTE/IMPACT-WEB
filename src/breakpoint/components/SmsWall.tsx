@@ -38,7 +38,7 @@ export function SmsWall() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">06 — Le mur de soutiens</p>
+            <p className="bp-kicker">Le mur de soutiens</p>
             <h2 className="bp-h2" style={{ marginTop: 18 }}>
               Les messages
               <br />

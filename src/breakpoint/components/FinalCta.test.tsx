@@ -46,7 +46,7 @@ describe('programme IMPACT', () => {
       expect(within(section).getAllByRole('heading', { level: 2, name: title }).length).toBeGreaterThan(0);
     });
 
-    expect(within(section).getAllByText('09 — Le programme').length).toBeGreaterThan(0);
+    expect(within(section).getAllByText('Le programme').length).toBeGreaterThan(0);
     expect(within(section).getAllByRole('button', { name: /Afficher l’axe/i })).toHaveLength(8);
   });
 
