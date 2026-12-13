@@ -19,32 +19,32 @@ const members = [
   {
     name: 'Ibrahima Khalil KA',
     role: "Candidat · Directeur d'Initiative Entrepreneuriale Estudiantine à Supdeco",
-    image: 'board-ibrahima-khalil-ka.jpeg',
+    image: 'board-ibrahima-khalil-ka.webp',
   },
   {
     name: 'Oumou Koulsoumy Diallo',
     role: 'Directrice de Campagne · Présidente du Club Anglais',
-    image: 'board-oumou-koulsoumy-diallo.jpeg',
+    image: 'board-oumou-koulsoumy-diallo.webp',
   },
   {
     name: 'Mouhamed Diaye',
     role: "Dirigeant du Pôle Communication · PDG & Fondateur d'Expression",
-    image: 'board-mouhamed-diaye.jpeg',
+    image: 'board-mouhamed-diaye.webp',
   },
   {
     name: 'Abdoul Rakhmane',
     role: "Membre de l'Équipe de Communication · Président d'ASI (Alkhamdoulilah Service Informatique)",
-    image: 'board-abdoul-rakhmane.jpeg',
+    image: 'board-abdoul-rakhmane.webp',
   },
   {
     name: 'Mdeye Wathe',
     role: "Chargée de la Coordination · Membre de l'Équipe de Coordination",
-    image: 'board-mdeye-wathe.jpeg',
+    image: 'board-mdeye-wathe.webp',
   },
   {
     name: 'Aissatou Faye',
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
-    image: 'board-aissatou-faye.jpeg',
+    image: 'board-aissatou-faye.webp',
   },
 ];
 

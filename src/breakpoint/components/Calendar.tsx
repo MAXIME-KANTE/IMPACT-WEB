@@ -12,22 +12,21 @@ export function Calendar() {
 
     const mm = gsap.matchMedia();
 
-    /* Titre : défloutage lié au scroll, identique dans les deux sens. */
+    /* Titre : glissement + fondu, joué une fois. */
     mm.add(MOTION_OK, () => {
       if (!titleRef.current) return;
       gsap.fromTo(
         titleRef.current,
-        { filter: 'blur(14px)', opacity: 0.2, y: 26 },
+        { opacity: 0, y: 32 },
         {
-          filter: 'blur(0px)',
           opacity: 1,
           y: 0,
-          ease: 'none',
+          duration: 0.8,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: root,
             start: 'top 80%',
-            end: 'top 38%',
-            scrub: 0.7,
+            once: true,
             invalidateOnRefresh: true,
           },
         },

@@ -4,10 +4,10 @@ import expressionLogo from '../../assets/images/partners/Expression.jpeg';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
 import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
-import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entrepreneurs.png';
-import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.png';
-import saienLogo from '../../assets/images/partners/partner-saien.png';
-import softazureLogo from '../../assets/images/partners/partner-softazure.png';
+import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entrepreneurs.webp';
+import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.webp';
+import saienLogo from '../../assets/images/partners/partner-saien.webp';
+import softazureLogo from '../../assets/images/partners/partner-softazure.webp';
 import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 const PARTNERS = [
@@ -31,8 +31,7 @@ export function Partners() {
 
     const mm = gsap.matchMedia();
 
-    /* Chaque logo arrive avec sa propre géométrie (angle, décalage, flou),
-       réversible au scroll vers le bas comme vers le haut. */
+    /* Les logos entrent en cascade, une seule fois. */
     const build = (amplitude: number) => () => {
       scrubReveal(section.querySelectorAll('.bp-partner-card'), {
         amplitude,

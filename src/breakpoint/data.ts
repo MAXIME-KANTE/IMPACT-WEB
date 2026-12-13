@@ -11,12 +11,12 @@ import p5 from '../assets/images/PHOTO5.jpg';
 import campusImg from '../assets/images/testimonial-building.webp';
 import newsLaunchImg from '../assets/images/news-donations.jpg';
 import newsCampusImg from '../assets/images/news-veterans.jpg';
-import boardCandidatePortrait from '../assets/images/board-ibrahima-khalil-ka.jpeg';
-import boardDirectorPortrait from '../assets/images/board-oumou-koulsoumy-diallo.jpeg';
-import boardMouhamedPortrait from '../assets/images/board-mouhamed-diaye.jpeg';
-import boardAbdoulPortrait from '../assets/images/board-abdoul-rakhmane.jpeg';
-import boardMdeyePortrait from '../assets/images/board-mdeye-wathe.jpeg';
-import boardAissatouPortrait from '../assets/images/board-aissatou-faye.jpeg';
+import boardCandidatePortrait from '../assets/images/board-ibrahima-khalil-ka.webp';
+import boardDirectorPortrait from '../assets/images/board-oumou-koulsoumy-diallo.webp';
+import boardMouhamedPortrait from '../assets/images/board-mouhamed-diaye.webp';
+import boardAbdoulPortrait from '../assets/images/board-abdoul-rakhmane.webp';
+import boardMdeyePortrait from '../assets/images/board-mdeye-wathe.webp';
+import boardAissatouPortrait from '../assets/images/board-aissatou-faye.webp';
 
 export const MEDIA = {
   hero: heroImg,

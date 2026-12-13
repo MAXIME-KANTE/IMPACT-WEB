@@ -63,8 +63,8 @@ export function Header() {
       </nav>
 
       <div className="bp-header-actions">
-        <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('programme')}>
-          Voter
+        <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('faq')}>
+          Comment voter
         </button>
         <button
           type="button"

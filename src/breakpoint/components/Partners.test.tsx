@@ -21,10 +21,10 @@ describe('partner logos', () => {
     expect(screen.getAllByRole('figure')).toHaveLength(9);
 
     const newPartners = [
-      ['GROUPE ENTREPRENEURS', 'partner-groupe-entrepreneurs.png'],
-      ['NDAWI SENEGAL', 'partner-ndawi-senegal.png'],
-      ['SAIEN', 'partner-saien.png'],
-      ['SOFTAZURE', 'partner-softazure.png'],
+      ['GROUPE ENTREPRENEURS', 'partner-groupe-entrepreneurs.webp'],
+      ['NDAWI SENEGAL', 'partner-ndawi-senegal.webp'],
+      ['SAIEN', 'partner-saien.webp'],
+      ['SOFTAZURE', 'partner-softazure.webp'],
     ];
 
     for (const [name, filename] of newPartners) {

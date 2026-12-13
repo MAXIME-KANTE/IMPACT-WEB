@@ -5,7 +5,7 @@ import portrait7 from '../../assets/images/team-portrait-7.webp';
 import { TEAM, type TeamMember } from '../data';
 import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
-import { createDepthScene } from '../lib/depthScene';
+import type { DepthScene } from '../lib/depthScene';
 
 const NAMED_TEAM_MEMBERS = TEAM.filter((member) => member.image);
 const OPEN_TEAM_ROLES = TEAM.filter((member) => !member.image);
@@ -67,7 +67,7 @@ export function TeamDepth() {
     if (!isDesktop) {
       const mm = gsap.matchMedia();
 
-      /* Défloutage du titre lié au scroll : reversible en remontant. */
+      /* Mobile : titre et kicker entrent une fois, sans flou. */
       mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
         gsap.fromTo(
           '.bp-depth-stage .bp-kicker',
@@ -75,12 +75,12 @@ export function TeamDepth() {
           {
             opacity: 1,
             y: 0,
-            ease: 'none',
+            duration: 0.7,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: section,
               start: 'top 88%',
-              end: 'top 54%',
-              scrub: 0.6,
+              once: true,
               invalidateOnRefresh: true,
             },
           },
@@ -88,17 +88,16 @@ export function TeamDepth() {
         if (titleRef.current) {
           gsap.fromTo(
             titleRef.current,
-            { filter: 'blur(12px)', opacity: 0.22, y: 26 },
+            { opacity: 0, y: 26 },
             {
-              filter: 'blur(0px)',
               opacity: 1,
               y: 0,
-              ease: 'none',
+              duration: 0.8,
+              ease: 'power3.out',
               scrollTrigger: {
                 trigger: section,
                 start: 'top 84%',
-                end: 'top 42%',
-                scrub: 0.7,
+                once: true,
                 invalidateOnRefresh: true,
               },
             },
@@ -116,7 +115,15 @@ export function TeamDepth() {
 
     if (!canvas) return;
 
-    const scene = createDepthScene(canvas, PHOTOS);
+    /* V2 : Three.js (~600 Ko) n'est téléchargé que sur desktop, quand la
+       scène 3D est réellement utilisée. Le mobile ne le charge jamais. */
+    let scene: DepthScene | null = null;
+    let disposed = false;
+    import('../lib/depthScene').then(({ createDepthScene }) => {
+      if (disposed) return;
+      scene = createDepthScene(canvas, PHOTOS);
+      scene?.setProgress(timeline.scrollTrigger?.progress ?? 0);
+    });
     const title = titleRef.current;
 
     const timeline = gsap.timeline({
@@ -149,6 +156,7 @@ export function TeamDepth() {
       timeline.kill();
       unpin(section);
       if (title) gsap.set(title, { clearProps: 'opacity,filter' });
+      disposed = true;
       scene?.dispose();
     };
   }, [isDesktop, motionOk]);

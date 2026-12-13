@@ -2,18 +2,40 @@ import { useCallback, useEffect, useState } from 'react';
 import { Preloader } from './breakpoint/components/Preloader';
 import { Experience } from './breakpoint/Experience';
 
+const INTRO_KEY = 'impact-intro-complete';
+
+function readIntroSeen(): boolean {
+  try {
+    return window.sessionStorage.getItem(INTRO_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeen(): void {
+  try {
+    window.sessionStorage.setItem(INTRO_KEY, 'true');
+  } catch {
+    /* Stockage indisponible (navigation privée stricte) : l'intro se rejouera. */
+  }
+}
+
 export function App() {
-  /* L'animation d'introduction est rejouée à chaque visite, sans exception :
-     aucun marqueur de session ne court-circuite le préchargeur. */
-  const [heroStarted, setHeroStarted] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
+  /* V2 : l'intro se joue une fois par session d'onglet. Un étudiant qui
+     revient vérifier une info (date, programme) arrive directement au site. */
+  const [seenIntro] = useState(readIntroSeen);
+  const [heroStarted, setHeroStarted] = useState(seenIntro);
+  const [introDone, setIntroDone] = useState(seenIntro);
 
   useEffect(() => {
     document.title = 'IMPACT — Ensemble, écrivons une nouvelle page · BDE Supdeco 2026-2027';
   }, []);
 
   const handleTransitionStart = useCallback(() => setHeroStarted(true), []);
-  const handlePreloaderDone = useCallback(() => setIntroDone(true), []);
+  const handlePreloaderDone = useCallback(() => {
+    markIntroSeen();
+    setIntroDone(true);
+  }, []);
 
   return (
     <>

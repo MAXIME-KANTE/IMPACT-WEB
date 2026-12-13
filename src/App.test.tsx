@@ -40,17 +40,24 @@ afterEach(() => {
 });
 
 describe('App intro state', () => {
-  it('replays the preloader on every mount, even after a previous run in the same session', () => {
+  it('skips the preloader when the intro was already seen in this session', () => {
     sessionStorage.setItem('impact-intro-complete', 'true');
 
     render(<App />);
 
-    /* Le marqueur hérité d'une visite précédente ne doit plus rien court-circuiter. */
+    expect(screen.queryByTestId('preloader')).not.toBeInTheDocument();
+    expect(screen.getByTestId('hero')).toHaveAttribute('data-started', 'true');
+  });
+
+  it('plays the preloader on the first visit and remembers it afterwards', () => {
+    render(<App />);
+
     expect(screen.getByTestId('preloader')).toBeInTheDocument();
     expect(screen.getByTestId('hero')).toHaveAttribute('data-started', 'false');
 
     fireEvent.click(screen.getByRole('button', { name: /terminer l’intro/i }));
     expect(screen.queryByTestId('preloader')).not.toBeInTheDocument();
+    expect(sessionStorage.getItem('impact-intro-complete')).toBe('true');
   });
 
   it('starts the Hero at the curtain and removes the preloader when done', () => {

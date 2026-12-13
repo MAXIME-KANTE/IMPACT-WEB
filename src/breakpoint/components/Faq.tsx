@@ -25,17 +25,16 @@ export function Faq() {
       });
       gsap.fromTo(
         section.querySelector('.bp-faq-side'),
-        { opacity: 0, y: 30, filter: 'blur(6px)' },
+        { opacity: 0, y: 30 },
         {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
-          ease: 'none',
+          duration: 0.8,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 82%',
-            end: 'top 44%',
-            scrub: 0.6,
+            start: 'top 85%',
+            once: true,
             invalidateOnRefresh: true,
           },
         },
