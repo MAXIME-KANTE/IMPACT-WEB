@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import App, { INTRO_SESSION_KEY } from './App';
+import App from './App';
 
 vi.mock('./breakpoint/components/Preloader', () => ({
   Preloader: ({
@@ -40,26 +40,28 @@ afterEach(() => {
 });
 
 describe('App intro state', () => {
-  it('shows the Hero directly when the intro is already complete in this session', () => {
-    sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+  it('replays the preloader on every mount, even after a previous run in the same session', () => {
+    sessionStorage.setItem('impact-intro-complete', 'true');
 
     render(<App />);
 
+    /* Le marqueur hérité d'une visite précédente ne doit plus rien court-circuiter. */
+    expect(screen.getByTestId('preloader')).toBeInTheDocument();
+    expect(screen.getByTestId('hero')).toHaveAttribute('data-started', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: /terminer l’intro/i }));
     expect(screen.queryByTestId('preloader')).not.toBeInTheDocument();
-    expect(screen.getByTestId('hero')).toHaveAttribute('data-started', 'true');
-    expect(screen.getByRole('img', { name: 'Équipe IMPACT réunie sur le campus' }))
-      .toHaveAttribute('src', '/assets/hero-test.jpg');
   });
 
-  it('persists the skip action and starts the Hero', () => {
+  it('starts the Hero at the curtain and removes the preloader when done', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: /passer l’intro/i }));
 
-    expect(sessionStorage.getItem(INTRO_SESSION_KEY)).toBe('true');
     expect(screen.getByTestId('hero')).toHaveAttribute('data-started', 'true');
+    expect(screen.getByTestId('preloader')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Terminer l’intro' }));
+    fireEvent.click(screen.getByRole('button', { name: /terminer l’intro/i }));
     expect(screen.queryByTestId('preloader')).not.toBeInTheDocument();
   });
 

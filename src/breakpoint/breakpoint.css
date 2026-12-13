@@ -357,46 +357,8 @@ body.bp-locked {
     linear-gradient(180deg, #101010 0%, #161616 58%, #0c0c0c 100%);
 }
 
-/* Nom géant : IBRAHIMA plein doré, KA en contour — derrière le portrait. */
-.bp-hero-name {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.bp-hero-name-fill,
-.bp-hero-name-outline {
-  position: absolute;
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.78;
-  text-transform: uppercase;
-  white-space: nowrap;
-  will-change: transform, opacity;
-}
-
-.bp-hero-name-fill {
-  left: 0;
-  right: 0;
-  top: calc(var(--header-h) + 1svh);
-  text-align: center;
-  font-size: clamp(4rem, 18.5vw, 19rem);
-  letter-spacing: -0.015em;
-  color: var(--accent);
-}
-
-.bp-hero-name-outline {
-  right: 3vw;
-  top: 32svh;
-  font-size: clamp(6rem, 22vw, 23rem);
-  letter-spacing: 0.01em;
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(250, 248, 245, 0.62);
-}
-
-/* Portrait détouré, ancré en bas, devant le nom. */
+/* Portrait détouré, ancré en bas — le nom géant vit dans la section
+   « Le candidat » plus bas dans la page. */
 .bp-hero-figure {
   position: absolute;
   right: 7vw;
@@ -527,7 +489,7 @@ body.bp-locked {
 .bp-hero-id strong {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.05rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--paper);
@@ -555,8 +517,7 @@ body.bp-locked {
   color: rgba(250, 248, 245, 0.6);
 }
 
-/* Alignement vertical du bloc éditorial sur desktop : centré, mais
-   poussé sous la bande du nom géant pour éviter toute collision. */
+/* Alignement vertical du bloc éditorial sur desktop. */
 @media (min-width: 768px) {
   .bp-hero {
     display: flex;
@@ -565,7 +526,6 @@ body.bp-locked {
 
   .bp-hero-inner {
     width: 100%;
-    padding-top: 22svh;
   }
 }
 
@@ -578,24 +538,6 @@ body.bp-locked {
     justify-content: flex-start;
     padding-top: calc(var(--header-h) + 14px);
     padding-bottom: clamp(260px, 36svh, 380px);
-  }
-
-  /* Le nom habite la bande du portrait — ancré par le bas comme elle,
-     insensible au dépassement de 100svh du hero sur viewports courts. */
-  .bp-hero-name-fill {
-    top: auto;
-    bottom: calc(clamp(260px, 36svh, 380px) - 130px);
-    font-size: 24vw;
-  }
-
-  .bp-hero-name-outline {
-    left: 0;
-    right: 0;
-    text-align: center;
-    top: auto;
-    bottom: calc(clamp(260px, 36svh, 380px) - 240px);
-    font-size: 34vw;
-    -webkit-text-stroke-width: 1.5px;
   }
 
   .bp-hero-figure {
@@ -635,11 +577,171 @@ body.bp-locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bp-hero-name,
   .bp-hero-figure,
   .bp-hero-inner,
   .bp-hero-id {
     opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   03b — Le candidat : monument typographique IBRAHIMA / KA
+   Déplacé depuis le hero pour laisser la photo du candidat et son nom
+   pleinement visibles en ouverture ; ici, le « KA » en contour est posé
+   dans l'espace libre à gauche du portrait — lisible à toute taille.
+   ========================================================================== */
+.bp-candidate {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--paper);
+  background:
+    radial-gradient(90% 70% at 24% 46%, rgba(254, 183, 14, 0.07), transparent 55%),
+    linear-gradient(180deg, #0c0c0c 0%, #121212 55%, #0d0d0d 100%);
+}
+
+.bp-candidate-name {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bp-candidate-word {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.78;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.bp-candidate-word--fill {
+  left: 0;
+  right: 0;
+  top: 7svh;
+  text-align: center;
+  font-size: clamp(4rem, 18.5vw, 19rem);
+  letter-spacing: -0.015em;
+  color: var(--accent);
+}
+
+.bp-candidate-word--outline {
+  left: 5vw;
+  top: 34svh;
+  font-size: clamp(7rem, 21vw, 22rem);
+  letter-spacing: 0.01em;
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(250, 248, 245, 0.75);
+}
+
+.bp-candidate-figure {
+  position: absolute;
+  right: 8vw;
+  bottom: 0;
+  z-index: 2;
+  height: min(76svh, 760px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bp-candidate-figure img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+}
+
+/* Le kicker global est encré pour les sections claires : sur le fond
+   sombre de cette section, il repasse en doré (comme l'eyebrow du hero). */
+.bp-candidate .bp-kicker {
+  color: var(--accent);
+}
+
+.bp-candidate-caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 9svh;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  max-width: 36ch;
+}
+
+.bp-candidate-caption-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.bp-candidate-caption-role {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(250, 248, 245, 0.85);
+}
+
+/* Mobile : les mots passent en flux, empilés et centrés — « KA » entier,
+   jamais masqué par le portrait. */
+@media (max-width: 767px) {
+  .bp-candidate {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: var(--section-y) 0 calc(var(--section-y) * 0.6);
+    overflow-x: clip;
+  }
+
+  .bp-candidate-name {
+    position: static;
+    inset: auto;
+  }
+
+  .bp-candidate-word {
+    position: static;
+    display: block;
+    text-align: center;
+  }
+
+  .bp-candidate-word--fill {
+    font-size: 23vw;
+  }
+
+  .bp-candidate-word--outline {
+    font-size: 40vw;
+    margin-top: 0.02em;
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  /* Aucun recouvrement : le portrait commence sous le « KA », jamais
+     par-dessus — c'est la contrainte qui a motivé le déménagement. */
+  .bp-candidate-figure {
+    position: static;
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    height: clamp(260px, 38svh, 380px);
+  }
+
+  .bp-candidate-figure img {
+    height: 100%;
+    width: auto;
+    max-width: 92vw;
+  }
+
+  .bp-candidate-caption {
+    position: static;
+    margin-top: 26px;
+    padding-inline: var(--gutter);
+    text-align: center;
+    justify-items: center;
   }
 }
 

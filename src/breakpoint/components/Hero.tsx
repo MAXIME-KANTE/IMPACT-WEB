@@ -1,56 +1,36 @@
 import { useLayoutEffect, useRef } from 'react';
 import candidateHero from '../../assets/images/candidate-hero.webp';
 import { CAMPAIGN } from '../data';
-import { DESKTOP, MOBILE, MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
 
 interface HeroProps {
   started: boolean;
 }
 
 /**
- * Hero d'accueil : le nom du candidat en typographie monumentale passe
- * derrière son portrait détouré. Au scroll, le nom s'efface (et réapparaît
- * en remontant) — progression entièrement liée au défilement vertical.
+ * Hero d'accueil : le portrait détouré du candidat domine l'écran, sans
+ * typographie monumentale derrière — le nom géant « IBRAHIMA / KA » vit
+ * désormais dans sa propre section plus bas (voir Candidate.tsx). Au
+ * scroll, le bloc éditorial et le portrait s'estompent ; en remontant,
+ * tout revient exactement à l'état initial.
  */
 export function Hero({ started }: HeroProps) {
   const rootRef = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    const name = nameRef.current;
     const figure = figureRef.current;
     if (!root || !started || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      /* Sortie au scroll : le nom s'efface et dérive, le portrait reste
-         un cran plus longtemps (parallaxe). Scrub => réversible : en
-         remontant, le nom réapparaît exactement au même rythme.
-         fromTo avec état naturel explicite : le point de départ du scrub
-         ne dépend jamais de l'état inline au moment de sa création. */
-      const buildExit = (drift: number) => () => {
-        if (name) {
-          gsap.fromTo(
-            name,
-            { yPercent: 0, scale: 1, opacity: 1 },
-            {
-              yPercent: -drift,
-              scale: 1.05,
-              opacity: 0,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: root,
-                start: 'top top',
-                end: 'bottom 45%',
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        }
+      /* Sortie au scroll. Scrub => réversible : en remontant, chaque
+         élément revient à son état d'entrée. fromTo avec état naturel
+         explicite : le point de départ du scrub ne dépend jamais de
+         l'état inline au moment de sa création. */
+      const buildExit = () => {
         if (figure) {
           gsap.fromTo(
             figure,
@@ -92,11 +72,10 @@ export function Hero({ started }: HeroProps) {
          synchrones) comme valeurs de repos et casseraient le retour à
          l'état initial en remontant tout en haut. */
       const armExits = () => {
-        mm.add(`${DESKTOP} and ${MOTION_OK}`, buildExit(16));
-        mm.add(`${MOBILE} and ${MOTION_OK}`, buildExit(8));
+        mm.add(MOTION_OK, buildExit);
       };
 
-      /* Entrée après le lever de rideau : lignes masquées, nom, candidat. */
+      /* Entrée après le lever de rideau : lignes masquées, candidat. */
       const intro = gsap.timeline({ delay: 0.05, onComplete: armExits });
       intro.from('.bp-hero-title .bp-line > span', {
         yPercent: 112,
@@ -111,15 +90,6 @@ export function Hero({ started }: HeroProps) {
         ease: 'power2.out',
         stagger: 0.09,
       }, 0.35);
-      if (name) {
-        intro.from(name.children, {
-          yPercent: 26,
-          opacity: 0,
-          duration: 1.2,
-          ease: 'power3.out',
-          stagger: 0.14,
-        }, 0.13);
-      }
       if (figure) {
         intro.from(figure, {
           yPercent: 12,
@@ -158,11 +128,6 @@ export function Hero({ started }: HeroProps) {
 
   return (
     <section className="bp-hero" id="top" ref={rootRef}>
-      <div className="bp-hero-name" ref={nameRef} aria-hidden="true">
-        <span className="bp-hero-name-fill">IBRAHIMA</span>
-        <span className="bp-hero-name-outline">KA</span>
-      </div>
-
       <div className="bp-hero-figure" ref={figureRef}>
         <img
           src={candidateHero}

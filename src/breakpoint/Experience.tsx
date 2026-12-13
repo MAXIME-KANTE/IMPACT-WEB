@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Manifesto } from './components/Manifesto';
 import { Partners } from './components/Partners';
+import { Candidate } from './components/Candidate';
 import { TeamDepth } from './components/TeamDepth';
 import { Poles } from './components/Poles';
 import { Passes } from './components/Passes';
@@ -56,6 +57,7 @@ export function Experience({ started }: ExperienceProps) {
         <Hero started={started} />
         <Manifesto />
         <Partners />
+        <Candidate />
         <TeamDepth />
         <Poles />
         <Passes />
