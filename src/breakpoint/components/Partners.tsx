@@ -4,6 +4,10 @@ import expressionLogo from '../../assets/images/partners/Expression.jpeg';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
 import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
+import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entrepreneurs.png';
+import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.png';
+import saienLogo from '../../assets/images/partners/partner-saien.png';
+import softazureLogo from '../../assets/images/partners/partner-softazure.png';
 import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 const PARTNERS = [
@@ -12,6 +16,10 @@ const PARTNERS = [
   { name: 'CLUB ANGLAIS', logo: englishClubLogo },
   { name: 'CLUB INFORMATIQUE', logo: computerClubLogo },
   { name: 'HORIZON DIGITAL', logo: horizonDigitalLogo },
+  { name: 'GROUPE ENTREPRENEURS', logo: entrepreneursLogo },
+  { name: 'NDAWI SENEGAL', logo: ndawiLogo },
+  { name: 'SAIEN', logo: saienLogo },
+  { name: 'SOFTAZURE', logo: softazureLogo },
 ];
 
 export function Partners() {
