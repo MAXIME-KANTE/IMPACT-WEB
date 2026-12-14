@@ -85,17 +85,9 @@ export function Experience({ started }: ExperienceProps) {
         };
         window.addEventListener('click', onClick);
 
-        /* Visite suivante : le son revient au premier geste si le visiteur
-           l'avait choisi (le navigateur exige un clic ou une touche). */
-        const resumeSound = () => {
-          if (!sound.wanted || sound.enabled) return;
-          if (sound.unlock()) {
-            sound.setEnabled(true);
-            sound.startAmbient();
-          }
-        };
-        window.addEventListener('pointerdown', resumeSound, { once: true });
-        window.addEventListener('keydown', resumeSound, { once: true });
+        /* Son activé par défaut, aussi quand l'intro a déjà été vue. */
+        sound.autoStart();
+        sound.wantAmbient();
 
         /* La nappe d'ambiance s'ouvre avec la vitesse de défilement. */
         let lastY = window.scrollY;
@@ -114,8 +106,6 @@ export function Experience({ started }: ExperienceProps) {
         cleanup = () => {
           observer.disconnect();
           window.removeEventListener('click', onClick);
-          window.removeEventListener('pointerdown', resumeSound);
-          window.removeEventListener('keydown', resumeSound);
           cancelAnimationFrame(frame);
           world.onShock = null;
         };

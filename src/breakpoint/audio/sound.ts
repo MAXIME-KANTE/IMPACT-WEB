@@ -8,11 +8,12 @@ type Listener = (enabled: boolean) => void;
 
 const STORAGE_KEY = 'impact-sound';
 
+/* Son activé par défaut : seul un « off » choisi par le visiteur le coupe. */
 function readPreference(): boolean {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'on';
+    return window.localStorage.getItem(STORAGE_KEY) !== 'off';
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -31,9 +32,9 @@ class SoundEngine {
   private noise: AudioBuffer | null = null;
   private ambient: { filter: BiquadFilterNode; air: GainNode; out: GainNode } | null = null;
   private listeners = new Set<Listener>();
-  enabled = false;
-  /** Le visiteur a choisi le son lors d'une visite précédente. */
-  readonly wanted: boolean = typeof window !== 'undefined' ? readPreference() : false;
+  private ambientWanted = false;
+  private autoStarted = false;
+  enabled = typeof window !== 'undefined' ? readPreference() : false;
 
   get available(): boolean {
     return typeof window !== 'undefined' && ('AudioContext' in window || 'webkitAudioContext' in window);
@@ -61,7 +62,7 @@ class SoundEngine {
       compressor.connect(ctx.destination);
 
       const master = ctx.createGain();
-      master.gain.value = 0;
+      master.gain.value = this.enabled ? 0.9 : 0;
       master.connect(compressor);
 
       const reverb = ctx.createConvolver();
@@ -76,6 +77,10 @@ class SoundEngine {
       const data = noise.getChannelData(0);
       for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
 
+      ctx.addEventListener('statechange', () => {
+        if (ctx.state === 'running' && this.ambientWanted) this.startAmbient();
+      });
+
       this.ctx = ctx;
       this.master = master;
       this.reverbSend = reverbSend;
@@ -83,6 +88,30 @@ class SoundEngine {
     }
     void this.ctx.resume();
     return true;
+  }
+
+  /**
+   * Démarre le son sans rien demander. Le navigateur peut le garder en
+   * pause tant que la personne n'a pas touché l'écran : on le relance alors
+   * au tout premier contact (toucher, clic ou touche du clavier).
+   * Le volume et le mode silencieux sont ceux de l'appareil.
+   */
+  autoStart(): void {
+    if (this.autoStarted || !this.available) return;
+    this.autoStarted = true;
+    this.unlock();
+    const events = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'keydown', 'click'];
+    const wake = () => {
+      this.unlock();
+      if (this.unlocked) events.forEach((name) => window.removeEventListener(name, wake, true));
+    };
+    events.forEach((name) => window.addEventListener(name, wake, { capture: true, passive: true }));
+  }
+
+  /** La nappe d'ambiance démarrera dès que l'audio tourne. */
+  wantAmbient(): void {
+    this.ambientWanted = true;
+    this.startAmbient();
   }
 
   setEnabled(on: boolean): void {
@@ -95,9 +124,9 @@ class SoundEngine {
   }
 
   toggle(): void {
-    if (!this.enabled) this.unlock();
+    this.unlock();
     this.setEnabled(!this.enabled);
-    if (this.enabled) this.startAmbient();
+    if (this.enabled) this.wantAmbient();
   }
 
   /* ---------- Briques ---------- */

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Preloader } from './Preloader';
 
@@ -39,6 +39,8 @@ const { soundMock } = vi.hoisted(() => ({
     available: true,
     enabled: false,
     unlock: vi.fn(() => true),
+    autoStart: vi.fn(),
+    wantAmbient: vi.fn(),
     setEnabled: vi.fn(),
     whoosh: vi.fn(),
     burst: vi.fn(),
@@ -131,12 +133,9 @@ describe('Preloader — intro 3D', () => {
     render(<Preloader onTransitionStart={onTransitionStart} onDone={onDone} />);
     await flush();
 
-    /* L'écran d'entrée attend le choix du son avant de lancer l'intro. */
-    expect(FakeTimeline.last).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /entrer avec le son/i }));
-    await flush();
-    expect(soundMock.unlock).toHaveBeenCalledOnce();
-    expect(soundMock.setEnabled).toHaveBeenCalledWith(true);
+    /* Pas d'écran de choix : le son démarre de lui-même. */
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(soundMock.autoStart).toHaveBeenCalledOnce();
 
     expect(document.body).toHaveClass('bp-locked');
     expect(worldMock.wordPositions.mock.calls.map((call) => call[0])).toEqual(['SUPDECO', 'BDE', 'IMPACT']);
@@ -154,20 +153,10 @@ describe('Preloader — intro 3D', () => {
     expect(worldMock.introActive).toBe(false);
     expect(soundMock.impact).toHaveBeenCalledOnce();
     expect(soundMock.shimmer).toHaveBeenCalledOnce();
-    expect(soundMock.startAmbient).toHaveBeenCalledOnce();
+    expect(soundMock.wantAmbient).toHaveBeenCalledOnce();
     expect(onTransitionStart).toHaveBeenCalledOnce();
     expect(onDone).toHaveBeenCalledOnce();
     expect(document.body).not.toHaveClass('bp-locked');
-  });
-
-  it('peut entrer sans le son', async () => {
-    render(<Preloader onTransitionStart={vi.fn()} onDone={vi.fn()} />);
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: /entrer sans le son/i }));
-    await flush();
-    expect(soundMock.unlock).not.toHaveBeenCalled();
-    expect(soundMock.setEnabled).toHaveBeenCalledWith(false);
-    expect(FakeTimeline.last).not.toBeNull();
   });
 
   it('se rabat sur une intro simple sans WebGL', async () => {
@@ -198,8 +187,6 @@ describe('Preloader — intro 3D', () => {
   it('nettoie l’animation au démontage', async () => {
     const onDone = vi.fn();
     const { unmount } = render(<Preloader onTransitionStart={vi.fn()} onDone={onDone} />);
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: /entrer sans le son/i }));
     await flush();
     const timeline = FakeTimeline.last!;
     unmount();
