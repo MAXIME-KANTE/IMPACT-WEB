@@ -84,7 +84,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     eyebrow: 'Fiche profil · Équipe & partenaires',
     tags: ['Direction de la communication', 'Conseiller & coach en art oratoire', 'L2 Informatique'],
     presentation: [
-      "À la croisée de la communication stratégique, de l'éloquence et du numérique, Mouhamed Diaye dirige le pôle communication du parti avec rigueur et créativité. Également PDG et fondateur d'Expression — partenaire officiel du parti —, il met son leadership entrepreneurial et sa maîtrise de l'expression publique au service du collectif.",
+      "À la croisée de la communication stratégique, de l'éloquence et du numérique, Mouhamed Ndiaye dirige le pôle communication du parti avec rigueur et créativité. Également PDG et fondateur d'Expression — partenaire officiel du parti —, il met son leadership entrepreneurial et sa maîtrise de l'expression publique au service du collectif.",
       "Orateur reconnu, il intervient comme conseiller et coach en art oratoire pour structurer les discours et renforcer la force de conviction. Son parcours en Licence 2 (L2) Informatique complète ce profil en alliant culture technique et communication moderne.",
     ],
     contributionsTitle: "Rôles et domaines d'expertise",
@@ -112,7 +112,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     highlight: {
       title: 'Partenaire officiel : Expression',
       description:
-        "Fondée et dirigée par Mouhamed Diaye (PDG), Expression est une structure partenaire du parti, engagée aux côtés du pôle communication et de l'accompagnement en art oratoire.",
+        "Fondée et dirigée par Mouhamed Ndiaye (PDG), Expression est une structure partenaire du parti, engagée aux côtés du pôle communication et de l'accompagnement en art oratoire.",
       image: expressionLogo,
       imageAlt: 'Logo de la structure Expression',
     },
@@ -205,6 +205,57 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
         area: 'Parcours Académique',
         detail:
           'Étudiante en Licence 2 (L2) Informatique, développant des bases solides en informatique et outils numériques.',
+      },
+    ],
+  },
+  'moustapha-diop': {
+    eyebrow: 'Fiche profil · Présidence',
+    tags: ['Président', "Organisation IMPACT", 'Direction du collectif'],
+    presentation: [
+      "Moustapha Diop préside l'organisation IMPACT. Il porte la ligne du collectif, veille à la cohérence des actions menées par les pôles et représente l'organisation auprès des étudiants et des partenaires.",
+      "À la tête de l'organisation, il coordonne les équipes et suit la mise en œuvre du programme, dans une logique d'écoute et de transparence.",
+    ],
+    contributionsTitle: 'Rôle et responsabilités',
+    contributions: [
+      {
+        area: 'Présidence',
+        detail: "Président de l'organisation IMPACT : direction du collectif et arbitrage des décisions.",
+      },
+      {
+        area: 'Coordination des pôles',
+        detail:
+          'Liaison entre les pôles (communication, coordination, relations extérieures) pour garder une action cohérente.',
+      },
+      {
+        area: 'Représentation',
+        detail:
+          "Porte-parole de l'organisation auprès des étudiants, de l'administration et des partenaires.",
+      },
+    ],
+  },
+  'mamadou-diallo': {
+    eyebrow: 'Fiche profil · Relations extérieures',
+    tags: ['Relations extérieures', 'Partenariats', 'Ouverture'],
+    presentation: [
+      "Mamadou Diallo est responsable des relations extérieures d'IMPACT. Il fait le lien entre l'organisation et les partenaires, les structures du campus et les institutions.",
+      "Son rôle est de construire et d'entretenir des contacts utiles pour le collectif, et de porter les demandes de l'organisation auprès de ses interlocuteurs.",
+    ],
+    contributionsTitle: 'Rôle et responsabilités',
+    contributions: [
+      {
+        area: 'Relations extérieures',
+        detail:
+          "Responsable des relations extérieures : contacts, suivi des échanges et représentation de l'organisation vers l'extérieur.",
+      },
+      {
+        area: 'Partenariats',
+        detail:
+          'Recherche et suivi des partenaires qui accompagnent les activités du collectif.',
+      },
+      {
+        area: 'Ouverture',
+        detail:
+          'Lien avec les acteurs du campus et les organisations proches, pour élargir les opportunités offertes aux étudiants.',
       },
     ],
   },

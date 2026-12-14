@@ -27,7 +27,12 @@ const members: Array<{ name: string; role: string; image?: string; initials?: st
     image: 'oumou-koulsoumy-diallo.jpeg',
   },
   {
-    name: 'Mouhamed Diaye',
+    name: 'Moustapha Diop',
+    role: "Président de l'organisation IMPACT",
+    image: 'moustapha-diop.webp',
+  },
+  {
+    name: 'Mouhamed Ndiaye',
     role: "Dirigeant du Pôle Communication · PDG & Fondateur d'Expression",
     image: 'mouhamed-diaye.jpeg',
   },
@@ -46,6 +51,11 @@ const members: Array<{ name: string; role: string; image?: string; initials?: st
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
     image: 'aissatou-thiam.jpeg',
   },
+  {
+    name: 'Mamadou Diallo',
+    role: 'Responsable des relations extérieures',
+    image: 'mamadou-diallo.webp',
+  },
 ];
 
 const onOpenMemberProfile = vi.fn();
@@ -56,7 +66,7 @@ afterEach(() => {
 });
 
 describe('IMPACT bureau carousel', () => {
-  it('renders only the six people and roles found in the supplied profile PDFs in order', () => {
+  it('renders the bureau members and their roles in order', () => {
     render(<Poles onOpenMemberProfile={onOpenMemberProfile} />);
 
     expect(screen.getByText('Le bureau')).toBeInTheDocument();
@@ -80,7 +90,7 @@ describe('IMPACT bureau carousel', () => {
       }
     });
 
-    expect(screen.queryByText(/Relations extérieures/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Responsable des relations extérieures/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Membre précédent' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Membre suivant' })).toBeInTheDocument();
   });

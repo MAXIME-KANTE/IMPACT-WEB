@@ -144,7 +144,7 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
           </div>
           <p className="bp-lede">
             Découvrez les membres qui portent le projet IMPACT au quotidien. Le défilement
-            vertical fait glisser le bureau, de 01 à 06.
+            vertical fait glisser le bureau, de 01 à {String(BOARD_MEMBERS.length).padStart(2, '0')}.
           </p>
         </div>
       </div>

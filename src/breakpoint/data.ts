@@ -12,6 +12,8 @@ import boardMouhamedPortrait from '../assets/team/mouhamed-diaye.jpeg';
 import boardAbdoulPortrait from '../assets/team/abdoul-rakhmane.jpeg';
 import boardMdeyePortrait from '../assets/team/mdeye-wathe.jpeg';
 import boardAissatouPortrait from '../assets/team/aissatou-thiam.jpeg';
+import boardMoustaphaPortrait from '../assets/team/moustapha-diop.webp';
+import boardMamadouPortrait from '../assets/team/mamadou-diallo.webp';
 import ndawiSenegalLogo from '../assets/images/partners/partner-ndawi-senegal.png';
 
 export const MEDIA = {
@@ -57,8 +59,14 @@ export const BOARD_MEMBERS: TeamMember[] = [
     image: boardDirectorPortrait,
   },
   {
+    id: 'moustapha-diop',
+    name: 'Moustapha Diop',
+    role: "Président de l'organisation IMPACT",
+    image: boardMoustaphaPortrait,
+  },
+  {
     id: 'mouhamed-diaye',
-    name: 'Mouhamed Diaye',
+    name: 'Mouhamed Ndiaye',
     role: "Dirigeant du Pôle Communication · PDG & Fondateur d'Expression",
     image: boardMouhamedPortrait,
   },
@@ -79,6 +87,12 @@ export const BOARD_MEMBERS: TeamMember[] = [
     name: 'Aissatou Thiam',
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
     image: boardAissatouPortrait,
+  },
+  {
+    id: 'mamadou-diallo',
+    name: 'Mamadou Diallo',
+    role: 'Responsable des relations extérieures',
+    image: boardMamadouPortrait,
   },
 ];
 
@@ -242,7 +256,7 @@ export interface GalleryItem {
 
 export const GALLERY: GalleryItem[] = [
   { id: 'g2', title: 'La direction', caption: 'Oumou Koulsoumy Diallo', image: boardDirectorPortrait },
-  { id: 'g3', title: 'Communication', caption: 'Mouhamed Diaye', image: boardMouhamedPortrait },
+  { id: 'g3', title: 'Communication', caption: 'Mouhamed Ndiaye', image: boardMouhamedPortrait },
   { id: 'g4', title: 'Communication', caption: 'Abdou Rahmane', image: boardAbdoulPortrait },
   { id: 'g5', title: 'Coordination', caption: 'Mdeye Wathe', image: boardMdeyePortrait },
   { id: 'g6', title: 'Communication digitale', caption: 'Aissatou Thiam', image: boardAissatouPortrait },
