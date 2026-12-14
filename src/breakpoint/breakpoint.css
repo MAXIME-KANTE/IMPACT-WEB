@@ -364,8 +364,7 @@ body.bp-locked {
   left: 0;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transform: scale(0);
   transition:
