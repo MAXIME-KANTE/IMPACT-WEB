@@ -12,12 +12,16 @@ interface PreloaderProps {
    0,25 s  sortent du nuage et écrivent SUPDECO
    1,75 s  explosent et se reforment en BDE
    2,90 s  explosent plus fort et frappent : IMPACT (onde de choc + secousse)
-   4,70 s  plongent vers le sol et deviennent le champ de lumière du site
+   4,20 s  le mot éclate en anneau : le médaillon IMPACT surgit au centre
+           en tournant comme une pièce, un reflet le traverse
+   6,10 s  le médaillon file se ranger dans l'en-tête, les particules
+           plongent et deviennent le champ de lumière du site
    La même scène 3D reste ensuite derrière tout le site. */
 export const WORDS = ['SUPDECO', 'BDE', 'IMPACT'] as const;
 export const CONTACT_AT = 3.5;
-export const OUT_AT = 4.7;
-const END_AT = 6.4;
+export const EMBLEM_AT = 4.2;
+export const OUT_AT = 6.1;
+const END_AT = 7.7;
 
 async function fontsReady(): Promise<void> {
   const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
@@ -88,6 +92,7 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       }
 
       world.introActive = true;
+      world.loadEmblem(logo);
       world.attach(stage, true);
       world.setShape('cloud');
       world.setCamera('text', 0);
@@ -102,13 +107,12 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       timeline.call(() => world.morphTo(shapes[1], { duration: 0.95, burst: 3 }), [], 1.75);
       timeline.call(() => world.morphTo(shapes[2], { duration: 0.72, burst: 4.5 }), [], 2.9);
 
-      /* 2. IMPACT frappe : onde de choc, secousse, flash, logo. */
+      /* 2. IMPACT frappe : onde de choc, secousse, flash. */
       timeline.call(
         () => {
           world.shock({ x: 0, y: 0, z: 0 }, 1.25);
           world.quake(1.3);
           root.classList.add('is-hit');
-          if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
         },
         [],
         CONTACT_AT,
@@ -119,14 +123,41 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
         { opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false },
         CONTACT_AT,
       );
+
+      /* 3. Le mot éclate en anneau, le médaillon surgit au centre. */
+      const medal = q('.bp-ii-emblem')[0] as HTMLElement | undefined;
+      const medalRadius = medal ? medal.getBoundingClientRect().width / 2 : 150;
+      const ring = world.ringPositions(medalRadius + 28);
+      timeline.call(
+        () => {
+          world.morphTo(ring, { duration: 0.9, burst: 2.6 });
+          if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
+        },
+        [],
+        EMBLEM_AT,
+      );
       timeline.fromTo(
-        q('.bp-ii-copy > *'),
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1, immediateRender: false },
-        CONTACT_AT + 0.15,
+        q('.bp-ii-emblem'),
+        { opacity: 0, scale: 0.2, rotationY: -540 },
+        { opacity: 1, scale: 1, rotationY: 0, duration: 1.15, ease: 'back.out(1.4)', immediateRender: false },
+        EMBLEM_AT + 0.25,
+      );
+      timeline.call(() => world.shock({ x: 0, y: 0, z: 0 }, 0.9), [], EMBLEM_AT + 1.1);
+      timeline.fromTo(
+        q('.bp-ii-shine'),
+        { xPercent: -160 },
+        { xPercent: 160, duration: 0.9, ease: 'power2.inOut', immediateRender: false },
+        EMBLEM_AT + 1.25,
+      );
+      timeline.fromTo(
+        q('.bp-ii-slogan'),
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', immediateRender: false },
+        EMBLEM_AT + 1.2,
       );
 
-      /* 3. Les particules plongent et deviennent le sol lumineux du site. */
+      /* 4. Le médaillon va se ranger dans l'en-tête ; les particules
+         plongent et deviennent le sol lumineux du site. */
       timeline.addLabel('out', OUT_AT);
       timeline.call(
         () => {
@@ -135,12 +166,28 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
           world.setCamera('field', 1.8);
           world.fadeTo(0.9, 1.8);
           root.classList.add('is-leaving');
+
+          const target = document.querySelector('.bp-brand-logo');
+          if (medal && target) {
+            const from = medal.getBoundingClientRect();
+            const to = target.getBoundingClientRect();
+            gsap.to(medal, {
+              x: to.left + to.width / 2 - (from.left + from.width / 2),
+              y: to.top + to.height / 2 - (from.top + from.height / 2),
+              scale: to.width / from.width,
+              rotationY: 360,
+              duration: 1.2,
+              ease: 'power3.inOut',
+            });
+            gsap.to(medal, { opacity: 0, duration: 0.25, delay: 1.15 });
+          }
         },
         [],
         'out',
       );
-      timeline.to(q('.bp-ii-copy'), { opacity: 0, y: -24, duration: 0.5, ease: 'power2.in' }, 'out');
-      timeline.to(q('.bp-ii-bg'), { opacity: 0, duration: 1.3, ease: 'power2.inOut' }, OUT_AT + 0.3);
+      timeline.to(q('.bp-ii-slogan'), { opacity: 0, y: -16, duration: 0.4, ease: 'power2.in' }, 'out');
+      timeline.to(q('.bp-ii-bg'), { opacity: 0, duration: 1.3, ease: 'power2.inOut' }, OUT_AT + 0.35);
+      timeline.call(() => world.showEmblem(true, 1.6), [], OUT_AT + 1.2);
       timeline.call(
         () => {
           world.attach(document.body, false);
@@ -177,13 +224,16 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       <div className="bp-ii-bg" />
       <div className="bp-ii-stage" ref={stageRef} aria-hidden="true" />
 
-      <div className="bp-ii-copy" aria-hidden="true">
-        <img className="bp-ii-logo" src={logo} alt="" draggable={false} />
+      <div className="bp-ii-center" aria-hidden="true">
+        <div className="bp-ii-emblem">
+          <img className="bp-ii-medal" src={logo} alt="" draggable={false} />
+          <span className="bp-ii-shine" />
+        </div>
         <span className="bp-ii-slogan">{CAMPAIGN.slogan}</span>
       </div>
 
       <div className="bp-ii-fallback" aria-hidden="true">
-        <img className="bp-ii-logo" src={logo} alt="" draggable={false} />
+        <img className="bp-ii-medal bp-ii-medal--small" src={logo} alt="" draggable={false} />
         <span className="bp-ii-word">IMPACT</span>
       </div>
 

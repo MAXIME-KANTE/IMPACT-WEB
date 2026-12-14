@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import logo from '../assets/images/impact-logo.webp';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Manifesto } from './components/Manifesto';
@@ -57,6 +58,7 @@ export function Experience({ started }: ExperienceProps) {
       .then(({ getWorld }) => getWorld())
       .then((world) => {
         if (cancelled || !world) return;
+        world.loadEmblem(logo);
         if (!world.introActive) world.showField();
 
         const seen = new WeakSet<Element>();

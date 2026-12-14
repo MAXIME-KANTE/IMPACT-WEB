@@ -128,6 +128,10 @@ export class ImpactWorld {
   private running = false;
   private disposed = false;
   private morphTween: gsap.core.Tween | null = null;
+  private emblem: THREE.Group | null = null;
+  private emblemMaterials: THREE.Material[] = [];
+  private emblemFade = { value: 0 };
+  private pulseClock = 0;
 
   constructor(options: WorldOptions) {
     this.count = options.count;
@@ -294,6 +298,98 @@ export class ImpactWorld {
     return positions;
   }
 
+  /** Anneau de particules autour du logo (rayon en pixels d'écran). */
+  ringPositions(radiusPx: number): Float32Array {
+    const distance = 10;
+    const visibleHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const radius = (radiusPx / Math.max(window.innerHeight, 1)) * visibleHeight;
+    const positions = new Float32Array(this.count * 3);
+    const ringShare = Math.floor(this.count * 0.82);
+    for (let i = 0; i < this.count; i += 1) {
+      if (i < ringShare) {
+        const angle = Math.random() * Math.PI * 2;
+        /* Anneau principal + fins anneaux extérieurs, comme une onde figée. */
+        const band = Math.random();
+        const r = band < 0.7
+          ? radius + (Math.random() - 0.5) * radius * 0.12
+          : radius * (1.25 + Math.random() * 0.5);
+        positions[i * 3] = Math.cos(angle) * r;
+        positions[i * 3 + 1] = Math.sin(angle) * r;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 0.6;
+      } else {
+        positions[i * 3] = this.cloudPositions[i * 3] * 1.3;
+        positions[i * 3 + 1] = this.cloudPositions[i * 3 + 1] * 1.3;
+        positions[i * 3 + 2] = this.cloudPositions[i * 3 + 2] - 8;
+      }
+    }
+    return positions;
+  }
+
+  /** Médaillon IMPACT en 3D, posé sur l'horizon du champ, avec un halo d'or. */
+  loadEmblem(url: string): void {
+    if (this.emblem) return;
+    const group = new THREE.Group();
+    const loader = new THREE.TextureLoader();
+    const texture = loader.load(url);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+
+    const face = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0, depthWrite: false });
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(2.2, 96), face);
+
+    /* Tranche dorée de la pièce, visible quand elle tourne. */
+    const rimMaterial = new THREE.MeshBasicMaterial({ color: 0xcda325, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(2.22, 2.22, 0.16, 96, 1, true), rimMaterial);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.z = -0.08;
+
+    /* Dos de la pièce : or uni, pour ne pas montrer le logo à l'envers. */
+    const backMaterial = new THREE.MeshBasicMaterial({ color: 0xb98d1a, transparent: true, opacity: 0, depthWrite: false });
+    const back = new THREE.Mesh(new THREE.CircleGeometry(2.22, 96), backMaterial);
+    back.rotation.y = Math.PI;
+    back.position.z = -0.16;
+
+    const glowCanvas = document.createElement('canvas');
+    glowCanvas.width = 256;
+    glowCanvas.height = 256;
+    const gctx = glowCanvas.getContext('2d');
+    if (gctx) {
+      const gradient = gctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      gradient.addColorStop(0, 'rgba(255, 214, 120, 0.55)');
+      gradient.addColorStop(0.35, 'rgba(232, 181, 44, 0.22)');
+      gradient.addColorStop(1, 'rgba(232, 181, 44, 0)');
+      gctx.fillStyle = gradient;
+      gctx.fillRect(0, 0, 256, 256);
+    }
+    const glowMaterial = new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(glowCanvas),
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const glow = new THREE.Sprite(glowMaterial);
+    glow.scale.set(11, 11, 1);
+    glow.position.z = -0.4;
+
+    group.add(glow, back, rim, disc);
+    group.position.set(0, this.emblemBaseY(), -30);
+    group.scale.setScalar(this.mobile ? 0.95 : 1.15);
+    this.scene.add(group);
+    this.emblem = group;
+    this.emblemMaterials = [face, rimMaterial, backMaterial, glowMaterial];
+  }
+
+  /** Hauteur du médaillon : sur l'horizon, au-dessus du champ. */
+  private emblemBaseY(): number {
+    return 1.1;
+  }
+
+  /** Fait apparaître (ou disparaître) le médaillon dans le champ. */
+  showEmblem(visible: boolean, duration = 1.4): void {
+    gsap.to(this.emblemFade, { value: visible ? 1 : 0, duration, ease: 'power2.out' });
+  }
+
   /* ---------- Transitions ---------- */
 
   /** Place immédiatement les particules sur une forme. */
@@ -391,6 +487,7 @@ export class ImpactWorld {
     this.setShape('field');
     this.setCamera('field', 0);
     this.fadeTo(0.9, 1.2);
+    this.showEmblem(true, 1.6);
   }
 
   /** Place la toile dans un conteneur (l'intro) ou derrière le site. */
@@ -456,6 +553,30 @@ export class ImpactWorld {
       this.cameraPos.z,
     );
     this.camera.lookAt(this.cameraLook);
+
+    if (this.emblem) {
+      const t = this.uniforms.uTime.value as number;
+      /* Sur téléphone le texte passe devant : le médaillon reste en filigrane. */
+      const fade = this.emblemFade.value * (this.mobile ? 0.3 : 1);
+      /* La pièce se balance comme une médaille qui accroche la lumière,
+         et fait un tour complet de temps en temps. */
+      this.emblem.rotation.y = Math.sin(t * 0.6) * 0.55;
+      this.emblem.position.y = this.emblemBaseY() + Math.sin(t * 0.9) * 0.18;
+      this.emblem.visible = fade > 0.001;
+      const [face, rim, back, glow] = this.emblemMaterials as THREE.MeshBasicMaterial[];
+      face.opacity = fade;
+      rim.opacity = fade * 0.9;
+      back.opacity = fade;
+      glow.opacity = fade * (0.75 + Math.sin(t * 1.6) * 0.15);
+
+      /* Toutes les 6 s, le médaillon envoie une onde dans le champ. */
+      this.pulseClock += delta;
+      if (this.emblemFade.value > 0.5 && !this.introActive && this.pulseClock > 6) {
+        this.pulseClock = 0;
+        if ((this.uniforms.uShockAge.value as number) > 2.5) this.shock({ x: 0, y: -2.3, z: -26 }, 0.75);
+      }
+    }
+
     this.renderer.render(this.scene, this.camera);
   }
 

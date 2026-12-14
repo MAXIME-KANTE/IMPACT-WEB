@@ -42,6 +42,9 @@ const { gsapMock, worldMock, getWorld } = vi.hoisted(() => {
     setCamera: vi.fn(),
     fadeTo: vi.fn(),
     wordPositions: vi.fn((_word: string) => new Float32Array(3)),
+    ringPositions: vi.fn(() => new Float32Array(3)),
+    loadEmblem: vi.fn(),
+    showEmblem: vi.fn(),
     morphTo: vi.fn(),
     shock: vi.fn(),
     quake: vi.fn(),
@@ -104,7 +107,7 @@ afterEach(() => {
 });
 
 describe('Preloader — intro 3D', () => {
-  it('écrit SUPDECO, BDE puis IMPACT en particules, frappe, puis plonge dans le champ', async () => {
+  it('écrit SUPDECO, BDE puis IMPACT, révèle le médaillon, puis plonge dans le champ', async () => {
     const onTransitionStart = vi.fn();
     const onDone = vi.fn();
     render(<Preloader onTransitionStart={onTransitionStart} onDone={onDone} />);
@@ -116,9 +119,11 @@ describe('Preloader — intro 3D', () => {
 
     act(() => FakeTimeline.last!.playToEnd());
 
-    expect(worldMock.morphTo).toHaveBeenCalledTimes(4);
+    expect(worldMock.loadEmblem).toHaveBeenCalledOnce();
+    expect(worldMock.morphTo).toHaveBeenCalledTimes(5);
     expect(worldMock.morphTo).toHaveBeenLastCalledWith('field', expect.any(Object));
-    expect(worldMock.shock).toHaveBeenCalledOnce();
+    expect(worldMock.shock).toHaveBeenCalledTimes(2);
+    expect(worldMock.showEmblem).toHaveBeenCalledWith(true, expect.any(Number));
     expect(screen.getByRole('status')).toHaveTextContent('IMPACT. Ensemble, écrivons une nouvelle page.');
     expect(worldMock.attach).toHaveBeenLastCalledWith(document.body, false);
     expect(worldMock.introActive).toBe(false);
