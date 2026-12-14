@@ -250,6 +250,7 @@ body.bp-locked {
 
 .bp-nav {
   display: none;
+  margin-right: 72px;
 }
 
 .bp-nav ul {
@@ -272,13 +273,6 @@ body.bp-locked {
 
 .bp-nav a:hover {
   color: var(--charcoal);
-}
-
-.bp-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: 72px;
 }
 
 @media (min-width: 1024px) {

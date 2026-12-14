@@ -72,11 +72,6 @@ export function Header() {
         </ul>
       </nav>
 
-      <div className="bp-header-actions">
-        <button type="button" className="bp-btn bp-btn--accent" onClick={() => scrollToId('programme')}>
-          Voter
-        </button>
-      </div>
       {!footerVisible && <PullTabMenu location="header" />}
     </header>
   );
