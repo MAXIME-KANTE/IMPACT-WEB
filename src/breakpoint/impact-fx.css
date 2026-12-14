@@ -1,0 +1,170 @@
+/* ==========================================================================
+   IMPACT V2 — le monde 3D
+   Une toile WebGL fixe vit derrière tout le site (champ de particules d'or).
+   Les sections deviennent transparentes pour flotter au-dessus ; les cartes
+   gardent un fond sombre pour rester lisibles.
+   ========================================================================== */
+
+/* ---------- La toile 3D ---------- */
+.bp-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.bp {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Sections ouvertes sur le champ 3D. */
+.bp-candidate,
+.bp-manifesto,
+.bp-partners,
+.bp-poles,
+.bp-bilan,
+.bp-faq,
+.bp-sms,
+.bp-calendar,
+.bp-gallery,
+.bp-program-track,
+.bp-program-stack {
+  background: transparent;
+}
+
+/* Voile léger derrière le titre du hero : il reste net sur les particules. */
+.bp-hero {
+  background: radial-gradient(70% 60% at 18% 40%, rgba(10, 10, 10, 0.55), transparent 70%);
+}
+
+/* Cartes et blocs de lecture : fond sombre translucide au-dessus du champ. */
+.bp-stat,
+.bp-partner-card,
+.bp-pillar-card:not(.bp-pillar-card--featured),
+.bp-sms-bubble:not([data-tone='accent']),
+.bp-board-card,
+.bp-gallery-stage {
+  background: rgba(12, 12, 12, 0.78);
+}
+
+.bp-stats,
+.bp-partners-grid {
+  background: var(--hair);
+}
+
+.bp-faq-list,
+.bp-calendar-list {
+  background: rgba(10, 10, 10, 0.6);
+}
+
+.bp-program-stack-head {
+  background: rgba(10, 10, 10, 0.86);
+}
+
+/* Le pied de page referme le monde. */
+.bp-footer {
+  position: relative;
+  background: #050505;
+}
+
+/* ---------- Intro ---------- */
+.bp-impact-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bp-impact-intro.is-leaving {
+  pointer-events: none;
+  cursor: default;
+}
+
+.bp-ii-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 50%, #141414 0%, #0a0a0a 72%),
+    #0a0a0a;
+}
+
+.bp-ii-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.bp-ii-copy {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+  width: min(90vw, 560px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.bp-ii-copy > * {
+  opacity: 0;
+}
+
+.bp-ii-logo {
+  width: clamp(64px, 9vmin, 96px);
+  height: auto;
+}
+
+.bp-ii-slogan {
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 1.2vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.bp-ii-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.bp-impact-intro.is-fallback .bp-ii-fallback {
+  display: flex;
+}
+
+.bp-ii-word {
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 21vw, 19rem);
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.bp-ii-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fffdf6 0%, rgba(255, 236, 190, 0.6) 30%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bp-ii-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logo from '../../assets/images/impact-bde-logo.webp';
+import logo from '../../assets/images/impact-logo-line.webp';
 import { CAMPAIGN } from '../data';
 import { scrollToId } from '../lib/motion';
 

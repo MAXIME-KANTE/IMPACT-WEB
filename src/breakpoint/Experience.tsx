@@ -45,6 +45,53 @@ export function Experience({ started }: ExperienceProps) {
     return () => window.clearTimeout(timer);
   }, [started, isDesktop]);
 
+  /* Le monde 3D : le champ de particules vit derrière tout le site.
+     Chaque nouvelle section envoie une onde à travers le champ, un clic aussi. */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!started || !root || prefersReducedMotion()) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+
+    import('./three/world')
+      .then(({ getWorld }) => getWorld())
+      .then((world) => {
+        if (cancelled || !world) return;
+        if (!world.introActive) world.showField();
+
+        const seen = new WeakSet<Element>();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting || seen.has(entry.target)) return;
+              seen.add(entry.target);
+              if (entry.target.id !== 'top') world.shock(undefined, 0.9);
+            });
+          },
+          { threshold: 0.3 },
+        );
+        root.querySelectorAll('main > section').forEach((section) => observer.observe(section));
+
+        const onClick = (event: MouseEvent) => {
+          const target = event.target as HTMLElement | null;
+          if (target?.closest('a, button, input, textarea, select, label')) return;
+          world.shockAtScreen(event.clientX, event.clientY);
+        };
+        window.addEventListener('click', onClick);
+
+        cleanup = () => {
+          observer.disconnect();
+          window.removeEventListener('click', onClick);
+        };
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [started]);
+
   return (
     <div className="bp" ref={rootRef}>
       <a href="#main-content" className="skip-link">

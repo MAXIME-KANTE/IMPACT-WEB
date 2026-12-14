@@ -1,0 +1,379 @@
+/* ==========================================================================
+   IMPACT V2 — thème sombre « onde de choc »
+   Le site entier passe dans la nuit ; l'or du logo devient la couleur du
+   choc. Ce fichier est chargé en dernier et ne fait que surcharger les
+   couleurs : supprimer son import dans main.tsx rend l'ancien thème.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --night: #0a0a0a;
+  --night-2: #111111;
+  --night-3: #181818;
+  --text: #f3efe8;
+  --text-2: rgba(243, 239, 232, 0.66);
+  --text-3: rgba(243, 239, 232, 0.4);
+  --hair: rgba(243, 239, 232, 0.12);
+  --hair-strong: rgba(243, 239, 232, 0.24);
+
+  /* Or du nouveau logo (#cda325), éclairci pour rester vif sur fond noir. */
+  --accent: #e8b52c;
+  --accent-deep: #cda325;
+  --accent-ink: #0a0a0a;
+
+  --charcoal: #0f0f0f;
+  --line-on-dark: var(--hair);
+}
+
+html,
+body {
+  background: var(--night);
+  color: var(--text);
+}
+
+.bp {
+  background: var(--night);
+  color: var(--text);
+}
+
+/* ---------- Typographie ---------- */
+/* global.css force les titres en encre sombre : sur la nuit, ils héritent
+   de la couleur de leur bloc. */
+.bp h1,
+.bp h2,
+.bp h3,
+.bp h4,
+.bp h5,
+.bp h6 {
+  color: inherit;
+}
+
+.bp-h1,
+.bp-h2,
+.bp-h3,
+.bp-display {
+  color: var(--text);
+}
+
+.bp-outline {
+  color: transparent;
+  -webkit-text-stroke-color: var(--text);
+}
+
+.bp-kicker {
+  color: var(--accent);
+}
+
+.bp-lede {
+  color: var(--text-2);
+}
+
+/* ---------- Boutons ---------- */
+.bp-btn {
+  border-color: var(--hair-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.bp-btn--accent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bp-btn--accent:hover,
+.bp-btn--accent:focus-visible {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--accent-ink);
+}
+
+/* ---------- En-tête ---------- */
+.bp-header {
+  background: rgba(10, 10, 10, 0.72);
+  border-bottom-color: var(--hair);
+}
+
+.bp-brand-name {
+  color: var(--text);
+}
+
+.bp-nav a {
+  color: var(--text-2);
+}
+
+.bp-nav a:hover,
+.bp-nav a:focus-visible {
+  color: var(--text);
+}
+
+.bp-menu-btn {
+  border-color: var(--hair-strong);
+  color: var(--text);
+}
+
+.bp-mobile-nav {
+  background: var(--night);
+  border-bottom-color: var(--hair);
+}
+
+.bp-mobile-nav a {
+  border-bottom-color: var(--hair);
+  color: var(--text);
+}
+
+.bp-mobile-nav a:active {
+  background: var(--night-3);
+}
+
+/* ---------- Manifeste ---------- */
+.bp-manifesto-text {
+  color: var(--text);
+}
+
+.bp-manifesto-text .bp-word {
+  color: rgba(243, 239, 232, 0.2);
+}
+
+.bp-stats {
+  background: var(--hair);
+  border-block-color: var(--hair);
+}
+
+.bp-stat {
+  background: var(--night);
+}
+
+.bp-stat-value {
+  color: var(--text);
+}
+
+.bp-stat-value sup {
+  color: var(--accent);
+}
+
+.bp-stat-label {
+  color: var(--text-2);
+}
+
+/* ---------- Partenaires ---------- */
+.bp-partners {
+  background: var(--night);
+}
+
+.bp-partners-grid {
+  background: var(--hair);
+  border-color: var(--hair);
+}
+
+.bp-partner-card {
+  background: var(--night);
+}
+
+/* Les logos (souvent sur fond blanc) sont posés dans un médaillon clair :
+   même format pour tous, lisibles sur la nuit. */
+.bp-partner-card img {
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--text);
+  mix-blend-mode: normal;
+}
+
+.bp-partner-card figcaption {
+  color: var(--text-2);
+}
+
+@media (hover: hover) {
+  .bp-partner-card:hover {
+    background: var(--night-3);
+  }
+}
+
+/* ---------- Bureau ---------- */
+.bp-poles {
+  background: var(--night-2);
+}
+
+.bp-board-card {
+  background: var(--night-3);
+  color: var(--text);
+  border-color: var(--hair);
+}
+
+.bp-pole-media {
+  background: var(--night);
+}
+
+.bp-pole-line {
+  color: var(--accent);
+}
+
+.bp-poles-bar {
+  color: var(--text-2);
+}
+
+.bp-poles-progress {
+  background: var(--hair);
+}
+
+.bp-poles-progress span {
+  background: var(--accent);
+}
+
+.bp-poles-arrow {
+  border-color: var(--hair-strong);
+  color: var(--text);
+}
+
+.bp-poles-arrow:hover,
+.bp-poles-arrow:focus-visible,
+.bp-poles-arrow:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Bilan ---------- */
+.bp-bilan {
+  background: var(--night);
+}
+
+.bp-pillar-card {
+  border-color: var(--hair);
+  background: var(--night-2);
+}
+
+.bp-pillar-name {
+  color: var(--text-2);
+}
+
+.bp-pillar-number,
+.bp-pillar-summary {
+  color: var(--text);
+}
+
+.bp-pillar-list {
+  border-top-color: var(--hair);
+}
+
+.bp-pillar-list li {
+  color: var(--text-2);
+}
+
+/* La carte « expérience clé » devient la carte en or : c'est elle qui frappe. */
+.bp-pillar-card--featured {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bp-pillar-card--featured .bp-pillar-name {
+  color: rgba(10, 10, 10, 0.62);
+}
+
+.bp-pillar-card--featured .bp-pillar-number,
+.bp-pillar-card--featured .bp-pillar-summary,
+.bp-pillar-card--featured .bp-pillar-list li,
+.bp-pillar-card--featured .bp-pillar-list li::before {
+  color: var(--accent-ink);
+}
+
+.bp-pillar-card--featured .bp-pillar-list {
+  border-top-color: rgba(10, 10, 10, 0.2);
+}
+
+.bp-pillar-badge {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+/* ---------- FAQ ---------- */
+.bp-faq {
+  background: var(--night-2);
+  border-top-color: var(--hair);
+}
+
+.bp-faq-list {
+  border-top-color: var(--hair);
+}
+
+.bp-faq-item {
+  border-bottom-color: var(--hair);
+}
+
+.bp-faq-q {
+  color: var(--text);
+}
+
+.bp-faq-q span:last-child {
+  border-color: var(--hair-strong);
+}
+
+.bp-faq-a p {
+  color: var(--text-2);
+}
+
+/* ---------- Mur de soutiens ---------- */
+.bp-sms {
+  background: var(--night);
+}
+
+.bp-sms-bubble {
+  background: var(--night-3);
+  color: var(--text);
+  border: 1px solid var(--hair);
+}
+
+.bp-sms-bubble[data-tone='ink'] {
+  background: var(--night-2);
+  color: var(--text);
+}
+
+.bp-sms-bubble[data-tone='accent'] {
+  border-color: var(--accent);
+}
+
+/* ---------- Calendrier, galerie, programme ---------- */
+.bp-calendar {
+  background: var(--night-2);
+}
+
+.bp-gallery {
+  background: var(--night);
+}
+
+.bp-gallery-stage {
+  border-color: var(--hair);
+  background: var(--night-2);
+}
+
+.bp-program-track,
+.bp-program-stack {
+  background: var(--night);
+}
+
+.bp-program-panel,
+.bp-program-stack-card {
+  border-color: var(--hair);
+  background: var(--night-3);
+  color: var(--text);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
+}
+
+.bp-program-panel--dark,
+.bp-program-stack-card.bp-program-panel--dark {
+  border-color: var(--hair);
+  background: var(--night-2);
+  color: var(--text);
+}
+
+.bp-program-stack-head {
+  background: var(--night);
+}
+
+/* ---------- Pied de page ---------- */
+.bp-footer {
+  background: #050505;
+}

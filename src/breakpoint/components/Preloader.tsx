@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { CustomEase } from 'gsap/CustomEase';
-import logo from '../../assets/images/impact-bde-logo.webp';
+import logo from '../../assets/images/impact-logo-line.webp';
 import { CAMPAIGN } from '../data';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 
@@ -9,37 +8,35 @@ interface PreloaderProps {
   onDone: () => void;
 }
 
-const WORDS = ['SUPDECO', 'BDE', 'VIE ASSOCIATIVE', 'COMPÉTENCES', 'LEADERSHIP'];
-const WORD_SLOT = 1.5;
-const FINAL_AT = WORDS.length * WORD_SLOT;
-gsap.registerPlugin(CustomEase);
-const PREMIUM_EASE = CustomEase.create('impactPremium', 'M0,0 C0.22,1 0.36,1 1,1');
-const CURTAIN_EASE = CustomEase.create('impactCurtain', 'M0,0 C0.76,0 0.24,1 1,1');
+/* L'intro en 3D. Des milliers de particules d'or :
+   0,25 s  sortent du nuage et écrivent SUPDECO
+   1,75 s  explosent et se reforment en BDE
+   2,90 s  explosent plus fort et frappent : IMPACT (onde de choc + secousse)
+   4,70 s  plongent vers le sol et deviennent le champ de lumière du site
+   La même scène 3D reste ensuite derrière tout le site. */
+export const WORDS = ['SUPDECO', 'BDE', 'IMPACT'] as const;
+export const CONTACT_AT = 3.5;
+export const OUT_AT = 4.7;
+const END_AT = 6.4;
+
+async function fontsReady(): Promise<void> {
+  const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+  if (!fonts || typeof fonts.load !== 'function') return;
+  await Promise.race([
+    fonts.load('400 220px Anton').then(() => undefined),
+    new Promise<void>((resolve) => window.setTimeout(resolve, 1500)),
+  ]);
+}
 
 export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const wordStageRef = useRef<HTMLDivElement>(null);
-  const wordRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const stageRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLSpanElement>(null);
-  const finalRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLSpanElement>(null);
-  const logoRef = useRef<HTMLImageElement>(null);
-  const impactRef = useRef<HTMLSpanElement>(null);
-  const sloganRef = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    const wordStage = wordStageRef.current;
-    const words = wordRefs.current.slice(0, WORDS.length);
-    const final = finalRef.current;
-    const badge = badgeRef.current;
-    const dot = dotRef.current;
-    const logoImage = logoRef.current;
-    const impact = impactRef.current;
-    const slogan = sloganRef.current;
-
-    if (!root || !wordStage || !final || !badge || !dot || !logoImage || !impact || !slogan) {
+    const stage = stageRef.current;
+    if (!root || !stage) {
       throw new Error('The intro animation could not initialize because required elements are missing.');
     }
 
@@ -51,10 +48,12 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
 
     document.body.classList.add('bp-locked');
 
+    let cancelled = false;
+    let started = false;
     let finished = false;
-    let transitioning = false;
     let timeline: gsap.core.Timeline | null = null;
-    let curtain: gsap.core.Tween | null = null;
+
+    const q = gsap.utils.selector(root);
 
     const finish = () => {
       if (finished) return;
@@ -63,149 +62,133 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       onDone();
     };
 
-    const startTransition = () => {
-      if (transitioning || finished) return;
-      transitioning = true;
-      timeline?.kill();
+    const begin = () => {
+      if (started) return;
+      started = true;
       onTransitionStart();
-      curtain = gsap.to(root, {
-        yPercent: -100,
-        duration: 0.8,
-        ease: CURTAIN_EASE,
-        onComplete: finish,
-      });
     };
 
-    const badgeRect = badge.getBoundingClientRect();
-    const badgeWidth = badgeRect.width;
-    /* clientWidth ignore la barre de défilement : le badge part bien du centre. */
-    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-    const centeredBadgeX = viewportWidth / 2 - (badgeRect.left + badgeWidth / 2);
+    /* Sans WebGL : le logo et le mot apparaissent, puis le site. */
+    const fallback = () => {
+      root.classList.add('is-fallback');
+      timeline = gsap.timeline({ onComplete: finish });
+      timeline.fromTo(q('.bp-ii-fallback'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
+      timeline.call(begin, [], 1.3);
+      timeline.to(root, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 1.3);
+    };
 
-    gsap.set(words, { yPercent: 105, opacity: 0, scale: 1 });
-    gsap.set(final, { opacity: 0 });
-    gsap.set(badge, { x: centeredBadgeX });
-    gsap.set(dot, { scale: 0, opacity: 1 });
-    gsap.set(logoImage, { clipPath: 'circle(0% at 50% 50%)' });
-    gsap.set(impact, { yPercent: 100, x: -20, opacity: 0 });
-    gsap.set(slogan, { yPercent: 100, opacity: 0 });
+    const run = async () => {
+      const [{ getWorld }] = await Promise.all([import('../three/world'), fontsReady()]);
+      if (cancelled) return;
+      const world = await getWorld();
+      if (cancelled) return;
+      if (!world) {
+        fallback();
+        return;
+      }
 
-    timeline = gsap.timeline({ onComplete: startTransition });
+      world.introActive = true;
+      world.attach(stage, true);
+      world.setShape('cloud');
+      world.setCamera('text', 0);
+      world.fadeTo(1, 0.9);
 
-    /* Chaque mot reste affiché 1,50 s : entrée 0,60 s, sortie 0,60 s. */
-    WORDS.forEach((word, index) => {
-      const element = words[index];
-      if (!element) return;
-      const start = index * WORD_SLOT;
+      const shapes = WORDS.map((word) => world.wordPositions(word));
 
-      timeline!.call(
+      timeline = gsap.timeline({ onComplete: finish });
+
+      /* 1. Les mots se forment, explosent, se reforment. */
+      timeline.call(() => world.morphTo(shapes[0], { duration: 1.25, burst: 1.4 }), [], 0.25);
+      timeline.call(() => world.morphTo(shapes[1], { duration: 0.95, burst: 3 }), [], 1.75);
+      timeline.call(() => world.morphTo(shapes[2], { duration: 0.72, burst: 4.5 }), [], 2.9);
+
+      /* 2. IMPACT frappe : onde de choc, secousse, flash, logo. */
+      timeline.call(
         () => {
-          if (liveRef.current) liveRef.current.textContent = word;
+          world.shock({ x: 0, y: 0, z: 0 }, 1.25);
+          world.quake(1.3);
+          root.classList.add('is-hit');
+          if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
         },
         [],
-        start,
+        CONTACT_AT,
       );
-      timeline!.fromTo(
-        element,
-        { yPercent: 105, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.6, ease: PREMIUM_EASE },
-        start,
+      timeline.fromTo(
+        q('.bp-ii-flash'),
+        { opacity: 0.55 },
+        { opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false },
+        CONTACT_AT,
       );
-      timeline!.to(element, { scale: 1.02, duration: 0.9, ease: 'sine.inOut' }, start + 0.6);
-      timeline!.to(
-        element,
-        { yPercent: -105, opacity: 0, duration: 0.6, ease: PREMIUM_EASE },
-        start + 0.9,
+      timeline.fromTo(
+        q('.bp-ii-copy > *'),
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1, immediateRender: false },
+        CONTACT_AT + 0.15,
       );
+
+      /* 3. Les particules plongent et deviennent le sol lumineux du site. */
+      timeline.addLabel('out', OUT_AT);
+      timeline.call(
+        () => {
+          begin();
+          world.morphTo('field', { duration: 1.8, burst: 1.6 });
+          world.setCamera('field', 1.8);
+          world.fadeTo(0.9, 1.8);
+          root.classList.add('is-leaving');
+        },
+        [],
+        'out',
+      );
+      timeline.to(q('.bp-ii-copy'), { opacity: 0, y: -24, duration: 0.5, ease: 'power2.in' }, 'out');
+      timeline.to(q('.bp-ii-bg'), { opacity: 0, duration: 1.3, ease: 'power2.inOut' }, OUT_AT + 0.3);
+      timeline.call(
+        () => {
+          world.attach(document.body, false);
+          world.introActive = false;
+        },
+        [],
+        END_AT,
+      );
+    };
+
+    run().catch(() => {
+      if (!cancelled) fallback();
     });
 
-    timeline.call(
-      () => {
-        wordStage.setAttribute('aria-hidden', 'true');
-        final.setAttribute('aria-hidden', 'false');
-        if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
-      },
-      [],
-      FINAL_AT,
-    );
-    timeline.to(final, { opacity: 1, duration: 0.05, ease: 'none' }, FINAL_AT);
-    timeline.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(1.7)' }, FINAL_AT);
-    timeline.to(
-      dot,
-      { scale: badgeWidth / 12, opacity: 0, duration: 0.4, ease: PREMIUM_EASE },
-      FINAL_AT + 0.35,
-    );
-    timeline.fromTo(
-      logoImage,
-      { clipPath: 'circle(0% at 50% 50%)' },
-      { clipPath: 'circle(50% at 50% 50%)', duration: 0.4, ease: PREMIUM_EASE },
-      FINAL_AT + 0.35,
-    );
-    timeline.to(badge, { x: 0, duration: 0.7, ease: PREMIUM_EASE }, FINAL_AT + 0.75);
-    timeline.to(
-      impact,
-      { yPercent: 0, x: 0, opacity: 1, duration: 0.7, ease: PREMIUM_EASE },
-      FINAL_AT + 0.75,
-    );
-    timeline.to(
-      slogan,
-      { yPercent: 0, opacity: 1, duration: 0.15, ease: PREMIUM_EASE },
-      FINAL_AT + 1.57,
-    );
-    timeline.to({}, { duration: 1.1 }, FINAL_AT + 1.72);
+    /* Un clic ou une touche passe directement à la plongée. */
+    const hurry = () => {
+      if (!timeline || started || finished) return;
+      if (timeline.labels.out !== undefined) timeline.seek('out', false);
+    };
+    root.addEventListener('pointerdown', hurry);
+    window.addEventListener('keydown', hurry);
 
     return () => {
+      cancelled = true;
+      root.removeEventListener('pointerdown', hurry);
+      window.removeEventListener('keydown', hurry);
       timeline?.kill();
-      curtain?.kill();
       document.body.classList.remove('bp-locked');
     };
   }, [onDone, onTransitionStart]);
 
   return (
-    <div
-      className="bp-preloader"
-      ref={rootRef}
-      role="region"
-      aria-label="Introduction IMPACT"
-    >
-      <div className="bp-preloader-center">
-        <div className="bp-preloader-word-stage" ref={wordStageRef} aria-hidden="true">
-          <div className="bp-preloader-word-mask">
-            {WORDS.map((word, index) => (
-              <span
-                className="bp-preloader-word"
-                key={word}
-                ref={(element) => {
-                  wordRefs.current[index] = element;
-                }}
-              >
-                {word}
-              </span>
-            ))}
-          </div>
-        </div>
+    <div className="bp-impact-intro" ref={rootRef} role="region" aria-label="Introduction IMPACT">
+      <div className="bp-ii-bg" />
+      <div className="bp-ii-stage" ref={stageRef} aria-hidden="true" />
 
-        <div className="bp-preloader-lockup" ref={finalRef} aria-hidden="true">
-          <div className="bp-preloader-badge" ref={badgeRef}>
-            <span className="bp-preloader-dot" ref={dotRef} />
-            <img className="bp-preloader-lockup-logo" src={logo} alt="Logo IMPACT" ref={logoRef} />
-          </div>
-          <div className="bp-preloader-lockup-copy">
-            <div className="bp-preloader-impact-mask">
-              <span className="bp-preloader-impact" ref={impactRef}>
-                IMPACT
-              </span>
-            </div>
-            <div className="bp-preloader-slogan-mask">
-              <span className="bp-preloader-slogan" ref={sloganRef}>
-                {CAMPAIGN.slogan}
-              </span>
-            </div>
-          </div>
-        </div>
+      <div className="bp-ii-copy" aria-hidden="true">
+        <img className="bp-ii-logo" src={logo} alt="" draggable={false} />
+        <span className="bp-ii-slogan">{CAMPAIGN.slogan}</span>
       </div>
 
-      <span className="bp-preloader-sr" ref={liveRef} role="status" aria-live="polite" aria-atomic="true" />
+      <div className="bp-ii-fallback" aria-hidden="true">
+        <img className="bp-ii-logo" src={logo} alt="" draggable={false} />
+        <span className="bp-ii-word">IMPACT</span>
+      </div>
+
+      <div className="bp-ii-flash" aria-hidden="true" />
+      <span className="bp-ii-sr" ref={liveRef} role="status" aria-live="polite" aria-atomic="true" />
     </div>
   );
 }

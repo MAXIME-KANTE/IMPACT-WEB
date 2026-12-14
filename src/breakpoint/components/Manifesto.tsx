@@ -57,7 +57,7 @@ export function Manifesto() {
         if (disposed || !text.isConnected || prefersReducedMotion()) return;
         split = new SplitText(text, { type: 'words', wordsClass: 'bp-word' });
         colorTween = gsap.to(split.words, {
-          color: '#141414',
+          color: '#f3efe8',
           stagger: 0.08,
           ease: 'none',
           scrollTrigger: {

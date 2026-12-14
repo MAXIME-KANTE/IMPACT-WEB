@@ -1334,7 +1334,7 @@ body.bp-locked {
 }
 
 .bp-pillar-card--featured .bp-pillar-number {
-  color: #ffb800;
+  color: var(--accent);
 }
 
 .bp-pillar-card--featured .bp-pillar-list {
@@ -1342,7 +1342,7 @@ body.bp-locked {
 }
 
 .bp-pillar-card--featured .bp-pillar-list li::before {
-  color: #ffb800;
+  color: var(--accent);
 }
 
 .bp-pillar-badge {
@@ -1350,7 +1350,7 @@ body.bp-locked {
   top: 0;
   right: 0;
   padding: 6px 12px;
-  background: #ffb800;
+  background: var(--accent);
   color: #111111;
   font-size: 9px;
   font-weight: 800;
@@ -1820,7 +1820,7 @@ body.bp-locked {
 
 .bp-program-segment[aria-current='step'] {
   width: 28px;
-  background: #ffb800;
+  background: var(--accent);
 }
 
 .bp-program-stage {
@@ -1861,7 +1861,7 @@ body.bp-locked {
 
 .bp-program-kicker {
   margin: 0;
-  color: #ffb800;
+  color: var(--accent);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -1872,7 +1872,7 @@ body.bp-locked {
   font-family: var(--font-display);
   font-size: clamp(3.8rem, 7.2vh, 6.8rem);
   line-height: 0.72;
-  color: #ffb800;
+  color: var(--accent);
   letter-spacing: -0.04em;
 }
 
@@ -1901,7 +1901,7 @@ body.bp-locked {
 
 .bp-program-action h3 {
   margin: 0 0 7px;
-  color: #ffb800;
+  color: var(--accent);
   font-family: var(--font-body);
   font-size: clamp(0.78rem, 1.5vh, 0.95rem);
   line-height: 1.2;
@@ -2113,179 +2113,6 @@ body.bp-locked {
 
   .bp-footer-brand {
     grid-column: auto;
-  }
-}
-
-/* ==========================================================================
-   01 — Preloader
-   ========================================================================== */
-.bp-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-preloader);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--gutter);
-  overflow: hidden;
-  background: #f7f6f2;
-  color: #111111;
-  will-change: transform;
-}
-
-.bp-preloader-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: min(92vw, 1100px);
-  place-items: center;
-  transform: translate(-50%, -50%);
-}
-
-.bp-preloader-word-stage {
-  width: 100%;
-  text-align: center;
-}
-
-.bp-preloader-word-mask {
-  position: relative;
-  width: 100%;
-  height: clamp(3rem, 9vw, 7rem);
-  overflow: hidden;
-}
-
-.bp-preloader-word {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: #111111;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 8.5vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: 0;
-}
-
-.bp-preloader-lockup {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 24px);
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.bp-preloader-badge {
-  position: relative;
-  flex: 0 0 auto;
-  width: clamp(84px, 7.5vw, 104px);
-  height: clamp(84px, 7.5vw, 104px);
-  will-change: transform;
-}
-
-.bp-preloader-dot {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 12px;
-  height: 12px;
-  margin: auto;
-  border-radius: 50%;
-  background: #111111;
-  will-change: transform, opacity;
-}
-
-.bp-preloader-lockup-logo {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  will-change: clip-path;
-}
-
-.bp-preloader-lockup-copy {
-  width: max-content;
-  max-width: min(420px, calc(100vw - 128px));
-}
-
-.bp-preloader-impact-mask,
-.bp-preloader-slogan-mask {
-  overflow: hidden;
-}
-
-.bp-preloader-impact {
-  display: block;
-  color: #111111;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 8vw, 6.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.02em;
-  will-change: transform, opacity;
-}
-
-.bp-preloader-slogan-mask {
-  margin-top: 9px;
-}
-
-.bp-preloader-slogan {
-  display: block;
-  color: rgba(17, 17, 17, 0.72);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(0.55rem, 1.1vw, 0.72rem);
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  will-change: transform, opacity;
-}
-
-.bp-preloader-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (max-width: 480px) {
-  .bp-preloader-word {
-    font-size: clamp(1.9rem, 8.6vw, 2.5rem);
-  }
-
-  .bp-preloader-lockup {
-    gap: 12px;
-  }
-
-  .bp-preloader-badge {
-    width: clamp(78px, 21vw, 92px);
-    height: clamp(78px, 21vw, 92px);
-  }
-
-  .bp-preloader-lockup-copy {
-    width: max-content;
-    max-width: calc(100vw - 112px);
-  }
-
-  .bp-preloader-impact {
-    font-size: clamp(2rem, 9vw, 2.6rem);
-  }
-
-  .bp-preloader-slogan {
-    font-size: 9px;
-    letter-spacing: 0.04em;
   }
 }
 
