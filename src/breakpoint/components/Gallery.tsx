@@ -118,17 +118,16 @@ export function Gallery() {
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
-            <p className="bp-kicker">La galerie</p>
+            <p className="bp-kicker">Les visages IMPACT</p>
             <h2 className="bp-h2" style={{ marginTop: 18 }}>
-              La vie
+              Une équipe
               <br />
-              <span className="bp-outline">du campus</span>
+              <span className="bp-outline">engagée</span>
             </h2>
           </div>
           <p className="bp-lede">
-            Six moments de campagne, du premier meeting à la tournée des amphis. Le
-            défilement s’en charge : chaque photo s’approche, glisse et se répond au
-            rythme du scroll.
+            Découvrez les portraits des membres du bureau. Les images défilent au rythme
+            du scroll pour mettre chaque personne en lumière.
           </p>
         </div>
 

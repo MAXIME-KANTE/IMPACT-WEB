@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
-import type { UIEvent } from 'react';
+import type { MouseEvent, UIEvent } from 'react';
 import { BOARD_MEMBERS } from '../data';
 import { DESKTOP, gsap, prefersReducedMotion, ScrollTrigger, scrollToY, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
-export function Poles() {
+interface PolesProps {
+  onOpenMemberProfile: (memberId: string) => void;
+}
+
+export function Poles({ onOpenMemberProfile }: PolesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -150,14 +154,42 @@ export function Poles() {
           <div className="bp-poles-track" ref={trackRef}>
             {BOARD_MEMBERS.map((member, index) => (
               <article className="bp-board-card" key={member.id}>
-                <div className="bp-pole-media">
-                  <img src={member.image} alt={`Portrait de ${member.name}`} loading="lazy" />
-                  <span className="bp-pole-index">{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div className="bp-pole-body">
-                  <h3 className="bp-pole-title">{member.name}</h3>
-                  <p className="bp-pole-line">{member.role}</p>
-                </div>
+                <a
+                  className="bp-board-card-link"
+                  href={`/bureau/${member.id}`}
+                  aria-label={`Voir le profil de ${member.name}`}
+                  onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                    if (
+                      event.button !== 0 ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    onOpenMemberProfile(member.id);
+                  }}
+                >
+                  <div className="bp-pole-media">
+                    {member.image ? (
+                      <img src={member.image} alt={`Portrait de ${member.name}`} loading="lazy" />
+                    ) : (
+                      <div className="bp-pole-placeholder" role="img" aria-label={`Initiales de ${member.name}`}>
+                        {member.initials}
+                      </div>
+                    )}
+                    <span className="bp-pole-index">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div className="bp-pole-body">
+                    <h3 className="bp-pole-title">{member.name}</h3>
+                    <p className="bp-pole-line">{member.role}</p>
+                    <span className="bp-pole-profile-action">
+                      Voir la fiche <span aria-hidden="true">↗</span>
+                    </span>
+                  </div>
+                </a>
               </article>
             ))}
           </div>

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import candidateHero from '../../assets/images/candidate-hero.webp';
+import candidateHero from '../../assets/candidate/ibrahima-ka-hero.png';
 import { CAMPAIGN } from '../data';
 import { MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
 
@@ -8,10 +8,8 @@ interface HeroProps {
 }
 
 /**
- * Hero d'accueil : le portrait détouré du candidat domine l'écran, sans
- * typographie monumentale derrière — le nom géant « IBRAHIMA / KA » vit
- * désormais dans sa propre section plus bas (voir Candidate.tsx). Au
- * scroll, le bloc éditorial et le portrait s'estompent ; en remontant,
+ * Hero d'accueil : le portrait du candidat domine l'écran sur un fond noir.
+ * Au scroll, le bloc éditorial et le portrait s'estompent ; en remontant,
  * tout revient exactement à l'état initial.
  */
 export function Hero({ started }: HeroProps) {
@@ -131,7 +129,7 @@ export function Hero({ started }: HeroProps) {
       <div className="bp-hero-figure" ref={figureRef}>
         <img
           src={candidateHero}
-          alt="Ibrahima KA, candidat de la liste IMPACT, bras croisés"
+          alt="Portrait d’Ibrahima KA en veste bleue, candidat de la liste IMPACT."
           fetchPriority="high"
         />
       </div>
@@ -157,7 +155,7 @@ export function Hero({ started }: HeroProps) {
           <button type="button" className="bp-btn bp-btn--accent" onClick={() => scrollToId('manifeste')}>
             Découvrir la vision
           </button>
-          <button type="button" className="bp-hero-link" onClick={() => scrollToId('equipe')}>
+          <button type="button" className="bp-hero-link" onClick={() => scrollToId('poles')}>
             Rencontrer l’équipe
           </button>
         </div>

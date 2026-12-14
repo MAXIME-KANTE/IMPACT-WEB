@@ -1,22 +1,17 @@
-import heroImg from '../assets/images/hero-1.jpg';
-import p1 from '../assets/images/PHOTO.jpg';
+import heroImg from '../assets/candidate/ibrahima-ka-hero.png';
 import p2 from '../assets/images/PHOTO2.jpg';
 import p3 from '../assets/images/PHOTO3.jpg';
 import p4 from '../assets/images/PHOTO4.jpg';
-import candidatePortrait from '../assets/images/team-portrait-1.webp';
-import campaignDirectorPortrait from '../assets/images/team-portrait-2.webp';
-import communicationPortrait from '../assets/images/team-portrait-4.webp';
-import financePortrait from '../assets/images/team-portrait-3.webp';
 import p5 from '../assets/images/PHOTO5.jpg';
-import campusImg from '../assets/images/testimonial-building.webp';
-import newsLaunchImg from '../assets/images/news-donations.jpg';
-import newsCampusImg from '../assets/images/news-veterans.jpg';
-import boardCandidatePortrait from '../assets/images/board-ibrahima-khalil-ka.jpeg';
-import boardDirectorPortrait from '../assets/images/board-oumou-koulsoumy-diallo.jpeg';
-import boardMouhamedPortrait from '../assets/images/board-mouhamed-diaye.jpeg';
-import boardAbdoulPortrait from '../assets/images/board-abdoul-rakhmane.jpeg';
-import boardMdeyePortrait from '../assets/images/board-mdeye-wathe.jpeg';
-import boardAissatouPortrait from '../assets/images/board-aissatou-faye.jpeg';
+import campusImg from '../assets/images/PHOTO5.jpg';
+import newsLaunchImg from '../assets/candidate/ibrahima-ka-hero.png';
+import newsCampusImg from '../assets/images/PHOTO5.jpg';
+import boardCandidatePortrait from '../assets/team/ibrahima-khalil-ka.png';
+import boardDirectorPortrait from '../assets/team/oumou-koulsoumy-diallo.jpeg';
+import boardMouhamedPortrait from '../assets/team/mouhamed-diaye.jpeg';
+import boardAbdoulPortrait from '../assets/team/abdoul-rakhmane.jpeg';
+import boardMdeyePortrait from '../assets/team/mdeye-wathe.jpeg';
+import boardAissatouPortrait from '../assets/team/aissatou-faye.jpeg';
 
 export const MEDIA = {
   hero: heroImg,
@@ -39,19 +34,6 @@ export const MANIFESTO = [
   'Pas de promesse en l’air : un programme écrit, chiffré, et tenu.',
 ].join(' ');
 
-export interface Stat {
-  value: number;
-  suffix?: string;
-  label: string;
-}
-
-export const STATS: Stat[] = [
-  { value: 25, label: 'Membres engagés' },
-  { value: 12, label: 'Événements' },
-  { value: 5, label: 'Partenaires' },
-  { value: 7, label: 'Jours de campagne' },
-];
-
 export interface TeamMember {
   id: string;
   name: string;
@@ -59,16 +41,6 @@ export interface TeamMember {
   image?: string;
   initials?: string;
 }
-
-export const TEAM: TeamMember[] = [
-  { id: 'candidat', name: 'Ibrahima KA', role: 'Candidat', image: candidatePortrait },
-  { id: 'direction', name: 'Oumou K. Diallo', role: 'Directrice de campagne', image: campaignDirectorPortrait },
-  { id: 'com', name: 'Mouhamed Ndiaye', role: 'Communication', image: communicationPortrait },
-  { id: 'fin', name: 'Aïssatou Thiam', role: 'Finances', image: financePortrait },
-  { id: 'ext', name: 'Mamadou Diallo', role: 'Relations extérieures', image: p5 },
-  { id: 'rh', name: 'Poste à pourvoir', role: 'Ressources humaines', initials: 'RH' },
-  { id: 'events', name: 'Poste à pourvoir', role: 'Responsable événements', initials: 'EV' },
-];
 
 export const BOARD_MEMBERS: TeamMember[] = [
   {
@@ -259,10 +231,9 @@ export interface GalleryItem {
 }
 
 export const GALLERY: GalleryItem[] = [
-  { id: 'g1', title: 'Lancement', caption: 'Le premier meeting de campagne', image: heroImg },
-  { id: 'g2', title: 'Terrain', caption: 'À la rencontre des promos', image: p1 },
-  { id: 'g3', title: 'Atelier', caption: 'Chiffrer chaque mesure', image: p3 },
-  { id: 'g4', title: 'Campus', caption: 'Les stands du hall', image: newsLaunchImg },
-  { id: 'g5', title: 'Équipe', caption: 'La liste au complet', image: p2 },
-  { id: 'g6', title: 'Souvenirs', caption: 'Les événements de l’an dernier', image: newsCampusImg },
+  { id: 'g2', title: 'La direction', caption: 'Oumou Koulsoumy Diallo', image: boardDirectorPortrait },
+  { id: 'g3', title: 'Communication', caption: 'Mouhamed Diaye', image: boardMouhamedPortrait },
+  { id: 'g4', title: 'Communication', caption: 'Abdoul Rakhmane', image: boardAbdoulPortrait },
+  { id: 'g5', title: 'Coordination', caption: 'Mdeye Wathe', image: boardMdeyePortrait },
+  { id: 'g6', title: 'Communication digitale', caption: 'Aissatou Faye', image: boardAissatouPortrait },
 ];

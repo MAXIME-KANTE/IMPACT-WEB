@@ -101,7 +101,7 @@ body.bp-locked {
 }
 
 .bp-lede {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 52ch;
@@ -344,28 +344,25 @@ body.bp-locked {
 }
 
 /* ==========================================================================
-   03 — Hero : portrait détouré du candidat (le nom monumental vit dans
-   la section 03b « Le candidat », plus bas dans la page)
+   03 — Hero : portrait du candidat sur fond noir
    ========================================================================== */
 .bp-hero {
   position: relative;
   min-height: 100svh;
+  min-height: 100dvh;
   padding-top: calc(var(--header-h) + 20px);
   overflow: clip;
   color: var(--paper);
-  background:
-    radial-gradient(120% 90% at 78% 8%, rgba(254, 183, 14, 0.09), transparent 55%),
-    linear-gradient(180deg, #101010 0%, #161616 58%, #0c0c0c 100%);
+  background: #111111;
 }
 
-/* Portrait détouré, ancré en bas — le nom géant vit dans la section
-   « Le candidat » plus bas dans la page. */
+/* Portrait du candidat posé dans un cadre éditorial blanc sur fond noir. */
 .bp-hero-figure {
   position: absolute;
-  right: 7vw;
+  right: 8vw;
   bottom: 0;
   z-index: 2;
-  height: min(84svh, 820px);
+  height: min(84dvh, 840px);
   pointer-events: none;
   will-change: transform, opacity;
 }
@@ -479,12 +476,16 @@ body.bp-locked {
 /* Identification du candidat, en bas à droite. */
 .bp-hero-id {
   position: absolute;
-  right: var(--gutter);
-  bottom: 26px;
+  right: calc(var(--gutter) + 8vw);
+  bottom: 16px;
   z-index: 3;
   display: grid;
   gap: 4px;
-  text-align: right;
+  max-width: min(250px, 60vw);
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: #111111;
+  text-align: left;
 }
 
 .bp-hero-id strong {
@@ -530,15 +531,14 @@ body.bp-locked {
   }
 }
 
-/* Mobile : le texte domine en haut, le portrait ancré en bas centre,
-   le nom se répartit derrière lui. */
+/* Sur mobile, le texte précède le portrait cadré en bas. */
 @media (max-width: 767px) {
   .bp-hero {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-top: calc(var(--header-h) + 14px);
-    padding-bottom: clamp(260px, 36svh, 380px);
+    padding-bottom: clamp(310px, 44svh, 420px);
   }
 
   .bp-hero-figure {
@@ -546,7 +546,7 @@ body.bp-locked {
     right: 0;
     display: flex;
     justify-content: center;
-    height: clamp(260px, 36svh, 380px);
+    height: clamp(290px, 43svh, 390px);
   }
 
   .bp-hero-figure img {
@@ -570,6 +570,8 @@ body.bp-locked {
 
   .bp-hero-id {
     bottom: 14px;
+    right: var(--gutter);
+    max-width: 62vw;
   }
 
   .bp-hero-scroll {
@@ -586,10 +588,7 @@ body.bp-locked {
 }
 
 /* ==========================================================================
-   03b — Le candidat : monument typographique IBRAHIMA / KA
-   Déplacé depuis le hero pour laisser la photo du candidat et son nom
-   pleinement visibles en ouverture ; ici, le « KA » en contour est posé
-   dans l'espace libre à gauche du portrait — lisible à toute taille.
+   03b — Le candidat : repère typographique IBRAHIMA / KA
    ========================================================================== */
 .bp-candidate {
   position: relative;
@@ -638,24 +637,6 @@ body.bp-locked {
   -webkit-text-stroke: 2.5px rgba(250, 248, 245, 0.75);
 }
 
-.bp-candidate-figure {
-  position: absolute;
-  right: 8vw;
-  bottom: 0;
-  z-index: 2;
-  height: min(76svh, 760px);
-  pointer-events: none;
-  will-change: transform;
-}
-
-.bp-candidate-figure img {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
-}
-
 /* Le kicker global est encré pour les sections claires : sur le fond
    sombre de cette section, il repasse en doré (comme l'eyebrow du hero). */
 .bp-candidate .bp-kicker {
@@ -689,8 +670,7 @@ body.bp-locked {
   color: rgba(250, 248, 245, 0.85);
 }
 
-/* Mobile : les mots passent en flux, empilés et centrés — « KA » entier,
-   jamais masqué par le portrait. */
+/* Mobile : les mots passent en flux, empilés et centrés. */
 @media (max-width: 767px) {
   .bp-candidate {
     display: flex;
@@ -721,22 +701,6 @@ body.bp-locked {
     -webkit-text-stroke-width: 1.5px;
   }
 
-  /* Aucun recouvrement : le portrait commence sous le « KA », jamais
-     par-dessus — c'est la contrainte qui a motivé le déménagement. */
-  .bp-candidate-figure {
-    position: static;
-    margin-top: 14px;
-    display: flex;
-    justify-content: center;
-    height: clamp(260px, 38svh, 380px);
-  }
-
-  .bp-candidate-figure img {
-    height: 100%;
-    width: auto;
-    max-width: 92vw;
-  }
-
   .bp-candidate-caption {
     position: static;
     margin-top: 26px;
@@ -764,51 +728,6 @@ body.bp-locked {
   display: inline-block;
   color: var(--muted);
   white-space: nowrap;
-}
-
-.bp-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: clamp(42px, 6vw, 88px);
-  background: var(--line);
-  border-block: 1px solid var(--line);
-}
-
-.bp-stat {
-  background: var(--paper);
-  padding: 22px clamp(12px, 2vw, 26px) 26px;
-}
-
-.bp-stat-value {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  line-height: 0.9;
-  color: var(--charcoal);
-}
-
-.bp-stat-value sup {
-  font-size: 0.42em;
-  top: -0.5em;
-  color: var(--accent-deep);
-}
-
-.bp-stat-label {
-  margin: 10px 0 0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-@media (min-width: 768px) {
-  .bp-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 .bp-partners {
@@ -855,96 +774,6 @@ body.bp-locked {
   text-wrap: balance;
 }
 
-/* ==========================================================================
-   05 — Nuée 3D / équipe
-   ========================================================================== */
-.bp-depth {
-  position: relative;
-  min-height: 100svh;
-  overflow: clip;
-  background: var(--charcoal);
-  color: var(--paper);
-  isolation: isolate;
-}
-
-.bp-depth-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-canvas);
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.bp-depth-stage {
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-content);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: calc(var(--header-h) + 24px) var(--gutter) 34px;
-  text-align: center;
-  pointer-events: none;
-}
-
-.bp-depth-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 7.4vw, 6.6rem);
-  font-weight: 400;
-  line-height: 0.86;
-  text-transform: uppercase;
-  margin: 0;
-  color: var(--paper);
-}
-
-.bp-depth-grid {
-  display: grid;
-  gap: 12px;
-}
-
-.bp-depth-grid img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  filter: grayscale(0.35);
-}
-
-@media (min-width: 768px) {
-  .bp-depth {
-    height: 100svh;
-  }
-
-  .bp-depth-grid {
-    display: none;
-  }
-}
-
-@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
-  .bp-depth {
-    height: auto;
-    min-height: 100svh;
-    padding-block: var(--section-y) 40px;
-  }
-
-  .bp-depth-stage {
-    position: static;
-    align-items: flex-start;
-    text-align: left;
-    padding: 0 var(--gutter) 24px;
-  }
-
-  .bp-depth-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    padding-inline: var(--gutter);
-  }
-}
-
 @media (max-width: 767px) {
   /* Carte active au doigt : même mise en avant que l’épingle desktop. */
   .bp-board-card {
@@ -964,29 +793,6 @@ body.bp-locked {
     opacity: 0;
   }
 
-  .bp-depth {
-    min-height: 0;
-    padding-block: var(--section-y);
-    display: block;
-  }
-
-  .bp-depth-canvas {
-    display: none;
-  }
-
-  .bp-depth-stage {
-    position: static;
-    padding: 0 var(--gutter);
-    align-items: flex-start;
-    text-align: left;
-    gap: 16px;
-  }
-
-  .bp-depth-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 28px;
-    padding-inline: var(--gutter);
-  }
 }
 
 /* ==========================================================================
@@ -1031,9 +837,21 @@ body.bp-locked {
   width: min(76vw, 340px);
   background: #f7f6f2;
   color: #111111;
-  padding: 0 0 22px;
   border: 1px solid var(--line-soft);
   overflow: hidden;
+}
+
+.bp-board-card-link {
+  display: block;
+  height: 100%;
+  padding-bottom: 22px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bp-board-card-link:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: -3px;
 }
 
 .bp-pole-media {
@@ -1053,6 +871,18 @@ body.bp-locked {
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.bp-pole-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: #111111;
+  color: #f7f6f2;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 9rem);
+  line-height: 0.8;
 }
 
 .bp-pole-index {
@@ -1088,6 +918,31 @@ body.bp-locked {
   /* Or soutenu : ~4.7:1 sur le fond carte #f7f6f2 (AA), au lieu de 1.9:1
      pour l'orange vif #f5a623. */
   color: #8a6a12;
+}
+
+.bp-pole-profile-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #765200;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bp-pole-profile-action span {
+  font-size: 1rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.bp-board-card-link:hover .bp-pole-profile-action span,
+.bp-board-card-link:focus-visible .bp-pole-profile-action span {
+  transform: translate(3px, -3px);
 }
 
 .bp-poles-bar {
@@ -1789,7 +1644,7 @@ body.bp-locked {
 
 .bp-program-stage {
   position: absolute;
-  inset: 94px var(--gutter) 28px;
+  inset: calc(var(--header-h) + 32px) 5vw 5vh;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -1798,14 +1653,14 @@ body.bp-locked {
 .bp-program-panel,
 .bp-program-stack-card {
   position: absolute;
-  width: min(74vh, calc(100vw - 32px), 760px);
-  height: min(74vh, 760px);
+  width: min(90vw, 1320px);
+  height: min(78dvh, 800px);
   max-height: calc(100dvh - 132px);
-  padding: clamp(20px, 3vw, 42px);
+  padding: clamp(28px, 4vw, 64px);
   border: 1px solid var(--charcoal);
   background: #f7f6f2;
   color: #111111;
-  overflow: hidden;
+  overflow: auto;
   will-change: transform, opacity;
 }
 
@@ -1846,10 +1701,10 @@ body.bp-locked {
      global.css ne doit pas le forcer en encre sombre sur fond sombre. */
   color: inherit;
   font-weight: 400;
-  max-width: 11ch;
-  margin: clamp(12px, 2vh, 24px) 0 clamp(14px, 2.2vh, 28px);
+  max-width: 16ch;
+  margin: clamp(12px, 2vh, 24px) 0 clamp(18px, 2.5vh, 32px);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vh, 4.6rem);
+  font-size: clamp(2.5rem, 5.2vw, 5.6rem);
   line-height: 0.92;
   text-transform: uppercase;
   text-wrap: balance;
@@ -1858,24 +1713,24 @@ body.bp-locked {
 .bp-program-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 24px);
+  gap: clamp(16px, 2.4vw, 36px);
   border-top: 1px solid currentColor;
   padding-top: clamp(12px, 2vh, 22px);
 }
 
 .bp-program-action h3 {
-  margin: 0 0 7px;
+  margin: 0 0 10px;
   color: #ffb800;
   font-family: var(--font-body);
-  font-size: clamp(0.72rem, 1.4vh, 0.92rem);
+  font-size: clamp(0.84rem, 1vw, 1rem);
   line-height: 1.2;
   text-transform: uppercase;
 }
 
 .bp-program-action p {
   margin: 0;
-  font-size: clamp(0.68rem, 1.28vh, 0.86rem);
-  line-height: 1.45;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.55;
 }
 
 .bp-program-stack {
@@ -1897,7 +1752,7 @@ body.bp-locked {
      il colle sur toute la hauteur de la pile. */
   .bp-program-stack {
     display: block;
-    padding: 88px 12px 12px;
+    padding: 24px 12px 12px;
     background: #111111;
   }
 
@@ -1925,9 +1780,10 @@ body.bp-locked {
     position: relative;
     width: 100%;
     height: auto;
-    min-height: calc(100dvh - 112px);
+    min-height: calc(100dvh - 164px);
     max-height: none;
-    padding: 20px 16px;
+    padding: 24px 20px;
+    overflow: visible;
   }
 
   .bp-program-number {
@@ -1936,8 +1792,8 @@ body.bp-locked {
 
   .bp-program-stack-card h2 {
     max-width: 12ch;
-    font-size: clamp(1.72rem, 7.8vw, 2.8rem);
-    margin: 14px 0 16px;
+    font-size: clamp(1.9rem, 8.2vw, 3rem);
+    margin: 16px 0 20px;
   }
 
   .bp-program-body {
@@ -1946,11 +1802,12 @@ body.bp-locked {
   }
 
   .bp-program-action h3 {
-    font-size: 0.74rem;
+    font-size: 0.82rem;
   }
 
   .bp-program-action p {
-    font-size: 0.72rem;
+    font-size: clamp(0.96rem, 4vw, 1rem);
+    line-height: 1.55;
   }
 }
 
@@ -1980,8 +1837,15 @@ body.bp-locked {
     position: relative;
     width: 100%;
     height: auto;
-    min-height: 560px;
+    min-height: 0;
     max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .bp-program-stack {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2242,6 +2106,438 @@ body.bp-locked {
 }
 
 /* ==========================================================================
+   Fiches individuelles du bureau
+   ========================================================================== */
+.bp-profile-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+.bp-profile-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid rgba(250, 248, 245, 0.14);
+  background: #111111;
+  color: var(--paper);
+}
+
+.bp-profile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.bp-profile-brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.bp-profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid rgba(250, 248, 245, 0.35);
+  background: transparent;
+  color: var(--paper);
+  font: 700 0.72rem/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.bp-profile-back span {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.bp-profile-back:hover,
+.bp-profile-back:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bp-profile-back:hover span,
+.bp-profile-back:focus-visible span {
+  color: var(--accent-ink);
+}
+
+.bp-profile-main {
+  width: 100%;
+  max-width: 1540px;
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(56px, 8vw, 120px);
+}
+
+.bp-profile-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.52fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 110px);
+  padding-block: clamp(54px, 8vw, 112px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bp-profile-copy {
+  min-width: 0;
+}
+
+.bp-profile-copy .bp-kicker,
+.bp-profile-section > .bp-kicker,
+.bp-profile-highlight .bp-kicker {
+  color: var(--accent-deep);
+}
+
+.bp-profile-alias {
+  margin: 18px 0 -8px;
+  color: var(--accent-deep);
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bp-profile-name {
+  max-width: 11ch;
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.7rem, 8vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bp-profile-role {
+  max-width: 58ch;
+  margin: 22px 0 0;
+  color: var(--ink-2);
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bp-profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.bp-profile-tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid rgba(201, 141, 0, 0.35);
+  background: rgba(254, 183, 14, 0.08);
+  color: #765200;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.bp-profile-portrait {
+  position: relative;
+  width: min(100%, 410px);
+  justify-self: end;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.bp-profile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.bp-profile-portrait figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 32px 18px 14px;
+  background: linear-gradient(transparent, rgba(17, 17, 17, 0.78));
+  color: var(--paper);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bp-profile-portrait figcaption span:first-child {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.bp-profile-section {
+  padding-block: clamp(48px, 7vw, 92px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bp-profile-section-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bp-profile-presentation {
+  display: grid;
+  gap: 18px;
+  max-width: 86ch;
+  margin-top: 26px;
+}
+
+.bp-profile-presentation p,
+.bp-profile-contributions p,
+.bp-profile-highlight > div > p:last-child {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.bp-profile-contributions {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.bp-profile-contributions li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 0.72fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 20px;
+  padding: 22px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bp-profile-contributions li:nth-child(even) {
+  background: rgba(20, 20, 20, 0.035);
+}
+
+.bp-profile-contribution-index {
+  padding-top: 3px;
+  color: var(--accent-deep);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.bp-profile-contributions h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.bp-profile-contributions p {
+  font-size: clamp(0.96rem, 1.2vw, 1.08rem);
+}
+
+.bp-profile-highlight {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(34px, 5vw, 64px);
+  padding: clamp(20px, 3vw, 34px);
+  border-left: 3px solid var(--accent);
+  background: #efebe3;
+}
+
+.bp-profile-highlight img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.bp-profile-highlight h2 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bp-profile-highlight > div > p:last-child {
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+}
+
+.bp-profile-pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(42px, 6vw, 78px);
+}
+
+.bp-profile-pagination button {
+  display: grid;
+  gap: 10px;
+  min-height: 108px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--charcoal);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.bp-profile-pagination button:last-child {
+  text-align: right;
+}
+
+.bp-profile-pagination button:hover,
+.bp-profile-pagination button:focus-visible {
+  border-color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--paper);
+}
+
+.bp-profile-pagination button span {
+  color: var(--accent-deep);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bp-profile-pagination button strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bp-profile-not-found {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  min-height: calc(100vh - var(--header-h));
+  align-content: center;
+  padding: var(--gutter);
+}
+
+@media (max-width: 767px) {
+  .bp-profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding-block: 48px;
+  }
+
+  .bp-profile-name {
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
+
+  .bp-profile-portrait {
+    width: min(78vw, 360px);
+    justify-self: start;
+  }
+
+  .bp-profile-contributions li {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 12px;
+  }
+
+  .bp-profile-contributions li > div {
+    grid-column: 2;
+  }
+
+  .bp-profile-contribution-index {
+    grid-row: span 2;
+  }
+
+  .bp-profile-highlight {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .bp-profile-highlight img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bp-profile-header {
+    gap: 10px;
+  }
+
+  .bp-profile-brand {
+    gap: 8px;
+    font-size: 1.1rem;
+  }
+
+  .bp-profile-brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bp-profile-back {
+    min-height: 38px;
+    padding-inline: 9px;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+
+  .bp-profile-tags span {
+    font-size: 0.64rem;
+  }
+
+  .bp-profile-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-profile-pagination {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
    Accessibilité
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -2304,7 +2600,4 @@ body.bp-locked {
     }
   }
 
-  .bp-depth-grid img {
-    opacity: 1;
-  }
 }

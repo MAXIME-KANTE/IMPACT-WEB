@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { Manifesto } from './components/Manifesto';
 import { Partners } from './components/Partners';
 import { Candidate } from './components/Candidate';
-import { TeamDepth } from './components/TeamDepth';
 import { Poles } from './components/Poles';
 import { Passes } from './components/Passes';
 import { Faq } from './components/Faq';
@@ -23,9 +22,10 @@ import { useMediaQuery } from './lib/useMediaQuery';
 
 interface ExperienceProps {
   started: boolean;
+  onOpenMemberProfile: (memberId: string) => void;
 }
 
-export function Experience({ started }: ExperienceProps) {
+export function Experience({ started, onOpenMemberProfile }: ExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const isDesktop = useMediaQuery(DESKTOP);
 
@@ -58,8 +58,7 @@ export function Experience({ started }: ExperienceProps) {
         <Manifesto />
         <Partners />
         <Candidate />
-        <TeamDepth />
-        <Poles />
+        <Poles onOpenMemberProfile={onOpenMemberProfile} />
         <Passes />
         <Faq />
         <SmsWall />

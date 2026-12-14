@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useHeroLogic } from './useHeroLogic';
 import { CANDIDATE, type HeroSlide } from '../../data/campaign';
-import candidatePortrait from '../../assets/images/candidate-cutout.png';
+import candidatePortrait from '../../assets/candidate/ibrahima-ka-cutout.png';
 import styles from './hero.module.css';
 
 interface HeroCarouselProps {

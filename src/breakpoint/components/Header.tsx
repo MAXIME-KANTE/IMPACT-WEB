@@ -5,7 +5,6 @@ import { scrollToId } from '../lib/motion';
 
 const LINKS = [
   { id: 'manifeste', label: 'Manifeste' },
-  { id: 'equipe', label: 'Équipe' },
   { id: 'poles', label: 'Bureau' },
   { id: 'bilan', label: 'Bilan' },
   { id: 'faq', label: 'FAQ' },

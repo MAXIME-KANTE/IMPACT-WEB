@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Poles } from './Poles';
 
 vi.mock('../lib/useMediaQuery', () => ({
@@ -15,42 +15,49 @@ vi.mock('../lib/motion', () => ({
   unpin: vi.fn(),
 }));
 
-const members = [
+const members: Array<{ name: string; role: string; image?: string; initials?: string }> = [
   {
     name: 'Ibrahima Khalil KA',
     role: "Candidat · Directeur d'Initiative Entrepreneuriale Estudiantine à Supdeco",
-    image: 'board-ibrahima-khalil-ka.jpeg',
+    image: 'ibrahima-khalil-ka.png',
   },
   {
     name: 'Oumou Koulsoumy Diallo',
     role: 'Directrice de Campagne · Présidente du Club Anglais',
-    image: 'board-oumou-koulsoumy-diallo.jpeg',
+    image: 'oumou-koulsoumy-diallo.jpeg',
   },
   {
     name: 'Mouhamed Diaye',
     role: "Dirigeant du Pôle Communication · PDG & Fondateur d'Expression",
-    image: 'board-mouhamed-diaye.jpeg',
+    image: 'mouhamed-diaye.jpeg',
   },
   {
     name: 'Abdoul Rakhmane',
     role: "Membre de l'Équipe de Communication · Président d'ASI (Alkhamdoulilah Service Informatique)",
-    image: 'board-abdoul-rakhmane.jpeg',
+    image: 'abdoul-rakhmane.jpeg',
   },
   {
     name: 'Mdeye Wathe',
     role: "Chargée de la Coordination · Membre de l'Équipe de Coordination",
-    image: 'board-mdeye-wathe.jpeg',
+    image: 'mdeye-wathe.jpeg',
   },
   {
     name: 'Aissatou Faye',
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
-    image: 'board-aissatou-faye.jpeg',
+    image: 'aissatou-faye.jpeg',
   },
 ];
 
+const onOpenMemberProfile = vi.fn();
+
+afterEach(() => {
+  cleanup();
+  onOpenMemberProfile.mockClear();
+});
+
 describe('IMPACT bureau carousel', () => {
   it('renders only the six people and roles found in the supplied profile PDFs in order', () => {
-    render(<Poles />);
+    render(<Poles onOpenMemberProfile={onOpenMemberProfile} />);
 
     expect(screen.getByText('Le bureau')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /l’équipe\s*impact/i })).toBeInTheDocument();
@@ -64,12 +71,25 @@ describe('IMPACT bureau carousel', () => {
       expect(card.getByRole('heading', { name: member.name })).toBeInTheDocument();
       expect(card.getByText(member.role)).toBeInTheDocument();
 
-      const image = card.getByRole('img', { name: `Portrait de ${member.name}` });
-      expect(image).toHaveAttribute('src', expect.stringContaining(member.image));
+      if (member.image) {
+        const image = card.getByRole('img', { name: `Portrait de ${member.name}` });
+        expect(image).toHaveAttribute('src', expect.stringContaining(member.image));
+      } else {
+        expect(card.getByRole('img', { name: `Initiales de ${member.name}` }))
+          .toHaveTextContent(member.initials ?? '');
+      }
     });
 
     expect(screen.queryByText(/Relations extérieures/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Membre précédent' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Membre suivant' })).toBeInTheDocument();
+  });
+
+  it('opens the selected member profile from its bureau card', () => {
+    render(<Poles onOpenMemberProfile={onOpenMemberProfile} />);
+
+    fireEvent.click(screen.getByRole('link', { name: 'Voir le profil de Ibrahima Khalil KA' }));
+
+    expect(onOpenMemberProfile).toHaveBeenCalledWith('ibrahima-khalil-ka');
   });
 });

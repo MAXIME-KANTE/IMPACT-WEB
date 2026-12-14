@@ -1,13 +1,13 @@
-import hero1Img from '../assets/images/hero-1.jpg';
-import candidateImg from '../assets/images/PHOTO.jpg';
+import hero1Img from '../assets/candidate/ibrahima-ka-hero.png';
+import candidateImg from '../assets/candidate/ibrahima-ka-hero.png';
 import presidentImg from '../assets/images/PHOTO2.jpg';
 import communicationImg from '../assets/images/PHOTO3.jpg';
 import financeImg from '../assets/images/PHOTO4.jpg';
 import relationsImg from '../assets/images/PHOTO5.jpg';
-import newsLaunchImg from '../assets/images/hero-1.jpg';
-import newsProgramImg from '../assets/images/news-donations.jpg';
-import newsCampusImg from '../assets/images/news-veterans.jpg';
-import campusImg from '../assets/images/testimonial-building.webp';
+import newsLaunchImg from '../assets/candidate/ibrahima-ka-hero.png';
+import newsProgramImg from '../assets/images/PHOTO3.jpg';
+import newsCampusImg from '../assets/images/PHOTO5.jpg';
+import campusImg from '../assets/images/PHOTO5.jpg';
 import partnerEnglishClubImg from '../assets/images/partner-english-club.png';
 import partnerClubInformatiqueImg from '../assets/images/partner-club-informatique.png';
 import partnerEntrepriseImg from '../assets/images/partner-logo-app.png';
@@ -41,7 +41,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     description:
       'Une vision claire, un programme concret et une équipe engagée pour redonner la parole à chacun.',
     image: hero1Img,
-    imageAlt: 'Prise de parole de campagne devant les étudiants réunis dans un amphithéâtre',
+    imageAlt: 'Portrait de campagne du candidat IMPACT.',
     primaryLabel: 'Découvrir la vision',
     primaryTargetId: 'programme',
     secondaryLabel: "Rencontrer l'équipe",
@@ -54,7 +54,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     description:
       'Des permanences ouvertes, des sondages réguliers et des décisions expliquées : chaque étudiant garde la parole, toute l\u2019année.',
     image: campusImg,
-    imageAlt: 'Façade et esplanade du campus Supdeco',
+    imageAlt: 'Portrait de campagne en extérieur.',
     primaryLabel: 'Explorer le programme',
     primaryTargetId: 'programme',
     secondaryLabel: 'Proposer une idée',
@@ -67,7 +67,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     description:
       'Forums, stages, alumni et partenariats solides : un pont direct entre le campus et le monde professionnel.',
     image: newsCampusImg,
-    imageAlt: 'Délégation reçue sur les marches d’un bâtiment institutionnel',
+    imageAlt: 'Portrait d’un membre de l’équipe IMPACT en extérieur.',
     primaryLabel: 'Voir les partenaires',
     primaryTargetId: 'partenaires',
     secondaryLabel: 'Rejoindre la team',
@@ -247,7 +247,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
 ];
 
 export const TESTIMONIAL_IMAGE = campusImg;
-export const TESTIMONIAL_IMAGE_ALT = 'Bâtiment et esplanade du campus Supdeco';
+export const TESTIMONIAL_IMAGE_ALT = 'Portrait de campagne en extérieur.';
 
 export interface PartnerItem {
   id: string;
@@ -324,7 +324,7 @@ export const RECENT_NEWS: NewsItem[] = [
       'L\u2019équipe de campagne a détaillé les trois engagements fondateurs — économie et emploi, éducation et jeunesse, santé et cohésion — ainsi que le calendrier des rencontres sur le campus.'
     ],
     image: newsLaunchImg,
-    imageAlt: 'Prise de parole du candidat IMPACT devant les étudiants'
+    imageAlt: 'Portrait de campagne du candidat IMPACT.'
   },
   {
     id: 'atelier-programme',
@@ -338,7 +338,7 @@ export const RECENT_NEWS: NewsItem[] = [
       'La transparence financière reste la règle : le budget de campagne et le compte de résultat du BDE seront accessibles à tous les étudiants.'
     ],
     image: newsProgramImg,
-    imageAlt: 'Documents de travail et notes de l\u2019atelier programme'
+    imageAlt: 'Portrait d’un membre de l’équipe IMPACT.'
   },
   {
     id: 'tournee-campus',
@@ -352,7 +352,7 @@ export const RECENT_NEWS: NewsItem[] = [
       'Toutes les propositions recueillies sont en cours de tri et seront publiées, avec une réponse pour chacune, avant le vote.'
     ],
     image: newsCampusImg,
-    imageAlt: 'Délégation en déplacement sur les marches d’un bâtiment institutionnel'
+    imageAlt: 'Portrait de campagne en extérieur.'
   }
 ];
 
