@@ -8,6 +8,7 @@ import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entre
 import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.png';
 import saienLogo from '../../assets/images/partners/partner-saien.png';
 import softazureLogo from '../../assets/images/partners/partner-softazure.png';
+import ueuptLogo from '../../assets/images/partners/UEUPT.webp';
 import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
 const PARTNERS = [
@@ -20,6 +21,7 @@ const PARTNERS = [
   { name: 'NDAWI SENEGAL', logo: ndawiLogo },
   { name: 'SAIEN', logo: saienLogo },
   { name: 'SOFTAZURE', logo: softazureLogo },
+  { name: 'U.E.U.P.T', logo: ueuptLogo },
 ];
 
 export function Partners() {
