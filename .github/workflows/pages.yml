@@ -1,0 +1,37 @@
+name: Aperçu GitHub Pages (IMPACT-V2)
+
+# À chaque envoi sur la branche IMPACT-V2, le site est reconstruit et publié
+# sur la branche gh-pages, servie à https://maxime-kante.github.io/IMPACT-WEB/
+on:
+  push:
+    branches: [IMPACT-V2]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -b && npx vite build --base=/IMPACT-WEB/
+      - name: Prépare la publication
+        run: |
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
