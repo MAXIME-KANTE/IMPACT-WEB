@@ -235,9 +235,10 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
   },
   'mamadou-diallo': {
     eyebrow: 'Fiche profil · Relations extérieures',
-    tags: ['Relations extérieures', 'Partenariats', 'Ouverture'],
+    tags: ['Relations extérieures', 'Partenariats', 'L2 Gestion des entreprises'],
     presentation: [
       "Mamadou Diallo est responsable des relations extérieures d'IMPACT. Il fait le lien entre l'organisation et les partenaires, les structures du campus et les institutions.",
+      "Il a été adjoint du ministre des Finances du BDE 2025-2026. Il est aussi étudiant en Licence 2 Gestion des entreprises.",
       "Son rôle est de construire et d'entretenir des contacts utiles pour le collectif, et de porter les demandes de l'organisation auprès de ses interlocuteurs.",
     ],
     contributionsTitle: 'Rôle et responsabilités',
@@ -256,6 +257,15 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
         area: 'Ouverture',
         detail:
           'Lien avec les acteurs du campus et les organisations proches, pour élargir les opportunités offertes aux étudiants.',
+      },
+      {
+        area: 'BDE 2025-2026 · Finances',
+        detail:
+          'Adjoint du ministre des Finances du BDE 2025-2026.',
+      },
+      {
+        area: 'Parcours académique',
+        detail: 'Étudiant en Licence 2 Gestion des entreprises.',
       },
     ],
   },
