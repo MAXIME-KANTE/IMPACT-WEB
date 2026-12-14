@@ -32,7 +32,7 @@ const members: Array<{ name: string; role: string; image?: string; initials?: st
     image: 'mouhamed-diaye.jpeg',
   },
   {
-    name: 'Abdoul Rakhmane',
+    name: 'Abdou Rahmane',
     role: "Membre de l'Équipe de Communication · Président d'ASI (Alkhamdoulilah Service Informatique)",
     image: 'abdoul-rakhmane.jpeg',
   },
@@ -42,9 +42,9 @@ const members: Array<{ name: string; role: string; image?: string; initials?: st
     image: 'mdeye-wathe.jpeg',
   },
   {
-    name: 'Aissatou Faye',
+    name: 'Aissatou Thiam',
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
-    image: 'aissatou-faye.jpeg',
+    image: 'aissatou-thiam.jpeg',
   },
 ];
 

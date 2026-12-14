@@ -122,7 +122,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     alias: 'Alias « ALKHAMDOULILAH »',
     tags: ['L2 Informatique', 'Développement Web & Apps', 'Art oratoire', 'Professeur de philosophie'],
     presentation: [
-      "Profil résolument polyvalent, Abdoul Rakhmane — connu sous l'alias ALKHAMDOULILAH — est membre de l'équipe de communication du parti et président d'ASI (Alkhamdoulilah Service Informatique). Étudiant en Licence 2 (L2) Informatique, il conçoit des applications et des sites web tout en apportant une solide maîtrise de l'art oratoire.",
+      "Profil résolument polyvalent, Abdou Rahmane — connu sous l'alias ALKHAMDOULILAH — est membre de l'équipe de communication du parti et président d'ASI (Alkhamdoulilah Service Informatique). Étudiant en Licence 2 (L2) Informatique, il conçoit des applications et des sites web tout en apportant une solide maîtrise de l'art oratoire.",
       "Ancien membre du BDE et figure éminente du Club Informatique — où il a contribué à l'organisation de nombreux événements —, il se distingue également par sa passion pour la philosophie, discipline qu'il enseigne à des élèves de Terminale.",
     ],
     contributionsTitle: 'Rôles, engagements et expertise',
@@ -154,7 +154,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     highlight: {
       title: 'ASI — Alkhamdoulilah Service Informatique',
       description:
-        "Présidée par Abdoul Rakhmane, ASI (Alkhamdoulilah Service Informatique) incarne son engagement dans le secteur des services informatiques et du développement numérique.",
+        "Présidée par Abdou Rahmane, ASI (Alkhamdoulilah Service Informatique) incarne son engagement dans le secteur des services informatiques et du développement numérique.",
       image: asiLogo,
       imageAlt: 'Logo d’ASI — Alkhamdoulilah Service Informatique',
     },
@@ -184,11 +184,11 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
       },
     ],
   },
-  'aissatou-faye': {
+  'aissatou-thiam': {
     eyebrow: 'Fiche profil · Communication digitale & informatique',
     tags: ['Communication digitale', 'Ancienne du BDE', 'Club Informatique', 'L2 Informatique'],
     presentation: [
-      'Étudiante en Licence 2 (L2) Informatique, Aissatou Faye associe une formation technique solide à une expérience concrète en communication numérique. Elle a notamment évolué au sein du pôle communication digitale du dernier BDE (Bureau des Étudiants), contribuant à la visibilité et au rayonnement des actions étudiantes.',
+      'Étudiante en Licence 2 (L2) Informatique, Aissatou Thiam associe une formation technique solide à une expérience concrète en communication numérique. Elle a notamment évolué au sein du pôle communication digitale du dernier BDE (Bureau des Étudiants), contribuant à la visibilité et au rayonnement des actions étudiantes.',
       "Également membre du Club Informatique, elle reste connectée à l'écosystème technologique et associatif, mettant sa polyvalence numérique au service des projets collectifs.",
     ],
     contributionsTitle: 'Expériences et parcours',

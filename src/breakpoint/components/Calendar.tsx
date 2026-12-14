@@ -34,7 +34,7 @@ export function Calendar() {
       );
     });
 
-    /* Kicker + lede + les 4 rendez-vous : effets variés par ligne,
+    /* Kicker + lede + les rendez-vous : effets variés par ligne,
        réversibles au scroll vers le bas et vers le haut. */
     const build = (amplitude: number) => () => {
       scrubReveal(root.querySelectorAll('.bp-calendar-row'), {
@@ -68,7 +68,7 @@ export function Calendar() {
           <div>
             <p className="bp-kicker">Le calendrier</p>
             <h2 className="bp-h2" ref={titleRef}>
-              Quatre
+              Deux
               <br className="bp-break-lg" />{' '}
               rendez-vous
               <br />
@@ -76,8 +76,7 @@ export function Calendar() {
             </h2>
           </div>
           <p className="bp-lede">
-            Petits-déjeuners, tournois, débats : les temps forts de la campagne, ouverts à tous les
-            étudiants du campus.
+            Rencontres et surprise : deux temps forts pour échanger avec les étudiants du campus.
           </p>
         </div>
 
@@ -88,9 +87,18 @@ export function Calendar() {
                 {item.date}
                 <small>{item.day}</small>
               </p>
-              <div>
-                <h3 className="bp-calendar-title">{item.title}</h3>
-                <p className="bp-calendar-place">{item.place}</p>
+              <div className="bp-calendar-content">
+                <div>
+                  <h3 className="bp-calendar-title">{item.title}</h3>
+                  {item.place && <p className="bp-calendar-place">{item.place}</p>}
+                </div>
+                {item.partnerLogo && (
+                  <img
+                    className="bp-calendar-partner-logo"
+                    src={item.partnerLogo}
+                    alt="Logo de Ndawi Sénégal"
+                  />
+                )}
               </div>
             </article>
           ))}

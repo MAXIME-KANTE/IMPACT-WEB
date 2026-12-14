@@ -11,7 +11,8 @@ import boardDirectorPortrait from '../assets/team/oumou-koulsoumy-diallo.jpeg';
 import boardMouhamedPortrait from '../assets/team/mouhamed-diaye.jpeg';
 import boardAbdoulPortrait from '../assets/team/abdoul-rakhmane.jpeg';
 import boardMdeyePortrait from '../assets/team/mdeye-wathe.jpeg';
-import boardAissatouPortrait from '../assets/team/aissatou-faye.jpeg';
+import boardAissatouPortrait from '../assets/team/aissatou-thiam.jpeg';
+import ndawiSenegalLogo from '../assets/images/partners/partner-ndawi-senegal.png';
 
 export const MEDIA = {
   hero: heroImg,
@@ -63,7 +64,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
   },
   {
     id: 'abdoul-rakhmane',
-    name: 'Abdoul Rakhmane',
+    name: 'Abdou Rahmane',
     role: "Membre de l'Équipe de Communication · Président d'ASI (Alkhamdoulilah Service Informatique)",
     image: boardAbdoulPortrait,
   },
@@ -74,8 +75,8 @@ export const BOARD_MEMBERS: TeamMember[] = [
     image: boardMdeyePortrait,
   },
   {
-    id: 'aissatou-faye',
-    name: 'Aissatou Faye',
+    id: 'aissatou-thiam',
+    name: 'Aissatou Thiam',
     role: 'Ancienne membre du Pôle Communication Digitale (BDE)',
     image: boardAissatouPortrait,
   },
@@ -213,14 +214,23 @@ export interface CalendarItem {
   date: string;
   day: string;
   title: string;
-  place: string;
+  place?: string;
+  partnerLogo?: string;
 }
 
 export const CALENDAR: CalendarItem[] = [
-  { date: '03', day: 'Fév.', title: 'Petit-déjeuner programme', place: 'Hall principal · 8 h' },
-  { date: '06', day: 'Fév.', title: 'Tournoi sportif IMPACT', place: 'Terrain du campus · 15 h' },
-  { date: '09', day: 'Fév.', title: 'Débat des listes', place: 'Amphi A · 18 h' },
-  { date: '12', day: 'Fév.', title: 'Soirée de clôture', place: 'Espace événementiel · 21 h' },
+  {
+    date: '03',
+    day: 'Mardi · Fév.',
+    title: 'Prise de contact officielle de la tendance IMPACT avec les étudiants du campus',
+  },
+  {
+    date: '05',
+    day: 'Jeudi · Fév.',
+    title: 'Grande surprise avec tous les étudiants du campus',
+    place: 'Avec notre partenaire Ndawi Sénégal',
+    partnerLogo: ndawiSenegalLogo,
+  },
 ];
 
 export interface GalleryItem {
@@ -233,7 +243,7 @@ export interface GalleryItem {
 export const GALLERY: GalleryItem[] = [
   { id: 'g2', title: 'La direction', caption: 'Oumou Koulsoumy Diallo', image: boardDirectorPortrait },
   { id: 'g3', title: 'Communication', caption: 'Mouhamed Diaye', image: boardMouhamedPortrait },
-  { id: 'g4', title: 'Communication', caption: 'Abdoul Rakhmane', image: boardAbdoulPortrait },
+  { id: 'g4', title: 'Communication', caption: 'Abdou Rahmane', image: boardAbdoulPortrait },
   { id: 'g5', title: 'Coordination', caption: 'Mdeye Wathe', image: boardMdeyePortrait },
-  { id: 'g6', title: 'Communication digitale', caption: 'Aissatou Faye', image: boardAissatouPortrait },
+  { id: 'g6', title: 'Communication digitale', caption: 'Aissatou Thiam', image: boardAissatouPortrait },
 ];
