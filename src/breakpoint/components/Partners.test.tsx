@@ -18,7 +18,7 @@ describe('partner logos', () => {
   it('keeps existing partners and renders the four newly supplied logos', () => {
     render(<Partners />);
 
-    expect(screen.getAllByRole('figure')).toHaveLength(10);
+    expect(screen.getAllByRole('figure')).toHaveLength(11);
 
     const newPartners = [
       ['GROUPE ENTREPRENEURS', 'partner-groupe-entrepreneurs.png'],
@@ -26,6 +26,7 @@ describe('partner logos', () => {
       ['SAIEN', 'partner-saien.png'],
       ['SOFTAZURE', 'partner-softazure.png'],
       ['U.E.U.P.T', 'UEUPT.webp'],
+      ['BDE 2026-2027', 'bde-2026-2027.webp'],
     ];
 
     for (const [name, filename] of newPartners) {

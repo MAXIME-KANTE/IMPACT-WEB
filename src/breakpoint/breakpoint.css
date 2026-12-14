@@ -923,6 +923,16 @@ body.bp-locked {
   mix-blend-mode: multiply;
 }
 
+/* Sceau détaillé : un peu plus grand pour rester lisible. */
+.bp-partner-card--large {
+  flex-basis: clamp(170px, 34vw, 230px);
+}
+
+.bp-partner-card--large img {
+  width: clamp(140px, 12vw, 168px);
+  height: clamp(140px, 12vw, 168px);
+}
+
 .bp-partner-card figcaption {
   color: var(--charcoal);
   font-family: var(--font-display);

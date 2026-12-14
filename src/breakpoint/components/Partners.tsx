@@ -9,9 +9,12 @@ import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.png';
 import saienLogo from '../../assets/images/partners/partner-saien.png';
 import softazureLogo from '../../assets/images/partners/partner-softazure.png';
 import ueuptLogo from '../../assets/images/partners/UEUPT.webp';
+import bdeLogo from '../../assets/images/partners/bde-2026-2027.webp';
 import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
-const PARTNERS = [
+type Partner = { name: string; logo: string; large?: boolean };
+
+const PARTNERS: Partner[] = [
   { name: 'ALKHAMDOULILAH SERVICE INFORMATIQUE', logo: alkhLogo },
   { name: 'EXPRESSION', logo: expressionLogo },
   { name: 'CLUB ANGLAIS', logo: englishClubLogo },
@@ -22,6 +25,7 @@ const PARTNERS = [
   { name: 'SAIEN', logo: saienLogo },
   { name: 'SOFTAZURE', logo: softazureLogo },
   { name: 'U.E.U.P.T', logo: ueuptLogo },
+  { name: 'BDE 2026-2027', logo: bdeLogo, large: true },
 ];
 
 export function Partners() {
@@ -69,7 +73,10 @@ export function Partners() {
 
         <div className="bp-partners-grid">
           {PARTNERS.map((partner) => (
-            <figure className="bp-partner-card" key={partner.name}>
+            <figure
+              className={`bp-partner-card${partner.large ? ' bp-partner-card--large' : ''}`}
+              key={partner.name}
+            >
               <img src={partner.logo} alt={`Logo ${partner.name}`} loading="lazy" />
               <figcaption>{partner.name}</figcaption>
             </figure>
