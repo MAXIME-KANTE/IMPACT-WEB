@@ -17,7 +17,9 @@ vi.mock('../lib/motion', () => ({
   },
   ScrollTrigger: {},
   hasReducedMotion: () => false,
+  prefersReducedMotion: () => false,
   scrubReveal: vi.fn(),
+  scrollToId: vi.fn(),
   scrollToY: vi.fn(),
 }));
 

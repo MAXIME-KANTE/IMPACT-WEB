@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
-import { CAMPAIGN } from '../data';
-import { gsap, scrubReveal, ScrollTrigger, scrollToY } from '../lib/motion';
+import logo from '../../assets/images/impact-bde-logo.webp';
+import { gsap, scrubReveal, ScrollTrigger, scrollToId, scrollToY } from '../lib/motion';
+import { PullTabMenu } from './PullTabMenu';
 
 const DIRECTIONS = ['right', 'left', 'left', 'right', 'right', 'left', 'right', 'left'] as const;
 
@@ -82,12 +83,6 @@ const PROGRAMME = [
     ],
   },
 ] as const;
-
-const FOOTER_COLUMNS = [
-  { title: 'Campagne', links: ['Manifeste', 'Programme', 'Pôles', 'Calendrier'] },
-  { title: 'Équipe', links: ['Le bureau', 'Postes ouverts', 'Nous rejoindre', 'Partenaires'] },
-  { title: 'Ressources', links: ['Budget public', 'Comptes rendus', 'Presse', 'Contact'] },
-];
 
 export function FinalCta() {
   const trackRef = useRef<HTMLElement>(null);
@@ -297,40 +292,43 @@ export function FinalCta() {
         </div>
       </section>
 
-      <footer className="bp-footer">
+      <footer className="bp-footer" id="footer">
         <div className="bp-wrap">
-          <div className="bp-footer-grid">
-            <div className="bp-footer-brand">
-              <strong>{CAMPAIGN.name}</strong>
-              <p>{CAMPAIGN.slogan} Liste candidate au BDE Supdeco, {CAMPAIGN.cycle}.</p>
-              <p style={{ color: 'var(--accent)' }}>{CAMPAIGN.date}</p>
+          <div className="bp-footer-intro">
+            <div className="bp-footer-meta">
+              <span>BDE SUPDECO 2026–2027</span>
+              <span>ENSEMBLE, ÉCRIVONS UNE NOUVELLE PAGE</span>
             </div>
-            {FOOTER_COLUMNS.map((column) => (
-              <div className="bp-footer-col" key={column.title}>
-                <h4>{column.title}</h4>
-                <ul>
-                  {column.links.map((link) => (
-                    <li key={link}>
-                      <a href="#programme" onClick={(event) => event.preventDefault()}>
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="bp-footer-col">
-              <h4>Réseaux</h4>
-              <ul>
-                <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
-                <li><a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a></li>
-                <li><a href="https://discord.com" target="_blank" rel="noreferrer">Discord</a></li>
-              </ul>
+            <div className="bp-footer-lockup" aria-label="Ensemble pour Supdeco, liste IMPACT">
+              <span>Ensemble</span>
+              <img src={logo} alt="Logo officiel IMPACT" />
+              <span>Pour Supdeco</span>
             </div>
+            <PullTabMenu location="footer" />
           </div>
-          <div className="bp-footer-bottom">
-            <span>© 2026 {CAMPAIGN.name} · {CAMPAIGN.cycle}</span>
-            <span>Site de campagne · contenu indicatif</span>
+
+          <h2 className="bp-footer-word" aria-label="IMPACT">IMPACT</h2>
+        </div>
+
+        <div className="bp-footer-dark">
+          <div className="bp-wrap bp-footer-dark-inner">
+            <img className="bp-footer-dark-logo" src={logo} alt="Logo officiel IMPACT" />
+            <nav className="bp-footer-essential" aria-label="Liens essentiels">
+              <a href="#candidat" onClick={(event) => { event.preventDefault(); scrollToId('candidat'); }}>Le candidat</a>
+              <a href="#poles" onClick={(event) => { event.preventDefault(); scrollToId('poles'); }}>Le bureau</a>
+              <a href="#programme" onClick={(event) => { event.preventDefault(); scrollToId('programme'); }}>Le programme</a>
+              <a href="#bilan" onClick={(event) => { event.preventDefault(); scrollToId('bilan'); }}>Bilan</a>
+            </nav>
+            <div className="bp-footer-contact" id="footer-contact">
+              <span>Campus Supdeco · Thiès</span>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer noopener">Instagram</a>
+              <a href="https://tiktok.com" target="_blank" rel="noreferrer noopener">TikTok</a>
+            </div>
+            <div className="bp-footer-bottom">
+              <span>© 2026–2027 Liste IMPACT — BDE SUPDECO</span>
+              <span>Mentions légales · Campagne étudiante</span>
+              <button type="button" onClick={() => scrollToId('top', 0)}>Retour en haut ↑</button>
+            </div>
           </div>
         </div>
       </footer>

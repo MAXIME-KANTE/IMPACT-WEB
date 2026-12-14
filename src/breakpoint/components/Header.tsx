@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import logo from '../../assets/images/impact-bde-logo.webp';
 import { CAMPAIGN } from '../data';
 import { scrollToId } from '../lib/motion';
+import { PullTabMenu } from './PullTabMenu';
 
 const LINKS = [
   { id: 'manifeste', label: 'Manifeste' },
@@ -13,20 +14,30 @@ const LINKS = [
 ];
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    const footer = document.getElementById('footer');
+    if (!footer) return;
 
-  const go = (id: string) => {
-    setOpen(false);
-    scrollToId(id);
-  };
+    let previousVisibility: boolean | undefined;
+    const updateFooterVisibility = () => {
+      const bounds = footer.getBoundingClientRect();
+      const isVisible = bounds.top < window.innerHeight && bounds.bottom > 0;
+      if (isVisible !== previousVisibility) {
+        previousVisibility = isVisible;
+        setFooterVisible(isVisible);
+      }
+    };
+
+    updateFooterVisibility();
+    window.addEventListener('scroll', updateFooterVisibility, { passive: true });
+    window.addEventListener('resize', updateFooterVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateFooterVisibility);
+      window.removeEventListener('resize', updateFooterVisibility);
+    };
+  }, []);
 
   return (
     <header className="bp-header">
@@ -51,7 +62,7 @@ export function Header() {
                 href={`#${link.id}`}
                 onClick={(event) => {
                   event.preventDefault();
-                  go(link.id);
+                  scrollToId(link.id);
                 }}
               >
                 {link.label}
@@ -62,53 +73,11 @@ export function Header() {
       </nav>
 
       <div className="bp-header-actions">
-        <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('programme')}>
+        <button type="button" className="bp-btn bp-btn--accent" onClick={() => scrollToId('programme')}>
           Voter
         </button>
-        <button
-          type="button"
-          className="bp-menu-btn"
-          aria-expanded={open}
-          aria-controls="bp-mobile-nav"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
       </div>
-
-      {open && (
-        <div className="bp-mobile-nav" id="bp-mobile-nav">
-          <ul>
-            {LINKS.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    go(link.id);
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href="#programme"
-                onClick={(event) => {
-                  event.preventDefault();
-                  go('programme');
-                }}
-              >
-                Voir le programme
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+      {!footerVisible && <PullTabMenu location="header" />}
     </header>
   );
 }
