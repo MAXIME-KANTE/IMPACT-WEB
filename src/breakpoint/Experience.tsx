@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import logo from '../assets/images/impact-logo.webp';
+import { sound } from './audio/sound';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Manifesto } from './components/Manifesto';
@@ -61,6 +62,9 @@ export function Experience({ started }: ExperienceProps) {
         world.loadEmblem(logo);
         if (!world.introActive) world.showField();
 
+        /* Chaque onde du champ s'entend ; celles du médaillon sont plus discrètes. */
+        world.onShock = (strength, ambient) => sound.pulse(ambient ? 0.35 : Math.min(1, strength));
+
         const seen = new WeakSet<Element>();
         const observer = new IntersectionObserver(
           (entries) => {
@@ -81,9 +85,39 @@ export function Experience({ started }: ExperienceProps) {
         };
         window.addEventListener('click', onClick);
 
+        /* Visite suivante : le son revient au premier geste si le visiteur
+           l'avait choisi (le navigateur exige un clic ou une touche). */
+        const resumeSound = () => {
+          if (!sound.wanted || sound.enabled) return;
+          if (sound.unlock()) {
+            sound.setEnabled(true);
+            sound.startAmbient();
+          }
+        };
+        window.addEventListener('pointerdown', resumeSound, { once: true });
+        window.addEventListener('keydown', resumeSound, { once: true });
+
+        /* La nappe d'ambiance s'ouvre avec la vitesse de défilement. */
+        let lastY = window.scrollY;
+        let energy = 0;
+        let frame = 0;
+        const listen = () => {
+          const y = window.scrollY;
+          const speed = Math.abs(y - lastY);
+          lastY = y;
+          energy += (Math.min(1, speed / 60) - energy) * 0.08;
+          sound.setScrollEnergy(energy);
+          frame = requestAnimationFrame(listen);
+        };
+        frame = requestAnimationFrame(listen);
+
         cleanup = () => {
           observer.disconnect();
           window.removeEventListener('click', onClick);
+          window.removeEventListener('pointerdown', resumeSound);
+          window.removeEventListener('keydown', resumeSound);
+          cancelAnimationFrame(frame);
+          world.onShock = null;
         };
       })
       .catch(() => undefined);

@@ -107,6 +107,8 @@ export class ImpactWorld {
   readonly count: number;
   readonly mobile: boolean;
   introActive = false;
+  /** Appelé à chaque onde de choc (pour le son). */
+  onShock: ((strength: number, ambient: boolean) => void) | null = null;
 
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -431,11 +433,12 @@ export class ImpactWorld {
   }
 
   /** Onde de choc depuis un point de la scène. */
-  shock(origin?: THREE.Vector3Like, strength = 1): void {
+  shock(origin?: THREE.Vector3Like, strength = 1, ambient = false): void {
     const o = origin ?? (this.uniforms.uToField.value > 0.5 ? { x: 0, y: -2.3, z: -9 } : { x: 0, y: 0, z: 0 });
     (this.uniforms.uShockOrigin.value as THREE.Vector3).set(o.x, o.y, o.z);
     this.uniforms.uShockAge.value = 0;
     this.uniforms.uShockStrength.value = strength;
+    this.onShock?.(strength, ambient);
   }
 
   /** Onde au point cliqué : rayon caméra → plan du champ. */
@@ -579,7 +582,7 @@ export class ImpactWorld {
       this.pulseClock += delta;
       if (this.emblemFade.value > 0.5 && !this.introActive && this.pulseClock > 6) {
         this.pulseClock = 0;
-        if ((this.uniforms.uShockAge.value as number) > 2.5) this.shock({ x: 0, y: -2.3, z: -26 }, 0.75);
+        if ((this.uniforms.uShockAge.value as number) > 2.5) this.shock({ x: 0, y: -2.3, z: -26 }, 0.75, true);
       }
     }
 

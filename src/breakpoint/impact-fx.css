@@ -209,3 +209,163 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Écran d'entrée (choix du son) ---------- */
+.bp-ii-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: var(--gutter);
+  text-align: center;
+  background: radial-gradient(60% 55% at 50% 45%, #151515 0%, #0a0a0a 75%);
+  cursor: default;
+}
+
+.bp-impact-intro.is-entered .bp-ii-gate {
+  display: none;
+}
+
+.bp-ii-gate-medal {
+  width: clamp(96px, 16vmin, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(232, 181, 44, 0.85), 0 0 50px rgba(232, 181, 44, 0.35);
+  animation: bp-gate-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes bp-gate-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(232, 181, 44, 0.85), 0 0 40px rgba(232, 181, 44, 0.25); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 3px rgba(232, 181, 44, 1), 0 0 80px rgba(232, 181, 44, 0.5); }
+}
+
+.bp-ii-gate-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.bp-ii-gate-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.bp-ii-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Petit égaliseur animé dans le bouton « avec le son ». */
+.bp-ii-gate-bars,
+.bp-sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.bp-ii-gate-bars i,
+.bp-sound-bars i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: bp-eq 0.9s ease-in-out infinite;
+}
+
+.bp-ii-gate-bars i:nth-child(2),
+.bp-sound-bars i:nth-child(2) { animation-delay: -0.3s; }
+.bp-ii-gate-bars i:nth-child(3),
+.bp-sound-bars i:nth-child(3) { animation-delay: -0.6s; }
+.bp-ii-gate-bars i:nth-child(4),
+.bp-sound-bars i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes bp-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- Bouton son de l'en-tête ---------- */
+.bp-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--hair-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.bp-sound-btn:hover,
+.bp-sound-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bp-sound-btn[aria-pressed='false'] .bp-sound-bars i {
+  animation: none;
+  transform: scaleY(0.25);
+}
+
+@media (max-width: 767px) {
+  .bp-sound-btn .bp-sound-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .bp-sound-btn {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-ii-gate-medal,
+  .bp-ii-gate-bars i,
+  .bp-sound-bars i {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .bp-hide-sm {
+    display: none;
+  }
+}
+
+/* Le bouton principal de l'écran d'entrée reste doré même avec le focus clavier. */
+.bp-ii-gate .bp-btn--accent:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}

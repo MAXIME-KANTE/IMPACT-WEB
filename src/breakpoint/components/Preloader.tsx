@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import logo from '../../assets/images/impact-logo.webp';
 import { CAMPAIGN } from '../data';
 import { gsap, prefersReducedMotion } from '../lib/motion';
+import { sound } from '../audio/sound';
 
 interface PreloaderProps {
   onTransitionStart: () => void;
@@ -36,6 +37,15 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLSpanElement>(null);
+  const chooseRef = useRef<((withSound: boolean) => void) | null>(null);
+
+  /* Le choix du son se fait dans un clic : c'est ce geste qui autorise
+     le navigateur à jouer l'audio. */
+  const enter = (withSound: boolean) => {
+    if (withSound) sound.unlock();
+    sound.setEnabled(withSound && sound.available);
+    chooseRef.current?.(withSound);
+  };
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -74,12 +84,16 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
 
     /* Sans WebGL : le logo et le mot apparaissent, puis le site. */
     const fallback = () => {
-      root.classList.add('is-fallback');
+      root.classList.add('is-fallback', 'is-entered');
       timeline = gsap.timeline({ onComplete: finish });
       timeline.fromTo(q('.bp-ii-fallback'), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
       timeline.call(begin, [], 1.3);
       timeline.to(root, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 1.3);
     };
+
+    const choice = new Promise<boolean>((resolve) => {
+      chooseRef.current = resolve;
+    });
 
     const run = async () => {
       const [{ getWorld }] = await Promise.all([import('../three/world'), fontsReady()]);
@@ -100,18 +114,41 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
 
       const shapes = WORDS.map((word) => world.wordPositions(word));
 
-      timeline = gsap.timeline({ onComplete: finish });
+      /* On attend que le visiteur entre (avec ou sans le son). */
+      await choice;
+      if (cancelled) return;
+      gsap.to(q('.bp-ii-gate'), {
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.45,
+        ease: 'power2.in',
+        onComplete: () => root.classList.add('is-entered'),
+      });
+
+      timeline = gsap.timeline({ onComplete: finish, delay: 0.35 });
 
       /* 1. Les mots se forment, explosent, se reforment. */
-      timeline.call(() => world.morphTo(shapes[0], { duration: 1.25, burst: 1.4 }), [], 0.25);
-      timeline.call(() => world.morphTo(shapes[1], { duration: 0.95, burst: 3 }), [], 1.75);
-      timeline.call(() => world.morphTo(shapes[2], { duration: 0.72, burst: 4.5 }), [], 2.9);
+      timeline.call(() => {
+        world.morphTo(shapes[0], { duration: 1.25, burst: 1.4 });
+        sound.whoosh(1.25, 0.7);
+      }, [], 0.25);
+      timeline.call(() => {
+        world.morphTo(shapes[1], { duration: 0.95, burst: 3 });
+        sound.burst(0.6);
+        sound.whoosh(0.95, 0.9);
+      }, [], 1.75);
+      timeline.call(() => {
+        world.morphTo(shapes[2], { duration: 0.72, burst: 4.5 });
+        sound.burst(0.85);
+        sound.whoosh(0.72, 1.15);
+      }, [], 2.9);
 
       /* 2. IMPACT frappe : onde de choc, secousse, flash. */
       timeline.call(
         () => {
           world.shock({ x: 0, y: 0, z: 0 }, 1.25);
           world.quake(1.3);
+          sound.impact();
           root.classList.add('is-hit');
         },
         [],
@@ -131,6 +168,8 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       timeline.call(
         () => {
           world.morphTo(ring, { duration: 0.9, burst: 2.6 });
+          sound.burst(0.5);
+          sound.shimmer();
           if (liveRef.current) liveRef.current.textContent = `IMPACT. ${CAMPAIGN.slogan}`;
         },
         [],
@@ -142,7 +181,11 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
         { opacity: 1, scale: 1, rotationY: 0, duration: 1.15, ease: 'back.out(1.4)', immediateRender: false },
         EMBLEM_AT + 0.25,
       );
-      timeline.call(() => world.shock({ x: 0, y: 0, z: 0 }, 0.9), [], EMBLEM_AT + 1.1);
+      timeline.call(() => {
+        world.shock({ x: 0, y: 0, z: 0 }, 0.9);
+        sound.pulse(1);
+      }, [], EMBLEM_AT + 1.1);
+      timeline.call(() => sound.ting(), [], EMBLEM_AT + 1.3);
       timeline.fromTo(
         q('.bp-ii-shine'),
         { xPercent: -160 },
@@ -163,6 +206,8 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
         () => {
           begin();
           world.morphTo('field', { duration: 1.8, burst: 1.6 });
+          sound.whoosh(1.8, 1);
+          sound.startAmbient();
           world.setCamera('field', 1.8);
           world.fadeTo(0.9, 1.8);
           root.classList.add('is-leaving');
@@ -203,7 +248,8 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
     });
 
     /* Un clic ou une touche passe directement à la plongée. */
-    const hurry = () => {
+    const hurry = (event: Event) => {
+      if ((event.target as HTMLElement | null)?.closest?.('.bp-ii-gate')) return;
       if (!timeline || started || finished) return;
       if (timeline.labels.out !== undefined) timeline.seek('out', false);
     };
@@ -235,6 +281,23 @@ export function Preloader({ onTransitionStart, onDone }: PreloaderProps) {
       <div className="bp-ii-fallback" aria-hidden="true">
         <img className="bp-ii-medal bp-ii-medal--small" src={logo} alt="" draggable={false} />
         <span className="bp-ii-word">IMPACT</span>
+      </div>
+
+      <div className="bp-ii-gate" role="dialog" aria-label="Entrer sur le site IMPACT">
+        <img className="bp-ii-gate-medal" src={logo} alt="Logo IMPACT" draggable={false} />
+        <p className="bp-ii-gate-title">IMPACT</p>
+        <p className="bp-ii-gate-hint">Expérience immersive · le son est recommandé</p>
+        <div className="bp-ii-gate-actions">
+          <button type="button" className="bp-btn bp-btn--accent" onClick={() => enter(true)} autoFocus>
+            <span className="bp-ii-gate-bars" aria-hidden="true">
+              <i /><i /><i /><i />
+            </span>
+            Entrer avec le son
+          </button>
+          <button type="button" className="bp-btn" onClick={() => enter(false)}>
+            Entrer sans le son
+          </button>
+        </div>
       </div>
 
       <div className="bp-ii-flash" aria-hidden="true" />

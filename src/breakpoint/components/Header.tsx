@@ -2,6 +2,28 @@ import { useEffect, useState } from 'react';
 import logo from '../../assets/images/impact-logo.webp';
 import { CAMPAIGN } from '../data';
 import { scrollToId } from '../lib/motion';
+import { sound } from '../audio/sound';
+
+/* Couper / remettre le son à tout moment. */
+function SoundToggle() {
+  const [on, setOn] = useState(sound.enabled);
+  useEffect(() => sound.subscribe(setOn), []);
+  if (!sound.available) return null;
+  return (
+    <button
+      type="button"
+      className="bp-sound-btn"
+      aria-pressed={on}
+      aria-label={on ? 'Couper le son' : 'Activer le son'}
+      onClick={() => sound.toggle()}
+    >
+      <span className="bp-sound-bars" aria-hidden="true">
+        <i /><i /><i /><i />
+      </span>
+      <span className="bp-sound-label">{on ? 'Son' : 'Muet'}</span>
+    </button>
+  );
+}
 
 const LINKS = [
   { id: 'manifeste', label: 'Manifeste' },
@@ -63,8 +85,11 @@ export function Header() {
       </nav>
 
       <div className="bp-header-actions">
+        <SoundToggle />
         <button type="button" className="bp-btn bp-btn--accent" onClick={() => go('faq')}>
-          Comment voter
+          <span>
+            <span className="bp-hide-sm">Comment </span>voter
+          </span>
         </button>
         <button
           type="button"
