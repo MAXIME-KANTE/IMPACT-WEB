@@ -2313,8 +2313,8 @@ body.bp-locked {
 .bp-preloader-badge {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(84px, 7.5vw, 104px);
-  height: clamp(84px, 7.5vw, 104px);
+  width: clamp(118px, 10.5vw, 148px);
+  height: clamp(118px, 10.5vw, 148px);
   will-change: transform;
 }
 
@@ -2395,13 +2395,13 @@ body.bp-locked {
   }
 
   .bp-preloader-badge {
-    width: clamp(78px, 21vw, 92px);
-    height: clamp(78px, 21vw, 92px);
+    width: clamp(104px, 27vw, 124px);
+    height: clamp(104px, 27vw, 124px);
   }
 
   .bp-preloader-lockup-copy {
     width: max-content;
-    max-width: calc(100vw - 112px);
+    max-width: calc(100vw - 150px);
   }
 
   .bp-preloader-impact {
