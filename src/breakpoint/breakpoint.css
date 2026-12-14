@@ -89,13 +89,6 @@ body.bp-locked {
   margin: 0;
 }
 
-.bp-kicker::before {
-  content: '';
-  width: 26px;
-  height: 1px;
-  background: currentColor;
-}
-
 .bp-kicker--light {
   color: rgba(250, 248, 245, 0.72);
 }
@@ -546,13 +539,6 @@ body.bp-locked {
   color: var(--accent);
 }
 
-.bp-hero-eyebrow::before {
-  content: '';
-  width: 26px;
-  height: 1px;
-  background: currentColor;
-}
-
 .bp-hero-title {
   margin: 18px 0 0;
   font-family: var(--font-display);
@@ -655,20 +641,6 @@ body.bp-locked {
   color: rgba(250, 248, 245, 0.55);
 }
 
-.bp-hero-scroll {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 26px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(250, 248, 245, 0.6);
-}
-
 /* Alignement vertical du bloc éditorial sur desktop. */
 @media (min-width: 768px) {
   .bp-hero {
@@ -722,10 +694,6 @@ body.bp-locked {
     bottom: 14px;
     right: var(--gutter);
     max-width: 62vw;
-  }
-
-  .bp-hero-scroll {
-    display: none;
   }
 }
 
@@ -1112,57 +1080,6 @@ body.bp-locked {
 .bp-board-card-link:hover .bp-pole-profile-action span,
 .bp-board-card-link:focus-visible .bp-pole-profile-action span {
   transform: translate(3px, -3px);
-}
-
-.bp-poles-bar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: var(--max);
-  margin: 26px auto 0;
-  padding-inline: var(--gutter);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-}
-
-.bp-poles-progress {
-  flex: 1;
-  height: 1px;
-  background: rgba(20, 20, 20, 0.18);
-  transform-origin: left center;
-}
-
-.bp-poles-progress span {
-  display: block;
-  height: 100%;
-  background: var(--charcoal);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-.bp-poles-arrow {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--charcoal);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.bp-poles-arrow:hover,
-.bp-poles-arrow:focus-visible,
-.bp-poles-arrow:active {
-  border-color: var(--charcoal);
-  background: var(--charcoal);
-  color: var(--paper);
 }
 
 .bp-pole-media img:hover,
@@ -2903,10 +2820,6 @@ body.bp-locked {
     /* Plus de carte « active » en pile statique : le voile de mise en
        avant resterait sur 5 des 6 cartes et rendrait le texte illisible. */
     .bp-board-card::after {
-      display: none;
-    }
-
-    .bp-poles-arrow {
       display: none;
     }
   }

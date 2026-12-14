@@ -94,7 +94,7 @@ export function ScrollStatement({ text, label }: ScrollStatementProps) {
       <div className={styles.sticky}>
         <div className={styles.topline} aria-hidden="true">
           <span>IMPACT · BDE SUPDECO</span>
-          <span>FAIRE DÉFILER POUR DÉCOUVRIR</span>
+          <span>IMPACT 2026-2027</span>
         </div>
         <h2 className={styles.heading} aria-label={text}>
           <span ref={trackRef} className={styles.track} aria-hidden="true">

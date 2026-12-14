@@ -27,7 +27,7 @@ export const CAMPAIGN = {
   name: 'IMPACT',
   cycle: 'BDE Supdeco 2026-2027',
   slogan: 'Ensemble, écrivons une nouvelle page.',
-  date: 'Élections — 12 février 2026',
+  date: 'Élections · 12 février 2026',
   city: 'Campus de Thiès',
 } as const;
 

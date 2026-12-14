@@ -73,7 +73,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
       },
     ],
     highlight: {
-      title: 'SUPDECO English Club — Présidence',
+      title: 'SUPDECO English Club · Présidence',
       description:
         "En tant que présidente du Club Anglais (« Speak to connect, learn to lead »), Oumou Koulsoumy Diallo impulse une dynamique d'échange, d'expression et de leadership au sein de la communauté étudiante.",
       image: englishClubLogo,
@@ -84,7 +84,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     eyebrow: 'Fiche profil · Équipe & partenaires',
     tags: ['Direction de la communication', 'Conseiller & coach en art oratoire', 'L2 Informatique'],
     presentation: [
-      "À la croisée de la communication stratégique, de l'éloquence et du numérique, Mouhamed Ndiaye dirige le pôle communication du parti avec rigueur et créativité. Également PDG et fondateur d'Expression — partenaire officiel du parti —, il met son leadership entrepreneurial et sa maîtrise de l'expression publique au service du collectif.",
+      "À la croisée de la communication stratégique, de l'éloquence et du numérique, Mouhamed Ndiaye dirige le pôle communication du parti avec rigueur et créativité. Également PDG et fondateur d'Expression, partenaire officiel du parti, il met son leadership entrepreneurial et sa maîtrise de l'expression publique au service du collectif.",
       "Orateur reconnu, il intervient comme conseiller et coach en art oratoire pour structurer les discours et renforcer la force de conviction. Son parcours en Licence 2 (L2) Informatique complète ce profil en alliant culture technique et communication moderne.",
     ],
     contributionsTitle: "Rôles et domaines d'expertise",
@@ -122,8 +122,8 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
     alias: 'Alias « ALKHAMDOULILAH »',
     tags: ['L2 Informatique', 'Développement Web & Apps', 'Art oratoire', 'Professeur de philosophie'],
     presentation: [
-      "Profil résolument polyvalent, Abdou Rahmane — connu sous l'alias ALKHAMDOULILAH — est membre de l'équipe de communication du parti et président d'ASI (Alkhamdoulilah Service Informatique). Étudiant en Licence 2 (L2) Informatique, il conçoit des applications et des sites web tout en apportant une solide maîtrise de l'art oratoire.",
-      "Ancien membre du BDE et figure éminente du Club Informatique — où il a contribué à l'organisation de nombreux événements —, il se distingue également par sa passion pour la philosophie, discipline qu'il enseigne à des élèves de Terminale.",
+      "Profil résolument polyvalent, Abdou Rahmane, connu sous l'alias ALKHAMDOULILAH, est membre de l'équipe de communication du parti et président d'ASI (Alkhamdoulilah Service Informatique). Étudiant en Licence 2 (L2) Informatique, il conçoit des applications et des sites web tout en apportant une solide maîtrise de l'art oratoire.",
+      "Ancien membre du BDE et figure éminente du Club Informatique, où il a contribué à l'organisation de nombreux événements, il se distingue également par sa passion pour la philosophie, discipline qu'il enseigne à des élèves de Terminale.",
     ],
     contributionsTitle: 'Rôles, engagements et expertise',
     contributions: [
@@ -132,7 +132,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
         detail: "Membre actif de l'équipe de communication du parti.",
       },
       {
-        area: 'ASI — Direction',
+        area: 'ASI · Direction',
         detail: "Président d'ASI (Alkhamdoulilah Service Informatique), structure dédiée aux services informatiques.",
       },
       {
@@ -152,11 +152,11 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
       },
     ],
     highlight: {
-      title: 'ASI — Alkhamdoulilah Service Informatique',
+      title: 'ASI · Alkhamdoulilah Service Informatique',
       description:
         "Présidée par Abdou Rahmane, ASI (Alkhamdoulilah Service Informatique) incarne son engagement dans le secteur des services informatiques et du développement numérique.",
       image: asiLogo,
-      imageAlt: 'Logo d’ASI — Alkhamdoulilah Service Informatique',
+      imageAlt: 'Logo d’ASI · Alkhamdoulilah Service Informatique',
     },
   },
   'mdeye-wathe': {

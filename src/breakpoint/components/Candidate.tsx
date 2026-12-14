@@ -78,7 +78,7 @@ export function Candidate() {
         <p className="bp-kicker">Le candidat</p>
         <h2 className="bp-candidate-caption-name">Ibrahima KA</h2>
         <p className="bp-candidate-caption-role">
-          Candidat de la liste IMPACT — {CAMPAIGN.cycle}
+          Candidat de la liste IMPACT · {CAMPAIGN.cycle}
         </p>
       </div>
     </section>

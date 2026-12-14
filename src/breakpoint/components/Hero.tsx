@@ -48,7 +48,7 @@ export function Hero({ started }: HeroProps) {
           );
         }
         gsap.fromTo(
-          ['.bp-hero-inner', '.bp-hero-id', '.bp-hero-scroll'],
+          ['.bp-hero-inner', '.bp-hero-id'],
           { y: 0, opacity: 1 },
           {
             y: -46,
@@ -102,11 +102,6 @@ export function Hero({ started }: HeroProps) {
         duration: 0.8,
         ease: 'power2.out',
       }, 0.7);
-      intro.from('.bp-hero-scroll', {
-        opacity: 0,
-        duration: 0.8,
-      }, 0.95);
-
       /* Première interaction de défilement : l'entrée saute à son état
          final pour laisser le scrub seul maître des propriétés animées
          (évite tout duel de rendu pendant la seconde ouvrable). */
@@ -166,7 +161,6 @@ export function Hero({ started }: HeroProps) {
         <span>Candidat de la liste IMPACT</span>
       </div>
 
-      <span className="bp-hero-scroll">Défiler ↓</span>
     </section>
   );
 }

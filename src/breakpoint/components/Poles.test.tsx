@@ -91,8 +91,8 @@ describe('IMPACT bureau carousel', () => {
     });
 
     expect(screen.getByText(/Responsable des relations extérieures/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Membre précédent' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Membre suivant' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Membre précédent' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Membre suivant' })).not.toBeInTheDocument();
   });
 
   it('opens the selected member profile from its bureau card', () => {

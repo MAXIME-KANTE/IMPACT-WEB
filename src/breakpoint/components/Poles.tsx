@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { MouseEvent, UIEvent } from 'react';
 import { BOARD_MEMBERS } from '../data';
-import { DESKTOP, gsap, prefersReducedMotion, ScrollTrigger, scrollToY, unpin } from '../lib/motion';
+import { DESKTOP, gsap, prefersReducedMotion, ScrollTrigger, unpin } from '../lib/motion';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
 interface PolesProps {
@@ -13,8 +13,6 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
   const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const counterRef = useRef<HTMLSpanElement>(null);
 
   const isDesktop = useMediaQuery(DESKTOP);
   const setActiveRef = useRef<((index: number) => void) | null>(null);
@@ -31,9 +29,6 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
     /* Carte mise en avant : pilotée par la progression du scroll vertical. */
     const setActive = (index: number) => {
       cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
-      const label = String(index + 1).padStart(2, '0');
-      const counter = counterRef.current;
-      if (counter && counter.textContent !== label) counter.textContent = label;
     };
     setActiveRef.current = setActive;
 
@@ -71,9 +66,6 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
         pinSpacing: true,
         onUpdate: (self) => {
           setActive(Math.round(self.progress * (cards.length - 1)));
-          if (barRef.current) {
-            barRef.current.style.transform = `scaleX(${Math.max(0.04, self.progress)})`;
-          }
         },
       },
     });
@@ -87,7 +79,6 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
       unpin(pinned);
       gsap.set(track, { clearProps: 'transform' });
       cards.forEach((card) => card.classList.remove('is-active'));
-      if (barRef.current) barRef.current.style.transform = 'scaleX(0)';
       setActiveRef.current = null;
     };
   }, [isDesktop]);
@@ -97,37 +88,7 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
     const element = event.currentTarget;
     const max = element.scrollWidth - element.clientWidth;
     const progress = max > 0 ? element.scrollLeft / max : 0;
-    if (barRef.current) {
-      barRef.current.style.transform = `scaleX(${Math.max(0.04, progress)})`;
-    }
-    if (counterRef.current) {
-      const index = Math.round(progress * (BOARD_MEMBERS.length - 1));
-      counterRef.current.textContent = String(index + 1).padStart(2, '0');
-      setActiveRef.current?.(index);
-    }
-  };
-
-  const navigateCards = (direction: -1 | 1) => {
-    const trigger = ScrollTrigger.getById('bp-board-horizontal');
-    const currentIndex = Number(counterRef.current?.textContent ?? '01') - 1;
-    const nextIndex = Math.max(0, Math.min(BOARD_MEMBERS.length - 1, currentIndex + direction));
-
-    /* Le rail est piloté par le scroll : les flèches déplacent le scroll,
-       via Lenis quand il est actif (sinon le natif se bat avec lui). */
-    if (trigger) {
-      const progress = nextIndex / (BOARD_MEMBERS.length - 1);
-      scrollToY(trigger.start + progress * (trigger.end - trigger.start));
-      return;
-    }
-
-    const viewport = viewportRef.current;
-    const card = trackRef.current?.children[nextIndex] as HTMLElement | undefined;
-    if (viewport && card) {
-      viewport.scrollTo({
-        left: card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2,
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      });
-    }
+    setActiveRef.current?.(Math.round(progress * (BOARD_MEMBERS.length - 1)));
   };
 
   return (
@@ -143,8 +104,7 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
             </h2>
           </div>
           <p className="bp-lede">
-            Découvrez les membres qui portent le projet IMPACT au quotidien. Le défilement
-            vertical fait glisser le bureau, de 01 à {String(BOARD_MEMBERS.length).padStart(2, '0')}.
+            Découvrez les membres qui portent le projet IMPACT au quotidien.
           </p>
         </div>
       </div>
@@ -195,29 +155,6 @@ export function Poles({ onOpenMemberProfile }: PolesProps) {
           </div>
         </div>
 
-        <div className="bp-poles-bar">
-          <button
-            type="button"
-            className="bp-poles-arrow"
-            aria-label="Membre précédent"
-            onClick={() => navigateCards(-1)}
-          >
-            ←
-          </button>
-          <span ref={counterRef}>01</span>
-          <span className="bp-poles-progress">
-            <span ref={barRef} />
-          </span>
-          <span>{String(BOARD_MEMBERS.length).padStart(2, '0')}</span>
-          <button
-            type="button"
-            className="bp-poles-arrow"
-            aria-label="Membre suivant"
-            onClick={() => navigateCards(1)}
-          >
-            →
-          </button>
-        </div>
       </div>
     </section>
   );

@@ -325,7 +325,7 @@ export function FinalCta() {
               <a href="https://tiktok.com" target="_blank" rel="noreferrer noopener">TikTok</a>
             </div>
             <div className="bp-footer-bottom">
-              <span>© 2026–2027 Liste IMPACT — BDE SUPDECO</span>
+              <span>© 2026-2027 Liste IMPACT · BDE SUPDECO</span>
               <span>Mentions légales · Campagne étudiante</span>
               <button type="button" onClick={() => scrollToId('top', 0)}>Retour en haut ↑</button>
             </div>
