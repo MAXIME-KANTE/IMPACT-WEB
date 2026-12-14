@@ -396,3 +396,49 @@ body {
     height: 44px;
   }
 }
+
+/* ==========================================================================
+   Accents des majuscules (À, É, Ô…) : en Anton ils dépassent nettement
+   au-dessus des lettres. Chaque titre garde donc une réserve en haut, un
+   interligne suffisant entre ses lignes, et un vrai espace sous le petit
+   intitulé (kicker) qui le précède.
+   ========================================================================== */
+.bp-kicker + .bp-h1,
+.bp-kicker + .bp-h2,
+.bp-kicker + .bp-display,
+.bp-kicker + h1,
+.bp-kicker + h2 {
+  margin-top: clamp(14px, 1.6vw, 24px);
+}
+
+.bp-h1,
+.bp-h2,
+.bp-display {
+  padding-top: 0.12em;
+  line-height: 1.1;
+}
+
+.bp-hero-title {
+  line-height: 1.04;
+}
+
+.bp-hero-title .bp-line {
+  /* Le masque de révélation ne doit pas couper l'accent du « É ». */
+  padding-top: 0.16em;
+  margin-top: -0.1em;
+}
+
+.bp-depth-title,
+.bp-depth-title > span,
+.bp-pole-title,
+.bp-calendar-title {
+  padding-top: 0.1em;
+  line-height: 1.14;
+}
+
+/* Titres du programme : souvent sur 3 lignes avec É, È, Ê. */
+.bp-program-panel h2,
+.bp-program-stack-card h2 {
+  padding-top: 0.1em;
+  line-height: 1.16;
+}

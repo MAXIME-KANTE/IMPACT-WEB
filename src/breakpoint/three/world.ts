@@ -302,7 +302,7 @@ export class ImpactWorld {
   ringPositions(radiusPx: number): Float32Array {
     const distance = 10;
     const visibleHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const radius = (radiusPx / Math.max(window.innerHeight, 1)) * visibleHeight;
+    const radius = (radiusPx / Math.max(this.canvas.clientHeight || window.innerHeight, 1)) * visibleHeight;
     const positions = new Float32Array(this.count * 3);
     const ringShare = Math.floor(this.count * 0.82);
     for (let i = 0; i < this.count; i += 1) {
@@ -494,6 +494,7 @@ export class ImpactWorld {
   attach(container: HTMLElement, front: boolean): void {
     if (this.canvas.parentElement !== container) container.prepend(this.canvas);
     this.canvas.classList.toggle('is-front', front);
+    this.resize();
   }
 
   /* ---------- Boucle ---------- */
@@ -512,9 +513,11 @@ export class ImpactWorld {
     else this.start();
   };
 
+  /* La toile prend exactement la zone visible (sans la barre de défilement) :
+     son centre coïncide au pixel près avec celui des éléments HTML de l'intro. */
   private resize = () => {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    const width = this.canvas.clientWidth || document.documentElement.clientWidth || window.innerWidth;
+    const height = this.canvas.clientHeight || document.documentElement.clientHeight || window.innerHeight;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / Math.max(height, 1);
     this.camera.updateProjectionMatrix();
@@ -544,8 +547,11 @@ export class ImpactWorld {
     this.scroll.current += (this.scroll.target - this.scroll.current) * 0.08;
     this.uniforms.uScroll.value = this.scroll.current;
 
-    this.pointer.sx += (this.pointer.x - this.pointer.sx) * 0.05;
-    this.pointer.sy += (this.pointer.y - this.pointer.sy) * 0.05;
+    /* Pendant l'intro la caméra reste parfaitement centrée sur le logo. */
+    const px = this.introActive ? 0 : this.pointer.x;
+    const py = this.introActive ? 0 : this.pointer.y;
+    this.pointer.sx += (px - this.pointer.sx) * 0.05;
+    this.pointer.sy += (py - this.pointer.sy) * 0.05;
 
     this.camera.position.set(
       this.cameraPos.x + this.pointer.sx * 0.45 + this.shake.x,
