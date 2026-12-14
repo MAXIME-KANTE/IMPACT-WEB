@@ -118,7 +118,7 @@
 }
 
 .bp-ii-logo {
-  width: clamp(64px, 9vmin, 96px);
+  width: clamp(80px, 12vmin, 124px);
   height: auto;
 }
 

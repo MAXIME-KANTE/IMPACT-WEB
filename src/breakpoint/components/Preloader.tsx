@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import logo from '../../assets/images/impact-logo-line.webp';
+import logo from '../../assets/images/impact-logo.webp';
 import { CAMPAIGN } from '../data';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 

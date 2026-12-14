@@ -377,3 +377,10 @@ body {
 .bp-footer {
   background: #050505;
 }
+
+/* Logo IMPACT : médaillon blanc parfaitement rond, lisible sur la nuit. */
+.bp-brand-logo,
+.bp-ii-logo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(232, 181, 44, 0.35), 0 6px 24px rgba(0, 0, 0, 0.45);
+}
