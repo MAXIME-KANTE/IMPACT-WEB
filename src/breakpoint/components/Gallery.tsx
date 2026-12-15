@@ -133,10 +133,16 @@ export function Gallery() {
 
         <div className="bp-gallery-stage" ref={stageRef}>
           <div className="bp-gallery-mosaic" ref={mosaicRef}>
-            {GALLERY.map((item) => (
-              <figure className="bp-gallery-tile" key={item.id}>
-                <img src={item.image} alt={`${item.title} — ${item.caption}`} loading="lazy" />
-                <span>{item.title}</span>
+            {GALLERY.map((item, index) => (
+              <figure
+                className={index === 0 ? 'bp-gallery-tile bp-gallery-tile--featured' : 'bp-gallery-tile'}
+                key={item.id}
+              >
+                <img
+                  src={item.image}
+                  alt={`Portrait ${index + 1} d’un membre du bureau IMPACT`}
+                  loading="lazy"
+                />
               </figure>
             ))}
           </div>

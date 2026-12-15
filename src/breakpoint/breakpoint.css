@@ -1526,22 +1526,18 @@ body.bp-locked {
   will-change: transform, opacity;
 }
 
+.bp-gallery-tile--featured,
+.bp-gallery-tile.bp-gallery-tile--featured {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
 .bp-gallery-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 20%;
   will-change: transform;
-}
-
-.bp-gallery-tile span {
-  position: absolute;
-  inset: auto 8px 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--paper);
-  text-shadow: 0 1px 6px rgba(20, 20, 20, 0.85);
 }
 
 /* Desktop : scène épinglée par ScrollTrigger, mosaïque 4 × 3 qui zoome au scroll. */
