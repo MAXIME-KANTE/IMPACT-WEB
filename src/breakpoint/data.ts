@@ -156,34 +156,6 @@ export const POLES: Pole[] = [
   },
 ];
 
-export interface FaqItem {
-  q: string;
-  a: string;
-}
-
-export const FAQ: FaqItem[] = [
-  {
-    q: 'Comment voter le 12 février ?',
-    a: 'Le scrutin se tient en ligne depuis ton espace étudiant, de 8 h à 20 h. Un lien te sera envoyé par mail la veille. Tu peux aussi voter sur les stands du hall principal avec ta carte étudiante.',
-  },
-  {
-    q: 'Combien coûte le WEI ?',
-    a: 'Le WEI est annoncé à 35 000 FCFA tout compris : transport, hébergement, repas et activités. Le Pass VIP inclut une réduction de 5 000 FCFA.',
-  },
-  {
-    q: 'Où trouver les stands de campagne ?',
-    a: 'Du lundi au vendredi, de 10 h à 16 h, dans le hall principal et devant la bibliothèque. Les mercredis, l’équipe tient une permanence ouverte à tous.',
-  },
-  {
-    q: 'Les soirées sont-elles accessibles à tous ?',
-    a: 'Oui. Chaque soirée prévoit une jauge étudiante à tarif réduit et un créneau sans alcool. Les étudiants de première année ont une entrée prioritaire.',
-  },
-  {
-    q: 'Comment rejoindre l’équipe ?',
-    a: 'Deux postes sont ouverts : ressources humaines et événements. Écris-nous via le formulaire ou passe au stand, nous répondons en 48 h.',
-  },
-];
-
 export interface Sms {
   id: string;
   from: string;

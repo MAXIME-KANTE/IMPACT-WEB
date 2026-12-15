@@ -6,7 +6,6 @@ import { Partners } from './components/Partners';
 import { Candidate } from './components/Candidate';
 import { Poles } from './components/Poles';
 import { Passes } from './components/Passes';
-import { Faq } from './components/Faq';
 import { SmsWall } from './components/SmsWall';
 import { Calendar } from './components/Calendar';
 import { Gallery } from './components/Gallery';
@@ -60,7 +59,6 @@ export function Experience({ started, onOpenMemberProfile }: ExperienceProps) {
         <Candidate />
         <Poles onOpenMemberProfile={onOpenMemberProfile} />
         <Passes />
-        <Faq />
         <SmsWall />
         <Calendar />
         <Gallery />
