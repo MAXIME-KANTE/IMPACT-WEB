@@ -206,13 +206,13 @@ export interface CalendarItem {
 
 export const CALENDAR: CalendarItem[] = [
   {
-    date: '03',
-    day: 'Mardi · Fév.',
+    date: '15',
+    day: 'Mardi · Déc.',
     title: 'Prise de contact officielle de la tendance IMPACT avec les étudiants du campus',
   },
   {
-    date: '05',
-    day: 'Jeudi · Fév.',
+    date: '17',
+    day: 'Jeudi · Déc.',
     title: 'Grande surprise avec tous les étudiants du campus',
     place: 'Avec notre partenaire Ndawi Sénégal',
     partnerLogo: ndawiSenegalLogo,
