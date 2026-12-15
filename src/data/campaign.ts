@@ -225,7 +225,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       '« Enfin une liste qui explique ses choix et qui vient chercher l\u2019avis des étudiants avant de décider. C\u2019est exactement ce qu\u2019on attend d\u2019un BDE. »',
     author: 'Aminata S.',
-    role: 'L2 Marketing · Déléguée de promo',
+    role: 'L2 Finances · Déléguée de promo',
     initials: 'AS'
   },
   {

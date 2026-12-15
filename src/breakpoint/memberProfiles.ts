@@ -161,10 +161,10 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
   },
   'mdeye-wathe': {
     eyebrow: 'Fiche profil · Équipe de coordination',
-    tags: ['Équipe de coordination', 'Coordination du parti', 'L2 Gestion'],
+    tags: ['Équipe de coordination', 'Coordination du parti', 'L2 Transports et Logistique'],
     presentation: [
-      "Membre active de l'équipe de coordination, Mdeye Wathe occupe la fonction de chargée de la coordination au niveau du parti. Par son sens de l'organisation et sa rigueur, elle contribue à la fluidité des actions et à la bonne articulation des initiatives portées par le collectif.",
-      "Étudiante en Licence 2 (L2) Gestion, elle s'appuie sur une formation axée sur le management et l'organisation pour accompagner le suivi opérationnel des projets et renforcer l'efficacité de la coordination interne.",
+      "Membre active de l'équipe de coordination, Ndeye Wathie occupe la fonction de chargée de la coordination au niveau du parti. Par son sens de l'organisation et sa rigueur, elle contribue à la fluidité des actions et à la bonne articulation des initiatives portées par le collectif.",
+      "Étudiante en Licence 2 (L2) Transports et Logistique, elle s'appuie sur une formation axée sur la logistique et l'organisation pour accompagner le suivi opérationnel des projets et renforcer l'efficacité de la coordination interne.",
     ],
     contributionsTitle: 'Rôles et parcours',
     contributions: [
@@ -180,7 +180,7 @@ export const MEMBER_PROFILES: Record<string, MemberProfileDetails> = {
       {
         area: 'Parcours Académique',
         detail:
-          "Étudiante en Licence 2 (L2) Gestion, apportant méthode, sens de l'organisation et compétences en gestion.",
+          "Étudiante en Licence 2 (L2) Transports et Logistique, apportant méthode, sens de l'organisation et rigueur opérationnelle.",
       },
     ],
   },

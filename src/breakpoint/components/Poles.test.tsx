@@ -42,7 +42,7 @@ const members: Array<{ name: string; role: string; image?: string; initials?: st
     image: 'abdoul-rakhmane.webp',
   },
   {
-    name: 'Mdeye Wathe',
+    name: 'Ndeye Wathie',
     role: "Chargée de la Coordination · Membre de l'Équipe de Coordination",
     image: 'mdeye-wathe.webp',
   },

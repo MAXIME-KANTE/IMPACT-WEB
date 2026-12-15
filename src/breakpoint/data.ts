@@ -89,7 +89,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
   },
   {
     id: 'mdeye-wathe',
-    name: 'Mdeye Wathe',
+    name: 'Ndeye Wathie',
     role: "Chargée de la Coordination · Membre de l'Équipe de Coordination",
     image: boardMdeyePortrait,
   },
@@ -177,7 +177,7 @@ export interface Sms {
 export const SMS_WALL: Sms[] = [
   {
     id: 's1',
-    from: 'Aminata S. · L2 Marketing',
+    from: 'Aminata S. · L2 Finances',
     text: 'Enfin une liste qui explique ses choix avant de décider. Ça change tout.',
     tone: 'sand',
   },
