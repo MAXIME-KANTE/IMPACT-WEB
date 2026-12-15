@@ -1491,7 +1491,7 @@ body.bp-locked {
 }
 
 /* ==========================================================================
-   11 — Galerie pilotée par le scroll (aucune interaction manuelle)
+   11 — Galerie : carrousel automatique (toutes les 3 secondes)
    ========================================================================== */
 .bp-gallery {
   position: relative;
@@ -1499,82 +1499,107 @@ body.bp-locked {
   overflow: clip;
 }
 
-/* Mobile : la mosaïque coule dans la page, chaque tuile est grande et lisible. */
+.bp-gallery-carousel {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Cadre vertical unique : toutes les photos ont le même format. */
 .bp-gallery-stage {
   position: relative;
-  margin-top: 26px;
+  height: clamp(320px, 56svh, 540px);
+  aspect-ratio: 2 / 3;
+  max-width: 100%;
   border: 1px solid var(--line-soft);
-  background: #ded7c9;
-  overflow: clip;
+  background: #f4f4f1;
+  overflow: hidden;
 }
 
-.bp-gallery-mosaic {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 8px;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.bp-gallery-tile {
-  position: relative;
+.bp-gallery-slide {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  aspect-ratio: 4 / 5;
-  overflow: clip;
-  background: var(--charcoal);
-  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateX(18px) scale(0.985);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  pointer-events: none;
 }
 
-.bp-gallery-tile--featured,
-.bp-gallery-tile.bp-gallery-tile--featured {
-  grid-row: span 2;
-  aspect-ratio: auto;
+.bp-gallery-slide.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
-.bp-gallery-tile img {
+/* Photo entière, sans recadrage : object-contain dans le cadre vertical. */
+.bp-gallery-slide img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  will-change: transform;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* Desktop : scène épinglée par ScrollTrigger, mosaïque 4 × 3 qui zoome au scroll. */
-@media (min-width: 768px) {
-  .bp-gallery-stage {
-    height: 76svh;
-    min-height: 480px;
-  }
+.bp-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: rgba(247, 246, 242, 0.92);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
 
-  .bp-gallery-mosaic {
-    position: absolute;
-    inset: 10px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding: 0;
-  }
+.bp-gallery-arrow:hover {
+  background: var(--paper);
+  transform: translateY(-50%) scale(1.06);
+}
 
-  .bp-gallery-tile {
-    aspect-ratio: auto;
-  }
+.bp-gallery-arrow--prev {
+  left: 10px;
+}
+
+.bp-gallery-arrow--next {
+  right: 10px;
+}
+
+.bp-gallery-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bp-gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.22);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.bp-gallery-dot.is-active {
+  width: 24px;
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bp-gallery-stage {
-    height: auto;
-  }
-
-  .bp-gallery-mosaic {
-    position: static;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    inset: auto;
-  }
-
-  .bp-gallery-tile {
-    aspect-ratio: 4 / 5;
+  .bp-gallery-slide {
+    transition: none;
   }
 }
 

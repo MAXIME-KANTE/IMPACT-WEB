@@ -1,120 +1,33 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { GALLERY } from '../data';
-import { DESKTOP, MOBILE, MOTION_OK, gsap, scrubReveal, unpin, prefersReducedMotion } from '../lib/motion';
+
+const AUTOPLAY_DELAY = 3000;
 
 /**
  * La galerie.
- * Aucune interaction manuelle : l’apparition, le zoom et la parallaxe des
- * photos sont entièrement pilotés par le scroll vertical, à la descente
- * comme à la remontée (scrub réversible, transform/opacity uniquement).
+ * Carrousel automatique : les portraits défilent toutes les 3 secondes.
+ * Les flèches et les points permettent de naviguer manuellement, et le
+ * défilement se met en pause quand la souris survole le carrousel.
  */
 export function Gallery() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const mosaicRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = GALLERY.length;
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    const mosaic = mosaicRef.current;
-    if (!section || !stage || !mosaic || prefersReducedMotion()) return;
+  const goTo = (next: number) => setIndex(((next % count) + count) % count);
+  const prev = () => goTo(index - 1);
+  const next = () => goTo(index + 1);
 
-    const tiles = Array.from(mosaic.querySelectorAll<HTMLElement>('.bp-gallery-tile'));
-    const images = tiles.map((tile) => tile.querySelector('img')).filter(Boolean) as HTMLImageElement[];
-    const headItems = Array.from(section.querySelectorAll<HTMLElement>('.bp-section-head > div > *'));
-
-    const mm = gsap.matchMedia();
-
-    /* Desktop : entrées de tuiles dès l'approche (scrubs indépendants,
-       réversibles), puis scène épinglée où le scroll vertical zoome la
-       mosaïque et fait glisser chaque photo en parallaxe. */
-    mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
-      scrubReveal(tiles, { amplitude: 0.7, seed: 8, stagger: 5, start: 96, end: 62 });
-      scrubReveal(headItems, { amplitude: 0.6, seed: 2 });
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage,
-          start: 'top 18%',
-          end: '+=130%',
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      timeline.fromTo(
-        mosaic,
-        { scale: 0.82, y: 46, rotate: -1.2 },
-        { scale: 1.04, y: -14, rotate: 0, ease: 'none', duration: 1 },
-        0,
-      );
-
-      images.forEach((image, index) => {
-        const direction = index % 2 === 0 ? 1 : -1;
-        timeline.fromTo(
-          image,
-          { yPercent: 9 * direction, scale: 1.22 },
-          { yPercent: -9 * direction, scale: 1.08, ease: 'none', duration: 1 },
-          0,
-        );
-      });
-
-      const trigger = timeline.scrollTrigger;
-      return () => {
-        trigger?.kill(true);
-        timeline.kill();
-        unpin(stage);
-        gsap.set([mosaic, ...tiles, ...images], { clearProps: 'all' });
-      };
-    });
-
-    /* Mobile : pas d’épingle — chaque tuile glisse et respire au fil du
-       défilement, entrées variées réversibles. Pas de scale global de la
-       mosaïque : il découvrirait une bande de fond beige à l’entrée. */
-    mm.add(`${MOBILE} and ${MOTION_OK}`, () => {
-      const triggers: Array<gsap.core.Tween> = [];
-
-      scrubReveal(tiles, { amplitude: 0.55, seed: 2, stagger: 5 });
-      scrubReveal(headItems, { amplitude: 0.4, seed: 2 });
-
-      images.forEach((image, index) => {
-        const direction = index % 2 === 0 ? 1 : -1;
-        triggers.push(
-          gsap.fromTo(
-            image,
-            { yPercent: 8 * direction, scale: 1.18 },
-            {
-              yPercent: -8 * direction,
-              scale: 1.1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: tiles[index],
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            },
-          ),
-        );
-      });
-
-      return () => {
-        triggers.forEach((tween) => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-        });
-        gsap.set(images, { clearProps: 'all' });
-      };
-    });
-
-    return () => mm.revert();
-  }, []);
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setIndex((current) => (current + 1) % count);
+    }, AUTOPLAY_DELAY);
+    return () => window.clearInterval(id);
+  }, [paused, count]);
 
   return (
-    <section className="bp-section bp-gallery" id="galerie" ref={sectionRef}>
+    <section className="bp-section bp-gallery" id="galerie">
       <div className="bp-wrap">
         <div className="bp-section-head">
           <div>
@@ -126,24 +39,87 @@ export function Gallery() {
             </h2>
           </div>
           <p className="bp-lede">
-            Découvrez les portraits des membres du bureau. Les images défilent au rythme
-            du scroll pour mettre chaque personne en lumière.
+            Découvrez les portraits des membres du bureau. Les photos défilent
+            automatiquement toutes les 3 secondes ; utilisez les flèches pour les
+            parcourir à votre rythme.
           </p>
         </div>
 
-        <div className="bp-gallery-stage" ref={stageRef}>
-          <div className="bp-gallery-mosaic" ref={mosaicRef}>
-            {GALLERY.map((item, index) => (
+        <div
+          className="bp-gallery-carousel"
+          role="region"
+          aria-roledescription="carrousel"
+          aria-label="Portraits des membres du bureau IMPACT"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <div className="bp-gallery-stage">
+            {GALLERY.map((item, i) => (
               <figure
-                className={index === 0 ? 'bp-gallery-tile bp-gallery-tile--featured' : 'bp-gallery-tile'}
+                className={
+                  i === index ? 'bp-gallery-slide is-active' : 'bp-gallery-slide'
+                }
                 key={item.id}
+                aria-hidden={i !== index}
               >
                 <img
                   src={item.image}
-                  alt={`Portrait ${index + 1} d’un membre du bureau IMPACT`}
-                  loading="lazy"
+                  alt={`Portrait ${i + 1} d’un membre du bureau IMPACT`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                 />
               </figure>
+            ))}
+
+            <button
+              type="button"
+              className="bp-gallery-arrow bp-gallery-arrow--prev"
+              aria-label="Photo précédente"
+              onClick={prev}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M15 5l-7 7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="bp-gallery-arrow bp-gallery-arrow--next"
+              aria-label="Photo suivante"
+              onClick={next}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M9 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div className="bp-gallery-dots">
+            {GALLERY.map((item, i) => (
+              <button
+                type="button"
+                key={item.id}
+                className={
+                  i === index ? 'bp-gallery-dot is-active' : 'bp-gallery-dot'
+                }
+                aria-label={`Afficher la photo ${i + 1}`}
+                aria-current={i === index ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              />
             ))}
           </div>
         </div>
