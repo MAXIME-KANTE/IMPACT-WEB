@@ -1582,6 +1582,7 @@ body.bp-locked {
 }
 
 .bp-gallery-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   padding: 0;
@@ -1590,6 +1591,13 @@ body.bp-locked {
   background: rgba(20, 20, 20, 0.22);
   cursor: pointer;
   transition: width 0.25s ease, background 0.25s ease;
+}
+
+/* Zone cliquable plus large que le point, sans changer son apparence. */
+.bp-gallery-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 .bp-gallery-dot.is-active {

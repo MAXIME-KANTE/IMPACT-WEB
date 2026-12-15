@@ -232,21 +232,19 @@ export const CALENDAR: CalendarItem[] = [
 
 export interface GalleryItem {
   id: string;
-  title: string;
-  caption: string;
   image: string;
 }
 
 export const GALLERY: GalleryItem[] = [
-  { id: 'g1', title: 'Le bureau', caption: 'Portrait 1', image: gallery01 },
-  { id: 'g2', title: 'Le bureau', caption: 'Portrait 2', image: gallery02 },
-  { id: 'g3', title: 'Le bureau', caption: 'Portrait 3', image: gallery03 },
-  { id: 'g4', title: 'Le bureau', caption: 'Portrait 4', image: gallery04 },
-  { id: 'g5', title: 'Le bureau', caption: 'Portrait 5', image: gallery05 },
-  { id: 'g6', title: 'Le bureau', caption: 'Portrait 6', image: gallery06 },
-  { id: 'g7', title: 'Le bureau', caption: 'Portrait 7', image: gallery07 },
-  { id: 'g8', title: 'Le bureau', caption: 'Portrait 8', image: gallery08 },
-  { id: 'g9', title: 'Le bureau', caption: 'Portrait 9', image: gallery09 },
-  { id: 'g10', title: 'Le bureau', caption: 'Portrait 10', image: gallery10 },
-  { id: 'g11', title: 'Le bureau', caption: 'Portrait 11', image: gallery11 },
+  { id: 'g1', image: gallery01 },
+  { id: 'g2', image: gallery02 },
+  { id: 'g3', image: gallery03 },
+  { id: 'g4', image: gallery04 },
+  { id: 'g5', image: gallery05 },
+  { id: 'g6', image: gallery06 },
+  { id: 'g7', image: gallery07 },
+  { id: 'g8', image: gallery08 },
+  { id: 'g9', image: gallery09 },
+  { id: 'g10', image: gallery10 },
+  { id: 'g11', image: gallery11 },
 ];

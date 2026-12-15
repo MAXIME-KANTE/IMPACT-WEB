@@ -1,30 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type KeyboardEvent } from 'react';
 import { GALLERY } from '../data';
 
 const AUTOPLAY_DELAY = 3000;
 
+const ARROWS = [
+  { modifier: 'prev', label: 'Photo précédente', delta: -1, path: 'M15 5l-7 7 7 7' },
+  { modifier: 'next', label: 'Photo suivante', delta: 1, path: 'M9 5l7 7-7 7' },
+];
+
 /**
  * La galerie.
  * Carrousel automatique : les portraits défilent toutes les 3 secondes.
- * Les flèches et les points permettent de naviguer manuellement, et le
- * défilement se met en pause quand la souris survole le carrousel.
+ * Les flèches, les points et le clavier permettent de naviguer manuellement,
+ * et le défilement se met en pause quand la souris survole le carrousel.
  */
 export function Gallery() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = GALLERY.length;
 
-  const goTo = (next: number) => setIndex(((next % count) + count) % count);
-  const prev = () => goTo(index - 1);
-  const next = () => goTo(index + 1);
+  const step = (delta: number) =>
+    setIndex((current) => (current + delta + count) % count);
 
   useEffect(() => {
     if (paused) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % count);
-    }, AUTOPLAY_DELAY);
+    const id = window.setInterval(() => step(1), AUTOPLAY_DELAY);
     return () => window.clearInterval(id);
   }, [paused, count]);
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowLeft') step(-1);
+    else if (event.key === 'ArrowRight') step(1);
+  };
 
   return (
     <section className="bp-section bp-gallery" id="galerie">
@@ -54,58 +61,42 @@ export function Gallery() {
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
+          onKeyDown={onKeyDown}
         >
           <div className="bp-gallery-stage">
             {GALLERY.map((item, i) => (
               <figure
-                className={
-                  i === index ? 'bp-gallery-slide is-active' : 'bp-gallery-slide'
-                }
+                className={i === index ? 'bp-gallery-slide is-active' : 'bp-gallery-slide'}
                 key={item.id}
                 aria-hidden={i !== index}
               >
                 <img
                   src={item.image}
                   alt={`Portrait ${i + 1} d’un membre du bureau IMPACT`}
-                  loading={i === 0 ? 'eager' : 'lazy'}
                 />
               </figure>
             ))}
 
-            <button
-              type="button"
-              className="bp-gallery-arrow bp-gallery-arrow--prev"
-              aria-label="Photo précédente"
-              onClick={prev}
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  d="M15 5l-7 7 7 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="bp-gallery-arrow bp-gallery-arrow--next"
-              aria-label="Photo suivante"
-              onClick={next}
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  d="M9 5l7 7-7 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+            {ARROWS.map((arrow) => (
+              <button
+                key={arrow.modifier}
+                type="button"
+                className={`bp-gallery-arrow bp-gallery-arrow--${arrow.modifier}`}
+                aria-label={arrow.label}
+                onClick={() => step(arrow.delta)}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path
+                    d={arrow.path}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            ))}
           </div>
 
           <div className="bp-gallery-dots">
@@ -113,12 +104,10 @@ export function Gallery() {
               <button
                 type="button"
                 key={item.id}
-                className={
-                  i === index ? 'bp-gallery-dot is-active' : 'bp-gallery-dot'
-                }
+                className={i === index ? 'bp-gallery-dot is-active' : 'bp-gallery-dot'}
                 aria-label={`Afficher la photo ${i + 1}`}
                 aria-current={i === index ? 'true' : undefined}
-                onClick={() => goTo(i)}
+                onClick={() => setIndex(i)}
               />
             ))}
           </div>
