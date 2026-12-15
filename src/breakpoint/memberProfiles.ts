@@ -1,7 +1,7 @@
-import entrepreneursLogo from '../assets/images/partners/partner-groupe-entrepreneurs.png';
+import entrepreneursLogo from '../assets/images/partners/partner-groupe-entrepreneurs.webp';
 import englishClubLogo from '../assets/images/partners/CLUB ANGLAIS.webp';
 import asiLogo from '../assets/images/partners/ALKHAMDOULILAH SERVICE INFORMATIQUE.webp';
-import expressionLogo from '../assets/images/partners/Expression.jpeg';
+import expressionLogo from '../assets/images/partners/Expression.webp';
 
 export interface MemberProfileDetails {
   eyebrow: string;

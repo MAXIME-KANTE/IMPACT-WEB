@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import candidateHero from '../../assets/candidate/ibrahima-ka-hero-cutout.png';
+import candidateHero from '../../assets/candidate/ibrahima-ka-hero-cutout.webp';
 import { CAMPAIGN } from '../data';
 import { MOTION_OK, gsap, prefersReducedMotion, scrollToId } from '../lib/motion';
 

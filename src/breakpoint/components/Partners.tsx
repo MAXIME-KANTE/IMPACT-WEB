@@ -1,18 +1,17 @@
 import { useLayoutEffect, useRef } from 'react';
 import alkhLogo from '../../assets/images/partners/ALKHAMDOULILAH SERVICE INFORMATIQUE.webp';
-import expressionLogo from '../../assets/images/partners/Expression.jpeg';
+import expressionLogo from '../../assets/images/partners/Expression.webp';
 import englishClubLogo from '../../assets/images/partners/CLUB ANGLAIS.webp';
 import computerClubLogo from '../../assets/images/partners/CLUB INFORMATIQUE.webp';
 import horizonDigitalLogo from '../../assets/images/partners/HORIZON DIGITAL.webp';
-import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entrepreneurs.png';
-import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.png';
-import saienLogo from '../../assets/images/partners/partner-saien.png';
-import softazureLogo from '../../assets/images/partners/partner-softazure.png';
+import entrepreneursLogo from '../../assets/images/partners/partner-groupe-entrepreneurs.webp';
+import ndawiLogo from '../../assets/images/partners/partner-ndawi-senegal.webp';
+import saienLogo from '../../assets/images/partners/partner-saien.webp';
+import softazureLogo from '../../assets/images/partners/partner-softazure.webp';
 import ueuptLogo from '../../assets/images/partners/UEUPT.webp';
-import bdeLogo from '../../assets/images/partners/bde-2026-2027.webp';
 import { MOBILE, MOTION_OK, gsap, scrubReveal } from '../lib/motion';
 
-type Partner = { name: string; logo: string; large?: boolean };
+type Partner = { name: string; logo: string };
 
 const PARTNERS: Partner[] = [
   { name: 'ALKHAMDOULILAH SERVICE INFORMATIQUE', logo: alkhLogo },
@@ -25,7 +24,6 @@ const PARTNERS: Partner[] = [
   { name: 'SAIEN', logo: saienLogo },
   { name: 'SOFTAZURE', logo: softazureLogo },
   { name: 'U.E.U.P.T', logo: ueuptLogo },
-  { name: 'BDE 2026-2027', logo: bdeLogo, large: true },
 ];
 
 export function Partners() {
@@ -73,10 +71,7 @@ export function Partners() {
 
         <div className="bp-partners-grid">
           {PARTNERS.map((partner) => (
-            <figure
-              className={`bp-partner-card${partner.large ? ' bp-partner-card--large' : ''}`}
-              key={partner.name}
-            >
+            <figure className="bp-partner-card" key={partner.name}>
               <img src={partner.logo} alt={`Logo ${partner.name}`} loading="lazy" />
               <figcaption>{partner.name}</figcaption>
             </figure>

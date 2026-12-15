@@ -1,16 +1,16 @@
-import hero1Img from '../assets/candidate/ibrahima-ka-hero.png';
-import candidateImg from '../assets/candidate/ibrahima-ka-hero.png';
-import presidentImg from '../assets/images/PHOTO2.jpg';
-import communicationImg from '../assets/images/PHOTO3.jpg';
-import financeImg from '../assets/images/PHOTO4.jpg';
-import relationsImg from '../assets/images/PHOTO5.jpg';
-import newsLaunchImg from '../assets/candidate/ibrahima-ka-hero.png';
-import newsProgramImg from '../assets/images/PHOTO3.jpg';
-import newsCampusImg from '../assets/images/PHOTO5.jpg';
-import campusImg from '../assets/images/PHOTO5.jpg';
-import partnerEnglishClubImg from '../assets/images/partner-english-club.png';
-import partnerClubInformatiqueImg from '../assets/images/partner-club-informatique.png';
-import partnerEntrepriseImg from '../assets/images/partner-logo-app.png';
+import hero1Img from '../assets/team/ibrahima-khalil-ka.webp';
+import candidateImg from '../assets/team/ibrahima-khalil-ka.webp';
+import presidentImg from '../assets/images/PHOTO2.webp';
+import communicationImg from '../assets/images/PHOTO3.webp';
+import financeImg from '../assets/images/PHOTO4.webp';
+import relationsImg from '../assets/images/PHOTO5.webp';
+import newsLaunchImg from '../assets/team/ibrahima-khalil-ka.webp';
+import newsProgramImg from '../assets/images/PHOTO3.webp';
+import newsCampusImg from '../assets/images/PHOTO5.webp';
+import campusImg from '../assets/images/PHOTO5.webp';
+import partnerEnglishClubImg from '../assets/images/partner-english-club.webp';
+import partnerClubInformatiqueImg from '../assets/images/partner-club-informatique.webp';
+import partnerEntrepriseImg from '../assets/images/partner-logo-app.webp';
 
 export const CAMPAIGN = {
   name: 'IMPACT',
